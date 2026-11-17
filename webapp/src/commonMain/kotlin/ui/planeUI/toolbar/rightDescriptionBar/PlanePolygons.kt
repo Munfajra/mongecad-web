@@ -6,9 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -17,12 +16,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.input.TextFieldValue
 import draw.mongescreen.labels.clearSelection
+import i18n.tr
 import model.LineStyle
+import model.classes.HelpSegmentNarys
 import model.classes.HelpSegmentPudorys
 import model.classes.PlanePolygon2D
 import monge.input.segments.deletePlanePolygon2D
+import monge.input.segments.renamePlanePolygonVertices
+import monge.input.segments.splitVertexLabels
 import serialization.SettingsManager
 import serialization.commitSnapshot
 import state.MongeState
@@ -32,9 +34,14 @@ import ui.components.MongeInspectorPropertyRow
 import ui.components.MongeInspectorSection
 import ui.mongeui.toolbar.SkikoButton
 import ui.mongeui.toolbar.rightDescriptionBar.LineStyleSelector
-import ui.mongeui.toolbar.rightDescriptionBar.SimpleNameEditor
 import ui.mongeui.toolbar.rightDescriptionBar.UiScale
+import ui.mongeui.toolbar.rightDescriptionBar.VertexLabelEditorItem
+import ui.mongeui.toolbar.rightDescriptionBar.VertexLabelsEditor
+import ui.mongeui.toolbar.rightDescriptionBar.VertexIndicesEditorState
+import ui.mongeui.toolbar.rightDescriptionBar.commonVertexIndex
 import ui.mongeui.toolbar.rightDescriptionBar.WidthEditor
+import ui.mongeui.toolbar.rightDescriptionBar.pretty
+import ui.mongeui.toolbar.rightDescriptionBar.suggestedVertexLabel
 
 @Composable
 fun planePolygonEdit(state: MongeState) {
@@ -82,7 +89,6 @@ fun EditablePlanePolygonInfo(
 ) {
     val polygon = state.planePolygons2D.find { it.id == polygonId } ?: return
     val ui = remember(uiScale) { UiScale(uiScale) }
-
     var pendingColor by remember(polygon.id, polygon.color) {
         mutableStateOf(polygon.color)
     }
@@ -90,27 +96,23 @@ fun EditablePlanePolygonInfo(
         mutableStateOf(polygon.width)
     }
 
-    val nameNow = polygon.name.trim()
-    var pendingName by remember(polygon.id) {
-        mutableStateOf(TextFieldValue(nameNow))
+    val vertexPoints = polygon.vertexAidPointIds.mapNotNull { id ->
+        state.aidPointsLogical.firstOrNull { it.id == id }
     }
-    var lastAppliedName by remember(polygon.id) {
-        mutableStateOf(nameNow)
+    val vertexItems = vertexPoints.mapIndexed { index, point ->
+        VertexLabelEditorItem(
+            id = point.id,
+            title = tr("Vrchol {0}", index + 1),
+            // nárysný polygon: logická souřadnice plátna y = −z
+            coordinates = "[${(point.x / 10f).pretty()}; ${((if (polygon.narys) -point.y else point.y) / 10f).pretty()}]",
+            currentLabel = point.name?.trim().orEmpty(),
+            suggestedLabel = suggestedVertexLabel(index),
+        )
     }
-
-    LaunchedEffect(polygon.id, polygon.name) {
-        val currentName = polygon.name.trim()
-        lastAppliedName = currentName
-        pendingName = TextFieldValue(currentName)
-    }
-
-    val canApply = pendingName.text.trim() != lastAppliedName
-
-    fun applyName() {
-        if (!canApply) return
-        val newName = pendingName.text.trim()
-        onApplyName(newName)
-        lastAppliedName = newName
+    val polygonType = when (polygon.n) {
+        3 -> tr("Trojúhelník")
+        4 -> tr("Čtyřúhelník")
+        else -> tr("{0}-úhelník", polygon.n)
     }
 
     Column(
@@ -119,18 +121,23 @@ fun EditablePlanePolygonInfo(
             .padding(ui.dp(10f)),
         verticalArrangement = Arrangement.spacedBy(ui.dp(8f))
     ) {
-        MongeInspectorSection("Mnohoúhelník") {}
+        MongeInspectorSection(polygonType) {}
 
         MongeDivider()
 
-        SimpleNameEditor(
-            label = "Název:",
+        VertexLabelsEditor(
+            ownerId = polygon.id,
+            items = vertexItems,
+            state = state,
             ui = ui,
-            value = pendingName,
-            onValueChange = { pendingName = it },
-            canApply = canApply,
-            onApply = { applyName() },
-            state = state
+            helperText = tr("Každý řádek odpovídá jednomu vrcholu v pořadí po obvodu; souřadnice určují jeho polohu."),
+            onApply = { labels -> onApplyName(labels.joinToString("")) },
+            // pomocné vrcholy mají horní i dolní index
+            indices = VertexIndicesEditorState(
+                upper = commonVertexIndex(vertexPoints.map { it.upperSuperscript }),
+                lower = commonVertexIndex(vertexPoints.map { it.lowerSuperscript }),
+                onApply = { upper, lower -> setPlanePolygonVertexIndices(state, polygon.id, upper, lower.orEmpty()) },
+            ),
         )
 
         MongeDivider()
@@ -193,13 +200,51 @@ fun EditablePlanePolygonInfo(
     }
 }
 
+/** Názvy vrcholů za sebou ("ABCD"); prázdné, pokud některý vrchol nemá název. */
+fun planePolygonVertexLabels(state: MongeState, polygon: PlanePolygon2D): String {
+    if (polygon.vertexAidPointIds.isEmpty()) return ""
+    val names = polygon.vertexAidPointIds.map { id ->
+        state.aidPointsLogical.firstOrNull { it.id == id }?.name?.trim().orEmpty()
+    }
+    return if (names.all { it.isNotEmpty() }) names.joinToString("") else ""
+}
+
+/**
+ * Přejmenování mnohoúhelníku přejmenuje i jeho vrcholy: "ABCD" → A, B, C, D v pořadí vrcholů
+ * (podporuje i "A'B'C'" a "A1B1C1"). Pokud počet popisků nesedí s počtem vrcholů, vrcholy se nemění.
+ */
 fun renamePlanePolygon2D(state: MongeState, polygonId: String, newName: String) {
     val current = state.planePolygons2D.find { it.id == polygonId } ?: return
     val cleaned = newName.trim()
-    if (current.name == cleaned) return
 
-    replacePlanePolygon2D(state, current.copy(name = cleaned))
+    val labels = splitVertexLabels(cleaned)
+    val verticesRenamed = labels.isNotEmpty() && renamePlanePolygonVertices(state, polygonId, labels)
+    if (!verticesRenamed && cleaned.isNotEmpty() && labels.size != current.n) {
+        state.consInfo.value = tr(
+            "Počet popisků ({0}) neodpovídá počtu vrcholů ({1}), vrcholy zůstaly beze změny.",
+            labels.size, current.n
+        )
+    }
 
+    // Vrcholy mohly být právě doplněny, vezmi aktuální podobu polygonu.
+    val latest = state.planePolygons2D.find { it.id == polygonId } ?: current
+    if (!verticesRenamed && latest.name == cleaned) return
+
+    replacePlanePolygon2D(state, latest.copy(name = cleaned))
+
+    state.triggerRedraw++
+    commitSnapshot(state)
+}
+
+/** Společný horní a dolní index všech vrcholů pomocného mnohoúhelníku (prázdný = žádný). */
+fun setPlanePolygonVertexIndices(state: MongeState, polygonId: String, upper: String, lower: String) {
+    val polygon = state.planePolygons2D.find { it.id == polygonId } ?: return
+    val ids = polygon.vertexAidPointIds.toSet()
+    val u = upper.trim().ifEmpty { null }
+    val l = lower.trim().ifEmpty { null }
+    state.aidPointsLogical.replaceAll { point ->
+        if (point.id in ids) point.copy(upperSuperscript = u, lowerSuperscript = l) else point
+    }
     state.triggerRedraw++
     commitSnapshot(state)
 }
@@ -216,6 +261,12 @@ fun recolorPlanePolygon2D(state: MongeState, polygonId: String, newColor: Color)
 
     state.helpSegmentsPudorys.replaceAll { segment ->
         if (segment.id in segmentIds) segment.copy(localColor = newColor) else segment
+    }
+    state.helpSegmentsNarys.replaceAll { segment ->
+        if (segment.id in segmentIds) segment.copy(localColor = newColor) else segment
+    }
+    state.selectedSegmentsNarys.replaceAll { segment ->
+        if (segment.id in segmentIds) (segment as? HelpSegmentNarys)?.copy(localColor = newColor) ?: segment else segment
     }
     state.selectedSegmentsPudorys.replaceAll { segment ->
         if (segment.id in segmentIds) {
@@ -255,6 +306,12 @@ fun restylePlanePolygon2DWidth(
     state.helpSegmentsPudorys.replaceAll { segment ->
         if (segment.id in segmentIds) segment.copy(localStrokeWidth = newWidth) else segment
     }
+    state.helpSegmentsNarys.replaceAll { segment ->
+        if (segment.id in segmentIds) segment.copy(localStrokeWidth = newWidth) else segment
+    }
+    state.selectedSegmentsNarys.replaceAll { segment ->
+        if (segment.id in segmentIds) (segment as? HelpSegmentNarys)?.copy(localStrokeWidth = newWidth) ?: segment else segment
+    }
     state.selectedSegmentsPudorys.replaceAll { segment ->
         if (segment.id in segmentIds) {
             (segment as? HelpSegmentPudorys)?.copy(localStrokeWidth = newWidth) ?: segment
@@ -276,6 +333,12 @@ fun restylePlanePolygon2DLineStyle(state: MongeState, polygonId: String, newStyl
     val segmentIds = polygon.segmentIdsPudorys.toSet()
     state.helpSegmentsPudorys.replaceAll { segment ->
         if (segment.id in segmentIds) segment.copy(localLineStyle = newStyle) else segment
+    }
+    state.helpSegmentsNarys.replaceAll { segment ->
+        if (segment.id in segmentIds) segment.copy(localLineStyle = newStyle) else segment
+    }
+    state.selectedSegmentsNarys.replaceAll { segment ->
+        if (segment.id in segmentIds) (segment as? HelpSegmentNarys)?.copy(localLineStyle = newStyle) ?: segment else segment
     }
     state.selectedSegmentsPudorys.replaceAll { segment ->
         if (segment.id in segmentIds) {

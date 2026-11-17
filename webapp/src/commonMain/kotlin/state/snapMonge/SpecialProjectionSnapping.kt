@@ -8,6 +8,7 @@ import model.XAxisDirection
 import model.YAxisDirectionPlane
 import utils.dotProduct
 import utils.getLogicalCursor
+import utils.toScreen
 
 private fun snapToImageCross(
     state: state.MongeState,
@@ -33,6 +34,23 @@ private fun snapToImageCross(
         dy <= tolerance -> Offset(cursor.x, base.y)
         else -> null
     }
+}
+
+/**
+ * Je kurzor v dosahu přichytávání k bodu (průmět bodu v aktuální průmětně nebo pomocný bod)? Body se porovnávají
+ * v obrazovkových souřadnicích stejně jako běžné přichytávání k bodům.
+ */
+private fun isPointNearCursor(state: state.MongeState, cursorPosition: Offset): Boolean {
+    fun near(logical: Offset): Boolean {
+        val screen = logical.toScreen(state.scale, state.canvasOffset, state.canvasHeight, state, state.canvasWidth)
+        return (screen - cursorPosition).getDistance() <= state.snapThreshold
+    }
+    val projections = if (state.mongeMode == model.DrawingModeMonge.NARYS) {
+        state.pointsNarys.any { near(Offset(it.x, -it.z)) }
+    } else {
+        state.pointsPudorys.any { near(Offset(it.x, it.y)) }
+    }
+    return projections || state.aidPointsLogical.any { near(Offset(it.x, it.y)) }
 }
 
 private fun snapOnAssociatedVerticals(
@@ -141,14 +159,27 @@ internal fun tryConstructionCrossSnap(
         state.projectionPhase == "distance_point2_select" &&
         state.pendingPoint1 != null
     ) {
-        snapFromImageCross(state.pendingPoint1!!)?.let { return it }
+        // nejdřív kříž s průsečíky (průsečík na směru má přednost před čistým směrem)
+        val base = state.pendingPoint1!!
+        val withIntersections =
+            if (state.mongeMode == model.DrawingModeMonge.NARYS) snapFromNarys(base) else snapFromPudorys(base)
+        withIntersections?.let { return it }
+        snapFromImageCross(base)?.let { return it }
     }
 
     if (
         (state.drawobjects == Mongeobjects.CIRCLE || state.drawobjects == Mongeobjects.ELLIPSE) &&
         state.pendingPoint1 != null
     ) {
-        snapFromImageCross(state.pendingPoint1!!)?.let { return it }
+        // Kříž je jen vodítko (stejně jako při nabírání vzdálenosti): bod u kurzoru – i ten, který leží ve
+        // vodorovném či svislém směru od středu – má přednost, jinak by poloměr nešel natáhnout k bodu.
+        if (isPointNearCursor(state, cursorPosition)) return SnapDecision.NotHandled
+        // průsečík na směru kříže má přednost před čistým směrem
+        val base = state.pendingPoint1!!
+        val withIntersections =
+            if (state.mongeMode == model.DrawingModeMonge.NARYS) snapFromNarys(base) else snapFromPudorys(base)
+        withIntersections?.let { return it }
+        snapFromImageCross(base)?.let { return it }
     }
 
     if (
@@ -189,6 +220,9 @@ internal fun tryConstructionCrossSnap(
     }
 
     if (state.drawobjects == Mongeobjects.LINES && state.constructionModifier == ConstructionModifier.NONE) {
+        // Kříž je jen vodítko: bod u kurzoru (i ten přibližně vodorovně/svisle od prvního bodu) má přednost,
+        // jinak by ho kříž vždy přebil a k bodu by nešlo přímku/úsečku dotáhnout.
+        if (isPointNearCursor(state, cursorPosition)) return SnapDecision.NotHandled
         if (state.lineStartPoint3DPudorys != null && state.projectionPhase in listOf(
                 "pudorys_start",
                 "projection_line_dir_pudorys",
@@ -236,6 +270,9 @@ internal fun tryConstructionCrossSnap(
     }
 
     if (state.drawobjects == Mongeobjects.SEGMENTS && state.constructionModifier == ConstructionModifier.NONE) {
+        // Kříž je jen vodítko: bod u kurzoru (i ten přibližně vodorovně/svisle od prvního bodu) má přednost,
+        // jinak by ho kříž vždy přebil a k bodu by nešlo přímku/úsečku dotáhnout.
+        if (isPointNearCursor(state, cursorPosition)) return SnapDecision.NotHandled
         if (state.segmentStartPudorys != null) {
             val base = Offset(state.segmentStartPudorys!!.x, state.segmentStartPudorys!!.y)
             snapToCrossWithIntersectionsPudorys(state, cursorPosition, base)?.let {
@@ -275,6 +312,9 @@ internal fun tryConstructionCrossSnap(
         state.constructionModifier == ConstructionModifier.NONE &&
         state.projectionPhase in listOf("sol_narys_second_point_dir", "sol_pudorys_second_point_dir")
     ) {
+        // Kříž je jen vodítko: bod u kurzoru (i ten přibližně vodorovně/svisle od prvního bodu) má přednost,
+        // jinak by ho kříž vždy přebil a k bodu by nešlo přímku/úsečku dotáhnout.
+        if (isPointNearCursor(state, cursorPosition)) return SnapDecision.NotHandled
         if (state.pendingLinePointPudorys != null) {
             val base = Offset(state.pendingLinePointPudorys!!.x, state.pendingLinePointPudorys!!.y)
             snapToCrossWithIntersectionsPudorys(state, cursorPosition, base)?.let {

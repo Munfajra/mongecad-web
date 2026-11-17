@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.material.LocalContentColor
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -40,6 +40,27 @@ import ui.components.MongeVerticalToolButton
 import ui.components.PanModeToolButton
 import ui.resetStavu
 import ui.theme.LocalMongeDimens
+
+/**
+ * resetStavu nemaže "živý" snap/hover (přepočítá se až při pohybu myši), takže by po změně
+ * nástroje poslední najetá úsečka/přímka znovu posloužila jako vzor směru (tryPickSegmentDirection*).
+ */
+fun clearStaleSnapAndHover(state: MongeState) {
+    state.snappedSegmentPudorys = null
+    state.snappedSegmentNarys = null
+    state.snappedSegmentBokorys = null
+    state.snappedSegmentAxo = null
+    state.snappedLinePudorys = null
+    state.snappedLineNarys = null
+    state.snappedLineBokorys = null
+    state.snappedLineAxo = null
+    state.hoveredSegmentPudorys = null
+    state.hoveredSegmentNarys = null
+    state.hoveredSegmentBokorys = null
+    state.hoveredLinePudorys = null
+    state.hoveredLineNarys = null
+    state.hoveredLineBokorys = null
+}
 
 // 1️⃣ – popis jednoho tlačítka
 data class ToolbarAction(
@@ -177,7 +198,8 @@ fun ActionToolbar(state: MongeState) {
         PanModeToolButton(state)
         actions.forEach { action ->
             val selected = state.drawobjects == action.obj
-            val enabled  = action.isEnabled(state)
+            val isTypedDistance = action.obj == Mongeobjects.TYPEDISTANCE
+            val enabled = action.isEnabled(state)
             TooltipArea(
                 tooltip = {
                     Box(Modifier.background(Color.DarkGray).padding(6f*ui.dp)) {
@@ -186,28 +208,28 @@ fun ActionToolbar(state: MongeState) {
                 },
                 delayMillis = 500,
             ){
-            MongeVerticalToolButton(
-                enabled    = enabled,
-                selected = selected,
-                onClick = {
-                    if (!enabled || selected) return@MongeVerticalToolButton
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                    MongeVerticalToolButton(
+                        enabled = enabled,
+                        selected = selected,
+                        onClick = {
+                            if (!enabled || selected) return@MongeVerticalToolButton
 
-                    // standardní obsluha
-                    state.drawobjects = action.obj
-                    resetStavu(state, resetConstructionModifier = false)
-
-                    // dodatečné kroky (AUXILIARY, dialogy, modifikátory…)
-                    action.extraAction(state)
-                    updateConstructionInfo(state)
-                }
-            ) {
-                DarkImageLightIcon(
-                    darkPainter = painterResource(action.iconPath),
-                    contentDescription = action.obj.name,
-                    modifier = Modifier.size(dimens.iconMd),
-                    isDark = SettingsManager.current.isDarkMode,
-
-                )
+                            state.drawobjects = action.obj
+                            resetStavu(state, resetConstructionModifier = false)
+                            clearStaleSnapAndHover(state)
+                            action.extraAction(state)
+                            updateConstructionInfo(state)
+                        }
+                    ) {
+                        DarkImageLightIcon(
+                            darkPainter = painterResource(action.iconPath),
+                            contentDescription = action.obj.name,
+                            modifier = Modifier.size(dimens.iconMd),
+                            isDark = SettingsManager.current.isDarkMode,
+                        )
+                    }
+                
             }
         }
         }

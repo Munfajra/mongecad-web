@@ -17,6 +17,7 @@ import state.MongeState
 import ui.mongeui.toolbar.repeatCons
 import ui.mongeui.toolbar.setProjectionPhase
 import ui.mongeui.toolbar.updateConstructionInfo
+import ui.resetAfterAssociated
 import ui.resetStavu
 import utils.allocIndex
 import utils.dotProduct
@@ -55,8 +56,8 @@ fun handleOrthogonalSegmentNarys(
         }
 
         "segment_orthogonal_first_point_narys" -> {
-            val a = state.pendingLinePointNarys!!
-            val dir = state.pendingDirectionNarys!!
+            val a = state.pendingLinePointNarys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirectionNarys ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             if (length < 1e-6f) return println("❌ Nulový směr")
 
@@ -74,15 +75,15 @@ fun handleOrthogonalSegmentNarys(
         }
 
         "segment_orthogonal_second_point_narys" -> {
-            val a = state.pendingLinePointNarys!!
-            val dir = state.pendingDirectionNarys!!
+            val a = state.pendingLinePointNarys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirectionNarys ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             val unitDir = Offset(dir.x / length, dir.y / length)
             val raw = Offset(logical.x, -logical.y)
             val proj = a + unitDir * (unitDir.dotProduct(raw - a))
             val end =
                 Point3DNarys(proj.x, proj.y, name = "", isSegmentEndpoint = true, creationIndex = allocIndex(state))
-            val start = state.segmentStartNarys!!
+            val start = state.segmentStartNarys ?: run { resetStavu(state); return }
             if (state.projekcnityp== ProjectionType.SINGLE) {
 
                 val style = state.currentLineStyleSettings
@@ -117,7 +118,7 @@ fun handleOrthogonalSegmentNarys(
                     localStrokeWidth = style.strokeWidth,
                     localColor = style.color, creationIndex = allocIndex(state)
                 )
-                state.helpSegmentsNarys.add(segment)
+                monge.input.segments.addHelpSegmentNarysAndDetectPlanePolygon(state, segment)
                 updateConstructionInfo(state)
                 repeatCons(state)
                 commitSnapshot(state)
@@ -181,8 +182,8 @@ fun handleOrthogonalAssociatedSegmentFromNarys(
 
         "segment_orthogonal_first_point_narys_pudorys" -> {
 
-            val a = state.pendingLinePointNarys!!
-            val dir = state.pendingDirectionNarys!!
+            val a = state.pendingLinePointNarys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirectionNarys ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             if (length < 1e-6f) return println("❌ Nulový směr")
 
@@ -202,8 +203,8 @@ fun handleOrthogonalAssociatedSegmentFromNarys(
         }
 //B2
         "narys_segment_associated_B_narys_start_orthogonal" -> {
-            val a = state.pendingLinePointNarys!!
-            val dir = state.pendingDirectionNarys!!
+            val a = state.pendingLinePointNarys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirectionNarys ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             val unitDir = Offset(dir.x / length, dir.y / length)
             val raw = Offset(logical.x, -logical.y)
@@ -250,8 +251,8 @@ fun handleProjectionPhase(phase: String, state: MongeState) {
                 return if (abs(dx) < 1e-10) py.toFloat() else (py + ((xTarget - px) / dx) * dy).toFloat()
             }
 
-            val yA = projectYFromX(xA, state.pendingLinePointPudorys!!, state.pendingDirection!!)
-            val yB = projectYFromX(xB, state.pendingLinePointPudorys!!, state.pendingDirection!!)
+            val yA = projectYFromX(xA, state.pendingLinePointPudorys ?: run { resetStavu(state); return }, state.pendingDirection ?: run { resetStavu(state); return })
+            val yB = projectYFromX(xB, state.pendingLinePointPudorys ?: run { resetStavu(state); return }, state.pendingDirection ?: run { resetStavu(state); return })
 
             val a = Point3D(xA, yA, zA, name = "", creationIndex = allocIndex(state))
             val b = Point3D(xB, yB, zB, name = "", creationIndex = allocIndex(state))
@@ -302,12 +303,16 @@ fun handleProjectionPhase(phase: String, state: MongeState) {
             n1.parentSegment = segmentNarys
             n2.parentSegment = segmentNarys
 
-            state.pointsPudorys.addAll(listOf(p1, p2))
-            state.pointsNarys.addAll(listOf(n1, n2))
-            state.sharedPoints3D.addAll(listOf(a, b))
-            addSegment3DPlain(state, segment)
-            state.segmentsPudorys.add(segmentPudorys)
-            state.segmentsNarys.add(segmentNarys)
+            // Doplnění průmětu existující úsečky („+“): nová projekce se napojí na původní průmět – jinak by vedle
+            // nové 3D úsečky zůstal osamocený původní průmět.
+            if (!attachToReusedSegmentProjection(state, segment, segmentPudorys, segmentNarys)) {
+                state.pointsPudorys.addAll(listOf(p1, p2))
+                state.pointsNarys.addAll(listOf(n1, n2))
+                state.sharedPoints3D.addAll(listOf(a, b))
+                addSegment3DPlain(state, segment)
+                state.segmentsPudorys.add(segmentPudorys)
+                state.segmentsNarys.add(segmentNarys)
+            }
             commitSnapshot(state)
             println("✅ Sdružená 3D úsečka vytvořena (kolmice z nárysu): $segment")
 
@@ -335,6 +340,7 @@ fun handleProjectionPhase(phase: String, state: MongeState) {
             state.mongeMode = DrawingModeMonge.NARYS
             repeatCons(state)
             resetStavu(state)
+            resetAfterAssociated(state)
             updateConstructionInfo(state)
 
         }
@@ -345,8 +351,8 @@ fun handleProjectionPhase(phase: String, state: MongeState) {
             val xB = state.pendingXB ?: return
             val yB = state.pendingYB ?: return
 
-            val base = state.pendingLinePointNarys!!
-            val dir = state.pendingDirectionNarys!!
+            val base = state.pendingLinePointNarys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirectionNarys ?: run { resetStavu(state); return }
 
             fun projectZFromX(xTarget: Float, point: Offset, direction: Offset): Float {
                 val dx = direction.x.toDouble()
@@ -402,12 +408,16 @@ fun handleProjectionPhase(phase: String, state: MongeState) {
             n1.parentSegment = segmentNarys
             n2.parentSegment = segmentNarys
 
-            state.pointsPudorys.addAll(listOf(p1, p2))
-            state.pointsNarys.addAll(listOf(n1, n2))
-            state.sharedPoints3D.addAll(listOf(a, b))
-            addSegment3DPlain(state, segment)
-            state.segmentsPudorys.add(segmentPudorys)
-            state.segmentsNarys.add(segmentNarys)
+            // Doplnění průmětu existující úsečky („+“): nová projekce se napojí na původní průmět – jinak by vedle
+            // nové 3D úsečky zůstal osamocený původní průmět.
+            if (!attachToReusedSegmentProjection(state, segment, segmentPudorys, segmentNarys)) {
+                state.pointsPudorys.addAll(listOf(p1, p2))
+                state.pointsNarys.addAll(listOf(n1, n2))
+                state.sharedPoints3D.addAll(listOf(a, b))
+                addSegment3DPlain(state, segment)
+                state.segmentsPudorys.add(segmentPudorys)
+                state.segmentsNarys.add(segmentNarys)
+            }
             commitSnapshot(state)
             println("✅ Sdružená 3D úsečka vytvořena (kolmice z půdorysu): $segment")
 
@@ -435,10 +445,76 @@ fun handleProjectionPhase(phase: String, state: MongeState) {
             state.mongeMode = DrawingModeMonge.PUDORYS
             state.deferSelectionUntil = System.currentTimeMillis() + 100
             resetStavu(state)
+            resetAfterAssociated(state)
             updateConstructionInfo(state)
             repeatCons(state)
 
         }
 
     }
+}
+
+/**
+ * Doplnění průmětu existující úsečky (tlačítko „+“) s rovnoběžností / kolmostí: původní průmět (půdorys nebo nárys)
+ * se stane průmětem nové 3D úsečky [segment] a přidá se jen druhý, nově zkonstruovaný průmět. Stejně jako
+ * v cestě bez modifikátoru převezme 3D úsečka styl a název původního průmětu.
+ *
+ * @return true, pokud šlo o doplnění (pak se celá nová úsečka nevkládá)
+ */
+private fun attachToReusedSegmentProjection(
+    state: MongeState,
+    segment: Segment3D,
+    newPudorys: Segment2DPudorys,
+    newNarys: Segment2DNarys,
+): Boolean {
+    if (!state.reusingExistingProjection) return false
+    val oldPudorys = state.pendingSegmentPudorys.firstOrNull() as? Segment2DPudorys
+    val oldNarys = state.pendingSegmentNarys.firstOrNull() as? Segment2DNarys
+    when {
+        oldPudorys != null -> {
+            val parent = oldPudorys.parent ?: segment.also { seg ->
+                oldPudorys.parent = seg
+                oldPudorys.parentId = seg.id
+                oldPudorys.start.parentSegment = oldPudorys
+                oldPudorys.end.parentSegment = oldPudorys
+                seg.color = oldPudorys.color
+                seg.strokeWidth = oldPudorys.localStrokeWidth ?: oldPudorys.strokeWidth
+                seg.name = oldPudorys.name ?: ""
+                seg.lineStyle = oldPudorys.lineStyle
+                newNarys.localLineStyle = oldPudorys.localLineStyle
+                addSegment3DPlain(state, seg)
+            }
+            newNarys.parent = parent
+            newNarys.parentId = parent.id
+            newNarys.start.parentSegment = newNarys
+            newNarys.end.parentSegment = newNarys
+            state.segmentsNarys += newNarys
+            state.pointsNarys += newNarys.start
+            state.pointsNarys += newNarys.end
+        }
+        oldNarys != null -> {
+            // Segment2DPudorys má styl čáry neměnný – převezme se kopií
+            val pudorys = if (oldNarys.parent == null) newPudorys.copy(localLineStyle = oldNarys.localLineStyle) else newPudorys
+            val parent = oldNarys.parent ?: segment.also { seg ->
+                oldNarys.parent = seg
+                oldNarys.parentId = seg.id
+                oldNarys.start.parentSegment = oldNarys
+                oldNarys.end.parentSegment = oldNarys
+                seg.color = oldNarys.color
+                seg.strokeWidth = oldNarys.localStrokeWidth ?: oldNarys.strokeWidth
+                seg.name = oldNarys.name ?: ""
+                seg.lineStyle = oldNarys.lineStyle
+                addSegment3DPlain(state, seg)
+            }
+            pudorys.parent = parent
+            pudorys.parentId = parent.id
+            pudorys.start.parentSegment = pudorys
+            pudorys.end.parentSegment = pudorys
+            state.segmentsPudorys += pudorys
+            state.pointsPudorys += pudorys.start
+            state.pointsPudorys += pudorys.end
+        }
+        else -> return false
+    }
+    return true
 }

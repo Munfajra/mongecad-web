@@ -1,5 +1,6 @@
 package serialization
 
+import i18n.tr
 import model.ProjectionMode
 import state.MongeState
 
@@ -15,16 +16,16 @@ fun unsupportedContentWarnings(state: MongeState): List<String> {
     val warnings = mutableListOf<String>()
 
     when (state.projectionMode) {
-        ProjectionMode.AXO -> warnings += "axonometrické promítání"
-        ProjectionMode.KOTO -> warnings += "kótované promítání"
+        ProjectionMode.AXO -> warnings += tr("axonometrické promítání")
+        ProjectionMode.KOTO -> warnings += tr("kótované promítání")
         ProjectionMode.PLANE, ProjectionMode.MONGE -> Unit
     }
 
     val axoConstructions =
         state.axoOverlayPoints.size + state.axoOverlayLines.size + state.axoOverlaySegments.size
     if (axoConstructions > 0) {
-        warnings += if (axoConstructions == 1) "konstrukce v axonometrii"
-        else "$axoConstructions konstrukcí v axonometrii"
+        warnings += if (axoConstructions == 1) tr("konstrukce v axonometrii")
+        else tr("{0} konstrukcí v axonometrii", axoConstructions)
     }
 
     return warnings
@@ -35,11 +36,8 @@ fun unsupportedContentMessage(state: MongeState): String? {
     val warnings = unsupportedContentWarnings(state)
     if (warnings.isEmpty()) return null
 
-    return buildString {
-        append("Výkres obsahuje části, které webová verze neumí zobrazit:\n\n• ")
-        append(warnings.joinToString("\n• "))
-        append("\n\nVýkres se otevře, ale tyhle části se nevykreslí a nepůjdou upravovat. ")
-        append("Pokud ho tady uložíte, můžete o ně přijít – pro plnou podporu ")
-        append("použijte desktopovou verzi MongeCAD.")
-    }
+    return tr(
+        "Výkres obsahuje části, které webová verze neumí zobrazit:{0}Výkres se otevře, ale tyhle části se nevykreslí a nepůjdou upravovat. Pokud ho tady uložíte, můžete o ně přijít – pro plnou podporu použijte desktopovou verzi MongeCAD.",
+        "\n\n• " + warnings.joinToString("\n• ") + "\n\n"
+    )
 }

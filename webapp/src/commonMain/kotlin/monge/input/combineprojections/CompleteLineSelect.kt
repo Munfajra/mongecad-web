@@ -1,5 +1,6 @@
 package monge.input.combineprojections
 
+import i18n.tr
 import serialization.commitSnapshot
 import model.CompletionRequest
 import model.DrawingModeMonge
@@ -200,9 +201,9 @@ private fun validateLineCompletionProjections(
         if (pudorysPerpendicularToX && narysPerpendicularToX &&
             abs(pudorys.point.x - narys.point.x) < LINE_COMPLETION_EPS
         ) {
-            "Tyto průměty neurčují jednoznačně prostorovou přímku. Oba leží nad stejnou souřadnicí x, a proto určují rovinu, ve které může ležet nekonečně mnoho přímek."
+            tr("Tyto průměty neurčují jednoznačně prostorovou přímku. Oba leží nad stejnou souřadnicí x, a proto určují rovinu, ve které může ležet nekonečně mnoho přímek.")
         } else {
-            "Přímka má průmět kolmý na osu x₁₂. Z těchto dvou čárových průmětů nelze jednoznačně sestavit prostorovou přímku."
+            tr("Přímka má průmět kolmý na osu x₁₂. Z těchto dvou čárových průmětů nelze jednoznačně sestavit prostorovou přímku.")
         }
 
     showLineCompletionError(state, message)

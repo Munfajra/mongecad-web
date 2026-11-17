@@ -1,7 +1,10 @@
 package draw.mongescreen.labels
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -145,10 +148,21 @@ private fun NarysLabelSource.setOffsetInState(state: MongeState, value: Offset) 
     }
 }
 
+/** Nosiče skutečných přímek s popiskem v nártysu (jen Monge) – hostitelé pro sloučení s pomocnými přímkami. */
+internal fun narysLineHostKeys(state: MongeState): Set<String> =
+    if (state.projectionMode != ProjectionMode.MONGE) emptySet()
+    else narysLabelGroups(
+        state,
+        { Offset(it.point.x, it.point.z) },
+        { Offset(it.point.x, it.point.z) },
+        includeHelpers = false
+    ).mapTo(mutableSetOf()) { it.key }
+
 private fun narysLabelGroups(
     state: MongeState,
     projectorLine: (Line3DProjectionNarys) -> Offset,
-    projectorTrace: (PlaneTraceNarys) -> Offset
+    projectorTrace: (PlaneTraceNarys) -> Offset,
+    includeHelpers: Boolean
 ): List<NarysLineLabelGroup> {
     val lineSources = state.lines3DNarys
         .filter {
@@ -178,8 +192,10 @@ private fun narysLabelGroups(
         }
         .mapNotNull { (key, sources) ->
             val sorted = sources.sortedBy { it.effectiveCreationIndex }
-            val parts = sorted.mapNotNull { it.labelPart(state) }.distinctBy { "${it.base}\u0000${it.superscript}" }
-            if (parts.isEmpty()) return@mapNotNull null
+            val ownParts = sorted.mapNotNull { it.labelPart(state) }
+            if (ownParts.isEmpty()) return@mapNotNull null
+            val helpParts = if (includeHelpers) helpLineNarysPlan(state).hostedParts[key].orEmpty() else emptyList()
+            val parts = (ownParts + helpParts).distinctBy { "${it.base}\u0000${it.superscript}|${it.subscript}" }
             NarysLineLabelGroup(key, sorted.first().logicalBase(state, projectorLine, projectorTrace), sorted, parts)
         }
 }
@@ -191,7 +207,8 @@ fun DrawScope.drawLineNarysLabelsExport(
     fontPx: Float = 14f,
     pxFactor: Float = 1f,
     projector: (Line3DProjectionNarys) -> Offset = { Offset(it.point.x, it.point.z) },
-    traceProjector: (PlaneTraceNarys) -> Offset = { Offset(it.point.x, it.point.z) }
+    traceProjector: (PlaneTraceNarys) -> Offset = { Offset(it.point.x, it.point.z) },
+    includeHelpers: Boolean = state.showConstruction.value
 ) {
     val labelScale = exportLabelScale(state, scale, pxFactor)
 
@@ -210,7 +227,7 @@ fun DrawScope.drawLineNarysLabelsExport(
     val canvasWidth = size.width
     val isAxo = state.projectionMode == ProjectionMode.AXO
 
-    for (group in narysLabelGroups(state, projector, traceProjector)) {
+    for (group in narysLabelGroups(state, projector, traceProjector, includeHelpers)) {
         val rep = group.sources.first()
         val repLine = group.sources.firstNotNullOfOrNull { (it as? NarysLineSource)?.line }
         val pos = if (isAxo) {
@@ -246,14 +263,14 @@ fun LabelsNarysLines(
     val baseScreenOffsetPx =
         if (SettingsManager.current.scaleLabelsWithCanvas) basePx * scale else basePx
 
-    narysLabelGroups(state, projector, traceProjector).forEach { group ->
+    narysLabelGroups(state, projector, traceProjector, state.showConstruction.value).forEach { group ->
         val rep = group.sources.first()
         val line = group.sources.firstNotNullOfOrNull { (it as? NarysLineSource)?.line }
         val trace = group.sources.firstNotNullOfOrNull { (it as? NarysTraceSource)?.trace }
 
         val s = if (SettingsManager.current.scaleLabelsWithCanvas) scale else 1f
         val fontPx = SettingsManager.current.activeLabelSizePx * 0.7f * s
-        val labelKey = group.parts.joinToString("|") { "${it.base}^${it.superscript}" }
+        val labelKey = group.parts.joinToString("|") { "${it.base}^${it.superscript}|${it.subscript}" }
         val metrics = remember(labelKey, fontPx) { measureRichLabelMetrics(group.parts, fontPx) }
 
         val pad = 4f * s
@@ -285,6 +302,24 @@ fun LabelsNarysLines(
         val textTopLeft = Offset(baselineAnchor.x, baselineAnchor.y + metrics.top)
 
         val hitTopLeft = textTopLeft - Offset(pad, pad)
+
+        var pickerOpen by remember(group.key, group.sources.size) { mutableStateOf(false) }
+        val pickEntries: List<PickEntry> = group.sources.mapNotNull { src ->
+            val text = src.labelPart(state)?.plainText() ?: return@mapNotNull null
+            when (src) {
+                is NarysLineSource -> PickEntry(text) {
+                    val live = state.lines3DNarys.firstOrNull { it.id == src.line.id } ?: return@PickEntry
+                    state.inputName = live.name?.removeSuffix("₂") ?: ""
+                    state.isNameConfirmed = false
+                    setProjectionPhase("rename_line_narys", state)
+                    state.rename.lineBeingRenamedNarys = live
+                }
+                is NarysTraceSource -> PickEntry(text) { beginPlaneTraceRename(state, src.trace) }
+            }
+        } + helpNarysPickEntries(
+            state,
+            if (state.showConstruction.value) helpLineNarysPlan(state).hostedIds[group.key].orEmpty() else emptyList()
+        )
 
         DraggableLabelHitbox(
             key = "narys-line-${group.key}",
@@ -323,7 +358,9 @@ fun LabelsNarysLines(
 
             onDoubleTap = {
                 if (state.drawobjects == Mongeobjects.NONE) {
-                    if (line != null) {
+                    if (pickEntries.size > 1) {
+                        pickerOpen = true
+                    } else if (line != null) {
                         val live = state.lines3DNarys.firstOrNull { it.id == line.id } ?: return@DraggableLabelHitbox
                         state.inputName = live.name?.removeSuffix("₂") ?: ""
                         state.isNameConfirmed = false
@@ -335,5 +372,13 @@ fun LabelsNarysLines(
                 }
             }
         )
+
+        if (pickerOpen) {
+            LabelPickerPopup(
+                anchor = hitTopLeft + Offset(0f, hitSize.height + 4f),
+                entries = pickEntries,
+                onDismiss = { pickerOpen = false }
+            )
+        }
     }
 }

@@ -369,14 +369,13 @@ fun ObjectListPlane(state: MongeState, clearAllOnClick: Boolean) {
         state.helpLinePudorys
             .asSequence()
             .filterNot { it.id == "axisX" || it.id == "axisY" }
-            .filter { it.name != "" }
             .forEach { line ->
                 add(
                     UiTreeItem(
                         is3D = false,
                         key = "helpline:p:${line.id}",
                         sortIndex = sortKeyDesc(line.creationIndex),
-                        name = "Přímka ${line.name}",
+                        name = if (line.name.isNullOrBlank()) "Přímka" else "Přímka ${line.name}",
                         color = line.color,
                         superscript = line.localSuperscript,
                         subscript = line.lowerSuperscript,
@@ -402,6 +401,7 @@ fun ObjectListPlane(state: MongeState, clearAllOnClick: Boolean) {
             val parentId = (segment.parent as? Segment3D)?.id ?: "nop"
             val key = when (src) {
                 is HelpSegmentPudorys -> "seg:p:${src.id}:$parentId"
+                is model.classes.Segment2DPudorys -> "seg:s:${src.id}:$parentId"
                 else -> "seg:unknown:$parentId"
             }
 
@@ -491,7 +491,7 @@ fun ObjectListPlane(state: MongeState, clearAllOnClick: Boolean) {
                     is3D = false,
                     key = "circle:p:${c.id}",
                     sortIndex = sortKeyDesc(c.effectiveCreationIndex),
-                    name = "Kružnice ${c.name.ifBlank { "Kružnice" }}".removeSuffix("\u2081"),
+                    name = "Kružnice ${c.name}".trim().removeSuffix("₁"),
                     color = c.localColor ?: Color.Black,
                     icon = ObjectListIcon.Circle,
                     isSelected = { isCircleSelected(c, ListProjectionType.PUDORYS) },
@@ -508,7 +508,7 @@ fun ObjectListPlane(state: MongeState, clearAllOnClick: Boolean) {
                     is3D = false,
                     key = "circle:n:${c.id}",
                     sortIndex = sortKeyDesc(c.effectiveCreationIndex),
-                    name = "Kružnice ${c.name.ifBlank { "Kružnice" }}",
+                    name = "Kružnice ${c.name}".trim().removeSuffix("₂"),
                     color = c.localColor ?: Color.Black,
                     icon = ObjectListIcon.Circle,
                     isSelected = { isCircleSelected(c, ListProjectionType.NARYS) },

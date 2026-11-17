@@ -1,6 +1,10 @@
 package ui.mongeui.toolbar.rightDescriptionBar
 
 import ui.components.MiniInputField2
+import ui.components.NameParenthesesButton
+import androidx.compose.ui.text.TextRange
+import ui.components.SpecialSymbolDropdown
+import ui.components.SymbolPickerButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
@@ -103,9 +107,10 @@ fun SimpleNameEditor(
     ui: UiScale,
     enabled: Boolean = true,
     inputWidth: Dp = ui.dp(90f),
-    onGreekSymbol: ((String) -> Unit)? = null
+    onGreekSymbol: ((String) -> Unit)? = null,
+    /** Zobrazí vedle „Použít“ tlačítko pro obalení názvu závorkami (např. sklopené úsečky). */
+    showParenthesesButton: Boolean = false
 ) {
-    var showGreek by remember { mutableStateOf(false) }
     val applyAndReturnFocus: () -> Unit = {
         onApply()
         state.focusRequester.requestFocus()
@@ -145,33 +150,41 @@ fun SimpleNameEditor(
                 )
 
                 if (onGreekSymbol != null) {
-                    Box {
-                        SkikoButton(
-                            width = ui.dp(32f),
-                            height = ui.dp(30f),
-                            enabled = enabled,
-                            onClick = { showGreek = true }
-                        ) {
-                            Text("β", fontSize = ui.sp(14f))
-                        }
-
-                        GreekDropdown(
-                            expanded = showGreek,
-                            ui = ui,
-                            onDismiss = { showGreek = false },
-                            onSymbol = onGreekSymbol
-                        )
-                    }
+                    SymbolPickerButton(
+                        scale = ui.dp(1f).value,
+                        enabled = enabled,
+                        onSymbol = onGreekSymbol
+                    )
                 }
             }
 
             Spacer(Modifier.height(ui.dp(7f)))
 
-            ApplySelectionButton(
-                ui = ui,
-                enabled = enabled && canApply,
-                onClick = applyAndReturnFocus
-            )
+            if (showParenthesesButton) {
+                Row(horizontalArrangement = Arrangement.spacedBy(ui.dp(6f))) {
+                    NameParenthesesButton(
+                        name = value.text,
+                        onNameChange = { wrapped ->
+                            onValueChange(TextFieldValue(wrapped, TextRange(wrapped.length)))
+                        },
+                        enabled = enabled,
+                        ui = ui.dp(1f).value,
+                        width = ui.dp(105f),
+                        height = ui.dp(32f)
+                    )
+                    ApplySelectionButton(
+                        ui = ui,
+                        enabled = enabled && canApply,
+                        onClick = applyAndReturnFocus
+                    )
+                }
+            } else {
+                ApplySelectionButton(
+                    ui = ui,
+                    enabled = enabled && canApply,
+                    onClick = applyAndReturnFocus
+                )
+            }
         }
     }
 }
@@ -219,66 +232,18 @@ fun GreekDropdown(
     onDismiss: () -> Unit,
     onSymbol: (String) -> Unit
 ) {
-    val colors = LocalMongeColors.current
+    SpecialSymbolDropdown(
+        expanded = expanded,
+        scale = ui.dp(1f).value,
+        onDismiss = onDismiss,
+        onSymbol = onSymbol
+    )
+}
 
-    if (!expanded) return
-
-    Popup(
-        popupPositionProvider = object : PopupPositionProvider {
-            override fun calculatePosition(
-                anchorBounds: IntRect,
-                windowSize: IntSize,
-                layoutDirection: LayoutDirection,
-                popupContentSize: IntSize
-            ): IntOffset {
-                return IntOffset(
-                    x = anchorBounds.left,
-                    y = anchorBounds.bottom + 50
-                )
-            }
-        },
-        onDismissRequest = onDismiss
-    ) {
-        Box(
-            Modifier
-                .background(
-                    colors.background.copy(alpha = 0.96f).darker(0.75f),
-                    RoundedCornerShape(ui.dp(8f))
-                )
-                .border(
-                    ui.dp(1f),
-                    colors.base.copy(alpha = 0.8f),
-                    RoundedCornerShape(ui.dp(8f))
-                )
-                .padding(ui.dp(8f))
-        ) {
-            val greek = listOf(
-                listOf("ρ", "α", "β"),
-                listOf("γ", "δ", "ε"),
-                listOf("θ", "λ", "π")
-            )
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(ui.dp(6f))
-            ) {
-                greek.forEach { row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(ui.dp(6f))) {
-                        row.forEach { symbol ->
-                            SkikoButton(
-                                onClick = {
-                                    onSymbol(symbol)
-                                    onDismiss()
-                                },
-                                width = ui.dp(36f),
-                                height = ui.dp(32f)
-                            ) {
-                                Text(symbol, fontSize = ui.sp(15f))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+internal fun TextFieldValue.withInsertedSymbol(symbol: String): TextFieldValue {
+    val start = minOf(selection.start, selection.end).coerceIn(0, text.length)
+    val end = maxOf(selection.start, selection.end).coerceIn(start, text.length)
+    val updated = text.replaceRange(start, end, symbol)
+    val caret = start + symbol.length
+    return copy(text = updated, selection = androidx.compose.ui.text.TextRange(caret))
 }

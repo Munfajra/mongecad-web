@@ -630,7 +630,7 @@ fun addPerpCircleToAxis_WithInputs(
         u = u,
         v = v,
         matrix = mat,
-        rawName = rawName,
+        rawName = "",
         color = col,
         strokeWidth = w,
         lineStyle = settings.style,
@@ -643,7 +643,7 @@ fun addPerpCircleToAxis_WithInputs(
     val pud = ConicSectionPudorys(
         a = coeffsP[0], b = coeffsP[1], c = coeffsP[2],
         d = coeffsP[3], e = coeffsP[4], f = coeffsP[5],
-        rawName = rawName,
+        rawName = "",
         localColor = col,
         strokeWidth = w,
         lineStyle = stp,
@@ -655,7 +655,7 @@ fun addPerpCircleToAxis_WithInputs(
     val nar = ConicSectionNarys(
         a = coeffsN[0], b = coeffsN[1], c = coeffsN[2],
         d = coeffsN[3], e = coeffsN[4], f = coeffsN[5],
-        rawName = rawName,
+        rawName = "",
         localColor = col,
         strokeWidth = w,
         lineStyle = stn,

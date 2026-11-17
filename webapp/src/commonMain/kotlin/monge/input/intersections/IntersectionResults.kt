@@ -17,6 +17,8 @@ import utils.update2DSnapshots
 
 const val INTERSECTION_RESULT_NAME = "P"
 const val INTERSECTION_RESULT_STROKE_WIDTH = 3f
+/** Bod, který je výsledkem průniku (včetně koncových bodů úsečky), je jemnější než čárové výsledky. */
+const val INTERSECTION_RESULT_POINT_WIDTH = 1f
 val INTERSECTION_RESULT_COLOR: Color = Color.Red
 
 fun styleIntersectionConic3D(conic3D: ConicSection3D): ConicSection3D =
@@ -51,7 +53,7 @@ fun addIntersectionPoint3D(
         x, y, z,
         "P",
         color = INTERSECTION_RESULT_COLOR,
-        width = INTERSECTION_RESULT_STROKE_WIDTH,
+        width = INTERSECTION_RESULT_POINT_WIDTH,
         creationIndex = allocIndex(state)
     )
     state.sharedPoints3D.add(p3d)
@@ -195,8 +197,8 @@ fun addIntersectionSegment3D(
     a: Offset3D,
     b: Offset3D,
 ): Segment3D {
-    val pA = Point3D(a.x, a.y, a.z, INTERSECTION_RESULT_NAME, color = INTERSECTION_RESULT_COLOR, width = INTERSECTION_RESULT_STROKE_WIDTH, creationIndex = allocIndex(state))
-    val pB = Point3D(b.x, b.y, b.z, INTERSECTION_RESULT_NAME, color = INTERSECTION_RESULT_COLOR, width = INTERSECTION_RESULT_STROKE_WIDTH, creationIndex = allocIndex(state))
+    val pA = Point3D(a.x, a.y, a.z, INTERSECTION_RESULT_NAME, color = INTERSECTION_RESULT_COLOR, width = INTERSECTION_RESULT_POINT_WIDTH, creationIndex = allocIndex(state))
+    val pB = Point3D(b.x, b.y, b.z, INTERSECTION_RESULT_NAME, color = INTERSECTION_RESULT_COLOR, width = INTERSECTION_RESULT_POINT_WIDTH, creationIndex = allocIndex(state))
     val seg3D = Segment3D(
         pA,
         pB,

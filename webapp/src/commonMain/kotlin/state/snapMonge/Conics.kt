@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import draw.mongescreen.objects.toModelPlaneEquation
 import draw.mongescreen.conicarcs.HyperbolaBasis
+import draw.mongescreen.conicarcs.hyperbolaBasisFrom
 import draw.mongescreen.conicarcs.planeEquationFromConic3D
 import draw.mongescreen.conicarcs.projectParabolaAndParam
 import draw.mongescreen.conicarcs.projectToHyperbola
@@ -29,6 +30,54 @@ import kotlin.math.abs
 import kotlin.math.absoluteValue
 import kotlin.math.max
 import kotlin.math.sqrt
+
+/**
+ * Nejbližší bod obou větví hyperboly k bodu [p] (ve stejných souřadnicích jako [basis]).
+ * Hrubé vzorkování parametru u ∈ [-uMax, uMax] + lokální zjemnění (ternární hledání),
+ * takže nezávisí na počátečním odhadu Newtonovy metody (ta u výstředných hyperbol občas
+ * skončila v jiném kritickém bodě a snap pak „nefungoval“ na velké části křivky).
+ */
+internal fun closestPointOnHyperbola(basis: HyperbolaBasis, p: Offset, uMax: Float = 6f): Offset? {
+    val (c, ex, ey, a, b) = basis
+    if (!(a > 1e-7f) || !(b > 1e-7f) || !p.x.isFinite() || !p.y.isFinite()) return null
+    val r = p - c
+    val qx = r.dot(ex).toDouble()
+    val qy = r.dot(ey).toDouble()
+    val ad = a.toDouble()
+    val bd = b.toDouble()
+
+    fun d2(u: Double, sX: Int): Double {
+        val dx = sX * ad * kotlin.math.cosh(u) - qx
+        val dy = bd * kotlin.math.sinh(u) - qy
+        return dx * dx + dy * dy
+    }
+
+    val steps = 240
+    val du = 2.0 * uMax / steps
+    var bestU = 0.0
+    var bestS = 1
+    var bestD = Double.POSITIVE_INFINITY
+    for (sX in intArrayOf(1, -1)) {
+        for (i in 0..steps) {
+            val u = -uMax + i * du
+            val d = d2(u, sX)
+            if (d < bestD) { bestD = d; bestU = u; bestS = sX }
+        }
+    }
+
+    var lo = (bestU - du).coerceAtLeast(-uMax.toDouble())
+    var hi = (bestU + du).coerceAtMost(uMax.toDouble())
+    repeat(40) {
+        val m1 = lo + (hi - lo) / 3.0
+        val m2 = hi - (hi - lo) / 3.0
+        if (d2(m1, bestS) < d2(m2, bestS)) hi = m2 else lo = m1
+    }
+    val u = (lo + hi) * 0.5
+    val x = (bestS * ad * kotlin.math.cosh(u)).toFloat()
+    val y = (bd * kotlin.math.sinh(u)).toFloat()
+    val on = c + ex * x + ey * y
+    return if (on.x.isFinite() && on.y.isFinite()) on else null
+}
 
 data class SnapResult(
     val conic: ConicSection2D, // Každý nárys je spojován s výsledkem.
@@ -203,6 +252,8 @@ fun snapConicNarys (state: MongeState,
                 continue
             }
 
+            // Nárysová hyperbola je uložená v nativních souřadnicích (x, z); kreslí se s flipem (x, -z).
+            // Stejná báze jako při kreslení (hyperbolaBasisFrom), jinak snap neleží na vykreslené křivce.
             val center = computeIntersection(
                 Offset(hyperInput.line1.point.x, hyperInput.line1.point.z),
                 Offset(hyperInput.line1.direction.x, hyperInput.line1.direction.y),
@@ -210,88 +261,17 @@ fun snapConicNarys (state: MongeState,
                 Offset(hyperInput.line2.direction.x, hyperInput.line2.direction.y)
             ) ?: continue
 
-            val axisRaw = hyperInput.axis.normalize()
-            val finalAxis = if ((hyperInput.vertex - center).dot(axisRaw) < 0f) -axisRaw else axisRaw
-            val otherDir = Offset(-finalAxis.y, finalAxis.x)
-
-            val a = (hyperInput.vertex - center).dot(finalAxis).absoluteValue
-
-            val v1 = hyperInput.line1.direction.normalize()
-            val v2 = hyperInput.line2.direction.normalize()
-
-            val v1x = v1.dot(finalAxis)
-            val v1y = v1.dot(otherDir)
-            val v2x = v2.dot(finalAxis)
-            val v2y = v2.dot(otherDir)
-
-            val slope1 = v1y / v1x
-            val slope2 = v2y / v2x
-
-            val b = a * ((abs(slope1) + abs(slope2)) / 2f)
-
-            val maxT = 2.5f
-
-            fun point(t: Float, sign: Float): Offset {
-                val x = a * t
-                val y = b * sqrt(t * t - 1f) * sign
-                return center + finalAxis * x + otherDir * y
-            }
-
-            var bestDist = Float.POSITIVE_INFINITY
-            var bestPoint: Offset? = null
-            for (sign in listOf(+1f, -1f)) {
-                val points = mutableListOf<Offset>()
-                points += point(1.0f, sign)
-                var t = 1.001f
-                while (t <= 1.2f) {
-                    points += point(t, sign)
-                    t += 0.002f  // jemnější krok
-                }
-
-// Hrubší vzorkování dál
-                while (t <= maxT) {
-                    points += point(t, sign)
-                    t += 0.02f
-                }
-                for (i in 0 until points.size - 1) {
-                    val p1 = points[i]
-                    val p2 = points[i + 1]
-
-                    val cursorNat =
-                        Offset(logicalCursor.x, -logicalCursor.y)
-
-
-                    val candNat = closestPointOnSegment(p1, p2, cursorNat)
-
-                    val candDisp =  Offset(candNat.x, -candNat.y)
-
-                    val dist = distanceToCursorScreen(candDisp)
-
-                    if (dist < bestDist && dist <= state.snapThreshold) {
-                        bestDist = dist
-                        bestPoint = candDisp
-                    }
-
-                    val mirror1 = center * 2f - p1
-                    val mirror2 = center * 2f - p2
-
-                    val mcNat = closestPointOnSegment(mirror1, mirror2, cursorNat)
-
-                    val mcDisp = Offset(mcNat.x, -mcNat.y)
-
-
-                    val mdist = distanceToCursorScreen(mcDisp)
-
-                    if (mdist < bestDist && mdist <= state.snapThreshold) {
-                        bestDist = mdist
-                        bestPoint = mcDisp
-                    }
-                }
-            }
-
-            if (bestPoint != null && bestDist <= state.snapThreshold / state.scale) {
-                results +=  SnapResult(conic,bestPoint,bestDist)
-
+            val basis = hyperbolaBasisFrom(
+                center, hyperInput.vertex, hyperInput.line1.direction.normalize(), hyperInput.axis
+            )
+            val cursorNat = Offset(logicalCursor.x, -logicalCursor.y)
+            // jen vykreslené části (conicArc ∩ viditelnost)
+            val candNat = (if (state.snapOnlyDrawnConicParts()) closestOnHyperbolaRanges(basis, state.drawnHyperbolaRanges(conic.id, basis), cursorNat)
+                           else closestPointOnHyperbola(basis, cursorNat)) ?: continue
+            val candDisp = Offset(candNat.x, -candNat.y)
+            val dist = distanceToCursorScreen(candDisp)
+            if (dist <= state.snapThreshold) {
+                results += SnapResult(conic, candDisp, dist)
             }
 
             continue
@@ -340,7 +320,9 @@ fun snapConicNarys (state: MongeState,
                 continue
             }
             val basis = ellipseBasisFromDiameters(p1, p2, p3)
-            val (_, pt) = ellipseParamAndProjection(basis, logicalCursor)
+            val drawnRanges = if (state.snapOnlyDrawnConicParts()) state.drawnEllipseRanges(conic.id, p1, p2, p3) else null
+            val pt = if (drawnRanges == null) ellipseParamAndProjection(basis, logicalCursor).second
+                     else closestOnEllipseRanges(p1, p2, p3, drawnRanges, logicalCursor) ?: continue
 
             val distScreen = distanceToCursorScreen(pt)
 
@@ -404,7 +386,9 @@ fun snapConicNarys (state: MongeState,
 
             val cursorNat = Offset(logicalCursor.x, -logicalCursor.y)
 
-            val (_, bestNat) = projectParabolaAndParam(vertex, focus, cursorNat)
+            val drawnRanges = if (state.snapOnlyDrawnConicParts()) state.drawnParabolaRanges(conic.id, vertex, focus) else null
+            val bestNat = if (drawnRanges == null) projectParabolaAndParam(vertex, focus, cursorNat).second
+                          else closestOnParabolaRanges(vertex, focus, drawnRanges, cursorNat) ?: continue
 
             val bestDisp = if (isMonge) {
                 Offset(bestNat.x, -bestNat.y)
@@ -613,49 +597,18 @@ fun snapConicPudorys (state: MongeState,
                 Offset(hyperInput.line2.direction.x, hyperInput.line2.direction.y)
             ) ?: continue // přeskoč, pokud se asymptoty neprotínají
 
-            val axisRaw = hyperInput.axis.normalize()
-            val finalAxis = if ((hyperInput.vertex - center).dot(axisRaw) < 0f) -axisRaw else axisRaw
-            val otherDir = Offset(-finalAxis.y, finalAxis.x)
-
-            val a = (hyperInput.vertex - center).dot(finalAxis).absoluteValue
-
-            // ✅ Použijeme obě asymptoty pro výpočet b
-            val v1 = hyperInput.line1.direction.normalize()
-            val v2 = hyperInput.line2.direction.normalize()
-
-            val v1x = v1.dot(finalAxis)
-            val v1y = v1.dot(otherDir)
-            val v2x = v2.dot(finalAxis)
-            val v2y = v2.dot(otherDir)
-
-            val slope1 = v1y / v1x
-            val slope2 = v2y / v2x
-
-            val b = a * ((abs(slope1) + abs(slope2)) / 2f)
-
-            var bestPoint: Offset? = null
-            var bestD2 = Float.POSITIVE_INFINITY
-
-            val basis = HyperbolaBasis(
-                center = center,
-                ex = finalAxis,
-                ey = otherDir,
-                a = a.coerceAtLeast(1e-6f),
-                b = b.coerceAtLeast(1e-6f)
+            // Stejná báze jako při kreslení (hyperbolaBasisFrom)
+            val basis = hyperbolaBasisFrom(
+                center, hyperInput.vertex, hyperInput.line1.direction.normalize(), hyperInput.axis
             )
-
-            for (branch in intArrayOf(1, -1)) {
-                val cand = projectToHyperbola(basis, logicalCursorRaw, branch)?.on ?: continue
-                if (!inScreenBox(cand)) continue
+            // jen vykreslené části (conicArc ∩ viditelnost)
+            val cand = if (state.snapOnlyDrawnConicParts()) closestOnHyperbolaRanges(basis, state.drawnHyperbolaRanges(conic.id, basis), logicalCursorRaw)
+                       else closestPointOnHyperbola(basis, logicalCursorRaw)
+            if (cand != null && inScreenBox(cand)) {
                 val d2 = distSqScreen(cand)
-                if (d2 <= thrSq && d2 < bestD2) {
-                    bestD2 = d2
-                    bestPoint = cand
+                if (d2 <= thrSq) {
+                    results += SnapResult(conic, cand, kotlin.math.sqrt(d2))
                 }
-            }
-
-            if (bestPoint != null) {
-                results += SnapResult(conic,bestPoint,kotlin.math.sqrt(bestD2))
             }
 
 
@@ -718,7 +671,9 @@ fun snapConicPudorys (state: MongeState,
             // ---------------------------------------------------------------
 
             val basis = ellipseBasisFromDiameters(p1, p2, p3)
-            val (_, pt) = ellipseParamAndProjection(basis, logicalCursor)
+            val drawnRanges = if (state.snapOnlyDrawnConicParts()) state.drawnEllipseRanges(conic.id, p1, p2, p3) else null
+            val pt = if (drawnRanges == null) ellipseParamAndProjection(basis, logicalCursor).second
+                     else closestOnEllipseRanges(p1, p2, p3, drawnRanges, logicalCursor) ?: continue
             if (inScreenBox(pt)) {
                 val d2 = distSqScreen(pt)
                 if (d2 <= thrSq) {
@@ -777,7 +732,9 @@ fun snapConicPudorys (state: MongeState,
             val p = axis.getDistance()
             if (p < 1e-6f) continue
 
-            val (_, bestPt) = projectParabolaAndParam(vertex, focus, cursor)
+            val drawnRanges = if (state.snapOnlyDrawnConicParts()) state.drawnParabolaRanges(conic.id, vertex, focus) else null
+            val bestPt = if (drawnRanges == null) projectParabolaAndParam(vertex, focus, cursor).second
+                         else closestOnParabolaRanges(vertex, focus, drawnRanges, cursor) ?: continue
             val bestDist = distanceToCursorScreen(bestPt)
 
             if (bestDist <= state.snapThreshold) {
@@ -857,34 +814,15 @@ fun snapConicBokorys(
                 continue
             }
 
-            val a = (hyperInput.vertex - center).dot(finalAxis).absoluteValue
-            val v1 = hyperInput.line1.direction.normalize()
-            val v2 = hyperInput.line2.direction.normalize()
-            val slope1 = v1.dot(otherDir) / v1.dot(finalAxis)
-            val slope2 = v2.dot(otherDir) / v2.dot(finalAxis)
-            val b = a * ((abs(slope1) + abs(slope2)) / 2f)
-
-            val basis = HyperbolaBasis(
-                center = center,
-                ex = finalAxis,
-                ey = otherDir,
-                a = a.coerceAtLeast(1e-6f),
-                b = b.coerceAtLeast(1e-6f)
+            val basis = hyperbolaBasisFrom(
+                center, hyperInput.vertex, hyperInput.line1.direction.normalize(), hyperInput.axis
             )
-
-            var bestPoint: Offset? = null
-            var bestDist = Float.POSITIVE_INFINITY
-            for (branch in intArrayOf(1, -1)) {
-                val candidate = projectToHyperbola(basis, logicalCursor, branch)?.on ?: continue
+            val candidate = closestPointOnHyperbola(basis, logicalCursor)
+            if (candidate != null) {
                 val dist = distanceToCursorScreen(candidate)
-                if (dist <= state.snapThreshold && dist < bestDist) {
-                    bestDist = dist
-                    bestPoint = candidate
+                if (dist <= state.snapThreshold) {
+                    results += SnapResult(conic, candidate, dist)
                 }
-            }
-
-            if (bestPoint != null) {
-                results += SnapResult(conic, bestPoint, bestDist)
             }
             continue
         }

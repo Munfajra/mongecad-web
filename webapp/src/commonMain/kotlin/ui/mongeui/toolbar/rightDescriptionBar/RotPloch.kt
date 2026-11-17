@@ -3,7 +3,7 @@ import utils.replaceAll
 
 import model.SOR_BOKORYS_MERIDIAN_ID_PREFIX
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier

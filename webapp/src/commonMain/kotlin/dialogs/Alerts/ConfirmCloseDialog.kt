@@ -8,7 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
+import i18n.tr
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -59,7 +60,7 @@ fun ConfirmCloseDialog(
                         color = colors.text,
                     )
                     Text(
-                        text = "Uložit změny ve výkresu „$fileName“ před zavřením?",
+                        text = tr("Uložit změny ve výkresu „{0}“ před zavřením?", fileName),
                         textAlign = TextAlign.Start,
                         color = colors.text.copy(alpha = 0.8f),
                         fontSize = 14f * ui.sp,

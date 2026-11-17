@@ -1,5 +1,6 @@
 package monge.input.quadrics
 
+import i18n.tr
 import androidx.compose.ui.geometry.Offset
 import model.Offset3D
 import model.Point3D
@@ -54,7 +55,8 @@ private const val TANGENT_TOL = 0.05f
  * do stejného undo kroku).
  */
 fun detectQuadricSurfaceAfter2DSegmentAdd(state: MongeState) {
-    if (state.projectionMode != ProjectionMode.MONGE && state.projectionMode != ProjectionMode.AXO) return
+    if (state.projectionMode != ProjectionMode.MONGE && state.projectionMode != ProjectionMode.AXO &&
+        state.projectionMode != ProjectionMode.KOTO) return
     try {
         if (detectCylindricalSurface2D(state)) return
         detectConicalSurface2D(state)
@@ -200,6 +202,15 @@ private fun detectionViews(state: MongeState): List<ViewCtx> {
                 .map { Seg2D(it.id, Offset(it.start.x, it.start.y), Offset(it.end.x, it.end.y)) }
         ))
     }
+    val pudorysView = ViewCtx(
+        name = "půdorys",
+        project = { Offset(it.x, it.y) },
+        segments = state.segmentsPudorys
+            .filter { it.parent == null && it.parentId == null && !it.isConicalSilhouette }
+            .map { Seg2D(it.id, Offset(it.start.x, it.start.y), Offset(it.end.x, it.end.y)) }
+    )
+    // Kótované promítání má jen průmětnu – obrysové tvořicí úsečky se hledají jen v ní.
+    if (state.projectionMode == ProjectionMode.KOTO) return listOf(pudorysView)
     return listOf(
             ViewCtx(
                 name = "půdorys",
@@ -317,7 +328,7 @@ private fun tryFinalizeCylinder(
         hideCylinderNonAxoProjectionsAfterAxoConstruction(state, surface, base.conic)
     }
 
-    state.consInfo.value = "Rozpoznána válcová plocha – konstrukce seskupena pod plochu ${surface.name}."
+    state.consInfo.value = tr("Rozpoznána válcová plocha – konstrukce seskupena pod plochu {0}.", surface.name)
     println("✅ Auto-detekce: válcová plocha z '${base.conic.name}' a '${top.conic.name}'.")
     state.triggerRedraw++
     return true
@@ -387,10 +398,12 @@ private fun tryFinalizeCone(
 
     rebuildConicalSilhouette2D(state, surface, apex)
     if (state.projectionMode == ProjectionMode.AXO) {
+        // ruční obrysové úsečky v axonometrii byly odstraněny – nahradí je obrys plochy (stejně jako u válce)
+        monge.input.quadrics.conicalsurface.rebuildConicalSilhouetteAxo(state, surface, apex)
         hideConeNonAxoProjectionsAfterAxoConstruction(state, surface, apex, base.conic)
     }
 
-    state.consInfo.value = "Rozpoznána kuželová plocha – konstrukce seskupena pod plochu ${surface.name}."
+    state.consInfo.value = tr("Rozpoznána kuželová plocha – konstrukce seskupena pod plochu {0}.", surface.name)
     println("✅ Auto-detekce: kuželová plocha z '${base.conic.name}', vrchol '${apex.name}'.")
     state.triggerRedraw++
     return true

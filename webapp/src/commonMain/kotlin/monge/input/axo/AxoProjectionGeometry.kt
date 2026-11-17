@@ -1,6 +1,7 @@
 package monge.input.axo
 
 import androidx.compose.ui.geometry.Offset
+import model.classes.AxoOverlayLine
 import model.classes.Line3D
 import model.classes.Line3DProjectionAxo
 import model.classes.OverlayAxoLine
@@ -102,6 +103,8 @@ fun Line3DProjectionAxo.axoOctantClipRange(state: MongeState): Pair<Float, Float
  * Rozsah může vyjít prázdný (first > second) – přímka pak není vykreslená vůbec.
  */
 fun OverlayAxoLine.axoVisibleTRange(state: MongeState): Pair<Float, Float>? {
+    // Pomocná přímka (overlay): jen vlastní ořez v parametrizaci p + t·dir (= currentAxoLineLocal).
+    if (this is AxoOverlayLine) return customTrimRange?.let { it.min to it.max }
     val line = this as? Line3DProjectionAxo ?: return null
     var tMin = Float.NEGATIVE_INFINITY
     var tMax = Float.POSITIVE_INFINITY

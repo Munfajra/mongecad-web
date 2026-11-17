@@ -4,6 +4,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.yield
+import i18n.tr
 import model.Mongeobjects
 import state.MongeState
 
@@ -51,7 +52,7 @@ fun handleIntersectionClick(state: MongeState) {
 
     if (state.intersectionPicks.size < 2) {
         state.consInfo.value =
-            "Průnik: vyber druhý objekt (1. = ${state.intersectionPicks.first().label})"
+            tr("Průnik: vyber druhý objekt (1. = {0})", state.intersectionPicks.first().label)
         return
     }
 

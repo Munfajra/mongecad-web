@@ -174,21 +174,6 @@ private fun bringAngleInto(t: Float, lo: Float): Float {
     return x
 }
 
-/** Jedna větev hyperboly BEZ omezení: [dashed ocásek, solid A..B, dashed ocásek] + větev (sX). */
-private fun hyperbolaBranchVisibleSegments(basis: HyperbolaBasis, A: Offset, B: Offset): Pair<Int, List<ConicSegment>>? {
-    val sx = if ((A - basis.center).dot(basis.ex) >= 0f) +1 else -1
-    val ua = projectToHyperbola(basis, A, sx)?.u ?: return null
-    val ub = projectToHyperbola(basis, B, sx)?.u ?: return null
-    if (!ua.isFinite() || !ub.isFinite()) return null
-    val lo = min(ua, ub); val hi = max(ua, ub)
-    val margin = max(hi - lo, 1.5f)
-    return sx to listOf(
-        ConicSegment(lo - margin, lo, LineStyle.Dashed),
-        ConicSegment(lo, hi, LineStyle.Solid),
-        ConicSegment(hi, hi + margin, LineStyle.Dashed)
-    )
-}
-
 // ── Per-typ finalizery viditelnosti (respektují zachycené omezení = conicArc) ──
 
 private fun MongeState.finalizeEllipseVisibility(conicId: String, p1: Offset, p2: Offset, p3: Offset): Boolean {
@@ -237,36 +222,91 @@ private fun MongeState.finalizeParabolaVisibility(conicId: String, vertex: Offse
     return true
 }
 
+/** Rozsah u plné (neomezené) větve – stejný jako drawConicHyperbola*. */
+private const val HYP_FULL_BRANCH_U = 3.5f
+
+/** Úseky v [lo,hi]: solid na sjednocení [solids] (oříznutých do [lo,hi]), zbytek dashed. */
+private fun hyperbolaVisibilitySegments(lo: Float, hi: Float, solids: List<Pair<Float, Float>>): List<ConicSegment> {
+    val clipped = solids
+        .map { (a, b) -> min(a, b).coerceIn(lo, hi) to max(a, b).coerceIn(lo, hi) }
+        .sortedBy { it.first }
+    val merged = mutableListOf<Pair<Float, Float>>()
+    for (iv in clipped) {
+        val last = merged.lastOrNull()
+        if (last != null && iv.first <= last.second + PARAM_EPS) {
+            merged[merged.lastIndex] = last.first to max(last.second, iv.second)
+        } else merged += iv
+    }
+    val segs = mutableListOf<ConicSegment>()
+    var cur = lo
+    for ((a, b) in merged) {
+        if (a - cur > PARAM_EPS) segs += ConicSegment(cur, a, LineStyle.Dashed)
+        segs += ConicSegment(a, b, LineStyle.Solid)
+        cur = max(cur, b)
+    }
+    if (hi - cur > PARAM_EPS) segs += ConicSegment(cur, hi, LineStyle.Dashed)
+    return segs
+}
+
+/**
+ * Viditelnost hyperboly. Zadané úseky i zachycené omezení (conicArc) se párují
+ * podle VĚTVE (sX), ne podle pořadí klikání – "větev 1" omezení může ležet na
+ * opačné větvi než první zadaný úsek viditelnosti. Dřívější párování podle indexu
+ * pak počítalo parametry na špatné větvi a druhé volání přepsalo výsledek, takže
+ * omezená větev neměla žádné úseky a renderer ji (nebo celou hyperbolu) nevykreslil.
+ */
 private fun MongeState.finalizeHyperbolaVisibility(conicId: String): Boolean {
     val input = hyperbolaInputsPudorys[conicId] ?: hyperbolaInputsNarys[conicId]
         ?: hyperbolaInputsBokorys[conicId] ?: hyperbolaInputsAxo[conicId] ?: return false
     val basis = buildHyperbolaBasis(input) ?: return false
-    var primary: List<ConicSegment>? = null
-    var secondary: List<ConicSegment>? = null
-    fun apply(visEnds: Pair<Offset, Offset>?, restrictEnds: Pair<Offset, Offset>?) {
-        if (visEnds == null) return
-        if (restrictEnds == null) {
-            val (sx, segs) = hyperbolaBranchVisibleSegments(basis, visEnds.first, visEnds.second) ?: return
-            if (sx >= 0) primary = segs else secondary = segs
-            return
+
+    fun sideOf(p: Offset): Int = if ((p - basis.center).dot(basis.ex) >= 0f) +1 else -1
+    fun uOf(p: Offset, sx: Int): Float? = projectToHyperbola(basis, p, sx)?.u?.takeIf { it.isFinite() }
+
+    val visArcs = listOfNotNull(hyperbolaArcBranch1[conicId], hyperbolaArcBranch2[conicId])
+    if (visArcs.isEmpty()) return false
+    val restrictions = listOfNotNull(visRestrictHypB1, visRestrictHypB2)
+    val hasRestriction = restrictions.isNotEmpty()
+    val previous = conicSegments[conicId]
+
+    fun sideSegments(sx: Int): List<ConicSegment>? {
+        val restr = restrictions.firstOrNull { sideOf(it.first) == sx }
+        // větev oříznutá conicArcem pryč → nekreslí se, viditelnost na ní nemá smysl
+        if (hasRestriction && restr == null) return null
+
+        val solids = visArcs.filter { sideOf(it.first) == sx }.mapNotNull { (a, b) ->
+            val ua = uOf(a, sx) ?: return@mapNotNull null
+            val ub = uOf(b, sx) ?: return@mapNotNull null
+            min(ua, ub) to max(ua, ub)
         }
-        val sx = if ((visEnds.first - basis.center).dot(basis.ex) >= 0f) +1 else -1
-        val uV1 = projectToHyperbola(basis, visEnds.first, sx)?.u ?: return
-        val uV2 = projectToHyperbola(basis, visEnds.second, sx)?.u ?: return
-        val uR1 = projectToHyperbola(basis, restrictEnds.first, sx)?.u ?: return
-        val uR2 = projectToHyperbola(basis, restrictEnds.second, sx)?.u ?: return
-        if (!uV1.isFinite() || !uV2.isFinite() || !uR1.isFinite() || !uR2.isFinite()) return
-        val lo = min(uR1, uR2); val hi = max(uR1, uR2)
-        val segs = clampedVisibilitySegments(lo, hi, min(uV1, uV2), max(uV1, uV2))
-        if (sx >= 0) primary = segs else secondary = segs
+        val prevSide = if (sx >= 0) previous?.primary?.takeIf { it.isNotEmpty() } else previous?.secondary?.takeIf { it.isNotEmpty() }
+
+        if (restr != null) {
+            val r1 = uOf(restr.first, sx) ?: return prevSide
+            val r2 = uOf(restr.second, sx) ?: return prevSide
+            val lo = min(r1, r2); val hi = max(r1, r2)
+            // bez nového úseku na této větvi: zachovej dřívější segmentaci, jinak celá plná
+            if (solids.isEmpty()) return prevSide ?: listOf(ConicSegment(lo, hi, LineStyle.Solid))
+            return hyperbolaVisibilitySegments(lo, hi, solids)
+        }
+
+        // bez omezení
+        if (solids.isEmpty()) {
+            return prevSide ?: listOf(ConicSegment(-HYP_FULL_BRANCH_U, HYP_FULL_BRANCH_U, LineStyle.Solid))
+        }
+        val sLo = solids.minOf { it.first }; val sHi = solids.maxOf { it.second }
+        val margin = max(sHi - sLo, 1.5f)
+        return hyperbolaVisibilitySegments(sLo - margin, sHi + margin, solids)
     }
-    apply(hyperbolaArcBranch1[conicId], visRestrictHypB1)
-    apply(hyperbolaArcBranch2[conicId], visRestrictHypB2)
-    if (primary == null && secondary == null) return false
-    setConicSegments(conicId, ConicSegmentation(primary ?: emptyList(), secondary))
+
+    val primary = sideSegments(+1)
+    val secondary = sideSegments(-1)
+    val ok = !(primary.isNullOrEmpty() && secondary.isNullOrEmpty())
+    if (ok) setConicSegments(conicId, ConicSegmentation(primary ?: emptyList(), secondary))
+    // vždy obnov původní omezení – jinak by zadaný úsek viditelnosti zůstal jako nový conicArc
     if (visRestrictHypB1 != null) hyperbolaArcBranch1[conicId] = visRestrictHypB1!! else hyperbolaArcBranch1.remove(conicId)
     if (visRestrictHypB2 != null) hyperbolaArcBranch2[conicId] = visRestrictHypB2!! else hyperbolaArcBranch2.remove(conicId)
-    return true
+    return ok
 }
 
 /**

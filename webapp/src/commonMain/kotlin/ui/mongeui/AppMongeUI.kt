@@ -9,7 +9,7 @@ import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.Divider
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -48,6 +48,7 @@ import ui.gl3d.Gl3DViewport
 import ui.mongeui.toolbar.rightDescriptionBar.RightSidebar
 import ui.theme.LocalMongeDimens
 import ui.windowCursor
+import ui.updateCanvasSizePreservingCenter
 import utils.System
 import utils.cursorToScreen
 import utils.format
@@ -439,7 +440,7 @@ fun AppMongeUI(state: MongeState, requestGlobalFocus: () -> Unit) {
                                 .focusRequester(state.focusRequester)
                                 .focusable()
                                 .pointerInput(state, canvasPointerHandler)
-                                .onSizeChanged { state.canvasSizePx = it }
+                                .onSizeChanged { updateCanvasSizePreservingCenter(state, it) }
                         ) {
                             Box(
                                 modifier = Modifier

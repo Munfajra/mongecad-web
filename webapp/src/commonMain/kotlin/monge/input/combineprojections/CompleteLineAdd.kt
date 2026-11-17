@@ -1,6 +1,7 @@
 package monge.input.combineprojections
 
 import utils.System
+import i18n.tr
 import androidx.compose.ui.geometry.Offset
 import state.reset3DLineNaming
 import serialization.commitSnapshot
@@ -23,8 +24,8 @@ import utils.getLogicalCursor
 import kotlin.math.abs
 
 private const val LINE_COMPLETION_EPS = 1e-6f
-private const val LINE_COMPLETION_PERPENDICULAR_TO_X12_MESSAGE =
-    "Přímka má průmět kolmý na osu x₁₂. Z těchto dvou čárových průmětů nelze jednoznačně sestavit prostorovou přímku."
+private val LINE_COMPLETION_PERPENDICULAR_TO_X12_MESSAGE: String get() =
+    tr("Přímka má průmět kolmý na osu x₁₂. Z těchto dvou čárových průmětů nelze jednoznačně sestavit prostorovou přímku.")
 
 fun CompleteLineAdd(state: MongeState, projection: Line2DProjection? = null) {
 

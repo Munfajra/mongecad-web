@@ -456,7 +456,7 @@ fun intersectSphereSegmentSolid(sphere: SphereSurface3D, solid: SegmentSolid3D, 
         val circle = ConicSection3D(
             p0 = center, u = plane.u, v = plane.v,
             matrix = Matrix3x3.fromCoefficients(1f, 0f, 1f, 0f, 0f, -rho * rho),
-            rawName = "k", a = rho, b = rho, creationIndex = allocIndex(state)
+            rawName = "", a = rho, b = rho, creationIndex = allocIndex(state)
         )
         val arcs = clipEllipseConicToFace(circle, face)
         if (arcs.isNotEmpty()) {

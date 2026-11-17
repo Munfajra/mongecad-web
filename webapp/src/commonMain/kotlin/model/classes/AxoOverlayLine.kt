@@ -13,10 +13,18 @@ data class AxoOverlayLine(
     val lineWidth: Float = 1f,
     val lineStyle: LineStyle = LineStyle.Solid,
     val color: Color = Color.Gray,
-    val creationIndex: Long = UNASSIGNED_INDEX
-): OverlayAxoLine {
+
+    val creationIndex: Long = UNASSIGNED_INDEX,
+    /** Vlastní ořez: viditelná je jen část p + t·dir pro t v rozsahu (null = celá přímka). */
+    override val customTrimRange: LineTrimRange? = null
+): OverlayAxoLine, CustomTrimmedLine2D {
+
     override val point: Offset
         get() = Offset(this.p.x, this.p.y)
     override val direction: Offset
         get() = this.dir
+
+    /** Kotva popisku: bod p, u ořezané přímky nejbližší bod viditelné části. */
+    val labelAnchor: Offset
+        get() = customTrimRange?.let { p + dir * 0f.coerceIn(it.min, it.max) } ?: p
 }

@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.runtime.Composable
@@ -32,7 +32,7 @@ fun PanModeToolButton(state: MongeState) {
     TooltipArea(
         tooltip = {
             Box(Modifier.background(Color.DarkGray).padding(6f * ui.dp)) {
-                Text("Posun plátna – táhne myš, hrot i jeden prst", color = Color.White)
+                Text("Posun plátna", color = Color.White)
             }
         },
         delayMillis = 500,

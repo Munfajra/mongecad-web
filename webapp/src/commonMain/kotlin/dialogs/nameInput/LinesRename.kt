@@ -3,6 +3,8 @@ package dialogs.nameInput
 
 import androidx.compose.material.LocalTextStyle
 import ui.components.MiniInputField
+import ui.components.NameParenthesesButton
+import ui.components.SymbolPickerButton
 import state.reset3DLineNaming
 import utils.withSuffixOnce
 import androidx.compose.foundation.background
@@ -16,7 +18,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +53,7 @@ import model.darker
 import model.lighter
 import serialization.SettingsManager
 import state.MongeState
+import model.Mongeobjects
 import ui.theme.LocalMongeDimens
 import ui.mongeui.toolbar.SkikoButton
 import ui.mongeui.toolbar.repeatCons
@@ -189,13 +192,20 @@ fun MongeTextField(
     onDone: (() -> Unit)? = null,
     focusRequester: FocusRequester? = null,
     requestInitialFocus: Boolean = false,
+    disabledTextColor: Color? = null,
+    showSymbolPicker: Boolean = false,
+    onFocusChange: (Boolean) -> Unit = {},
 
     // ✅ kdykoliv se tohle číslo změní, field tvrdě převezme `value`
     forceSetToken: Int = 0,
+
+    // ✅ aplikuje se jen na samotné vstupní okénko (ne na label nad ním) – např. pro zvýraznění v tutoriálu
+    fieldModifier: Modifier = Modifier,
 ) {
     val colors = LocalMongeColors.current
     val focusColor = colors.selected
     val unfocusedColor = colors.base
+    val resolvedTextColor = if (enabled) colors.text else disabledTextColor ?: colors.base.copy(alpha = 0.6f)
 
     var isFocused by remember { mutableStateOf(false) }
     val internalFocusRequester = remember { FocusRequester() }
@@ -213,7 +223,7 @@ fun MongeTextField(
 
     // ✅ běžná synchronizace zvenku (např. load stavu)
     LaunchedEffect(value) {
-        if (!isFocused && tfv.text != value) {
+        if (tfv.text != value) {
             tfv = tfv.copy(text = value, selection = TextRange(value.length))
         }
     }
@@ -231,8 +241,12 @@ fun MongeTextField(
             Text(it, fontSize = 12f*ui.sp, color = colors.text, modifier = Modifier.padding(bottom = 2f*ui.dp))
         }
 
-        BasicTextField(
-            value = tfv,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6f * ui.dp)
+        ) {
+            BasicTextField(
+                value = tfv,
             onValueChange = { incoming ->
                 if (!enabled) return@BasicTextField
 
@@ -267,34 +281,51 @@ fun MongeTextField(
             textStyle = TextStyle(
                 fontFamily = LocalTextStyle.current.fontFamily,  // dolní indexy – viz ui/theme/AppFont.kt
                 fontSize = fontSize,
-                color = if (enabled) colors.text else colors.base.copy(alpha = 0.6f),
+                color = resolvedTextColor,
                 fontWeight = FontWeight.SemiBold,
                 textAlign = TextAlign.Center
             ),
-            modifier = Modifier
-                .focusRequester(fieldFocusRequester)
-                .width(width)
-                .height(height)
-                .border(1.dp, if (isFocused) focusColor else unfocusedColor, RoundedCornerShape(4f*ui.dp))
-                .background(if (colors.isDark) colors.background.copy(alpha = 0.1f).lighter(0.8f) else
-                    colors.background.copy(alpha = 0.1f).darker(0.2f), RoundedCornerShape(4f*ui.dp))
-                .padding(horizontal = 4f*ui.dp, vertical = 2f*ui.dp)
-                .onFocusChanged { isFocused = it.isFocused },
-            decorationBox = { inner ->
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    if (tfv.text.isEmpty()) {
-                        Text(
-                            placeholder,
-                            fontSize = fontSize,
-                            color = colors.text,
-                            fontWeight = FontWeight.Medium,
-                            textAlign = TextAlign.Center
-                        )
+                modifier = Modifier
+                    .focusRequester(fieldFocusRequester)
+                    .width(width)
+                    .height(height)
+                    .then(fieldModifier)
+                    .border(1.dp, if (isFocused) focusColor else unfocusedColor, RoundedCornerShape(4f*ui.dp))
+                    .background(if (colors.isDark) colors.background.copy(alpha = 0.1f).lighter(0.8f) else
+                        colors.background.copy(alpha = 0.1f).darker(0.2f), RoundedCornerShape(4f*ui.dp))
+                    .padding(horizontal = 4f*ui.dp, vertical = 2f*ui.dp)
+                    .onFocusChanged {
+                        isFocused = it.isFocused
+                        onFocusChange(it.isFocused)
+                    },
+                decorationBox = { inner ->
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        if (tfv.text.isEmpty()) {
+                            Text(
+                                placeholder,
+                                fontSize = fontSize,
+                                color = resolvedTextColor,
+                                fontWeight = FontWeight.Medium,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                        inner()
                     }
-                    inner()
+                }
+            )
+
+            if (showSymbolPicker) {
+                SymbolPickerButton(scale = ui, enabled = enabled) { symbol ->
+                    val start = minOf(tfv.selection.start, tfv.selection.end).coerceIn(0, tfv.text.length)
+                    val end = maxOf(tfv.selection.start, tfv.selection.end).coerceIn(start, tfv.text.length)
+                    val updatedText = tfv.text.replaceRange(start, end, symbol)
+                    val caret = start + symbol.length
+                    tfv = tfv.copy(text = updatedText, selection = TextRange(caret))
+                    onValueChange(updatedText)
+                    fieldFocusRequester.requestFocus()
                 }
             }
-        )
+        }
     }
 }
 
@@ -304,6 +335,8 @@ private fun TextRange.constrain(min: Int, max: Int): TextRange {
     val e = end.coerceIn(min, max)
     return TextRange(s, e)
 }
+
+private enum class ActiveNameField { NAME, UPPER_INDEX, LOWER_INDEX }
 
 
 @Composable
@@ -324,7 +357,13 @@ fun NameWithIndicesRow(
     onKotaChange: (String) -> Unit = {},
     kotaLabel: String = "Kóta",
     kotaNumericOnly: Boolean = false,
-    onSubmit: (() -> Unit)? = null
+    onSubmit: (() -> Unit)? = null,
+    /** Zobrazí pod vstupy ovládání pro obalení aktuálního názvu zvolenými závorkami. */
+    showParenthesesButton: Boolean = false,
+    /** Aplikuje se jen na vstupní okénko pole Název (ne na jeho label) – např. pro zvýraznění v tutoriálu. */
+    nameFieldModifier: Modifier = Modifier,
+    /** Aplikuje se jen na vstupní okénko pole Kóta. */
+    kotaFieldModifier: Modifier = Modifier
 ) {
     val ui= SettingsManager.current.UIscale/75f
     val idxWidth  = 48f*ui.dp
@@ -332,7 +371,8 @@ fun NameWithIndicesRow(
     val supFR  = remember { FocusRequester() }
     val lowSupFR = remember { FocusRequester() }
     val kotaFR = remember { FocusRequester() }
-    Row(
+    var activeNameField by remember { mutableStateOf(ActiveNameField.NAME) }
+    Column(
         modifier = modifier.then(
             if (onSubmit != null) {
                 Modifier.onPreviewKeyEvent { e ->
@@ -347,70 +387,104 @@ fun NameWithIndicesRow(
                 Modifier
             }
         ),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8f*ui.dp)
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6f * ui.dp)
     ) {
-        /* 1️⃣ Název */
-        MongeTextField(
-            value = name,
-            onValueChange = onNameChange,
-            label = "Název",
-            keyboardOptions = keyboardOptions,
-            keyboardActions = keyboardActions,
-            focusRequester = nameFR,
-            requestInitialFocus = true,
-            singleLine = true,
-            modifier = Modifier
-                .width(80f*ui.dp)
-                .height(60f*ui.dp)
-        )
-
-        /* 2️⃣ Horní a dolní index */
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4f*ui.dp),
-            modifier = Modifier.width(idxWidth)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8f * ui.dp)
         ) {
-            MiniInputField(
-                ui=ui,
-                value = superscript,
-                onValueChange = onSupChange,
-                placeholder = "",
-                numericOnly = false,
-                modifier = Modifier.focusRequester(supFR),
-                onTabPrev = { nameFR.requestFocus() },
-                onTabNext = {
-                    when {
-                        lowerSup -> lowSupFR.requestFocus()
-                        showKota -> kotaFR.requestFocus()
-                        else -> {} // nebo onDone?
-                    }
-                }
+            /* 1️⃣ Název */
+            MongeTextField(
+                value = name,
+                onValueChange = onNameChange,
+                label = "Název",
+                keyboardOptions = keyboardOptions,
+                keyboardActions = keyboardActions,
+                focusRequester = nameFR,
+                requestInitialFocus = true,
+                singleLine = true,
+                width = 80f * ui.dp,
+                modifier = Modifier.height(60f*ui.dp),
+                fieldModifier = nameFieldModifier,
+                onFocusChange = { if (it) activeNameField = ActiveNameField.NAME }
             )
 
-            if (lowerSup) {
+            /* 2️⃣ Horní a dolní index */
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4f*ui.dp),
+                modifier = Modifier.width(idxWidth)
+            ) {
                 MiniInputField(
                     ui=ui,
-                    value = lowersuperscript,
-                    onValueChange = onLowerSupChange,
+                    value = superscript,
+                    onValueChange = onSupChange,
                     placeholder = "",
                     numericOnly = false,
-                    modifier = Modifier.focusRequester(lowSupFR),
-                    onTabPrev = { supFR.requestFocus() },
-                    onTabNext = { if (showKota) kotaFR.requestFocus() }
+                    modifier = Modifier.focusRequester(supFR),
+                    onFocusChange = { if (it) activeNameField = ActiveNameField.UPPER_INDEX },
+                    onTabPrev = { nameFR.requestFocus() },
+                    onTabNext = {
+                        when {
+                            lowerSup -> lowSupFR.requestFocus()
+                            showKota -> kotaFR.requestFocus()
+                            else -> {} // nebo onDone?
+                        }
+                    }
+                )
+
+                if (lowerSup) {
+                    MiniInputField(
+                        ui=ui,
+                        value = lowersuperscript,
+                        onValueChange = onLowerSupChange,
+                        placeholder = "",
+                        numericOnly = false,
+                        modifier = Modifier.focusRequester(lowSupFR),
+                        onFocusChange = { if (it) activeNameField = ActiveNameField.LOWER_INDEX },
+                        onTabPrev = { supFR.requestFocus() },
+                        onTabNext = { if (showKota) kotaFR.requestFocus() }
+                    )
+                }
+            }
+
+            SymbolPickerButton(scale = ui) { symbol ->
+                when (activeNameField) {
+                    ActiveNameField.NAME -> {
+                        onNameChange(name + symbol)
+                        nameFR.requestFocus()
+                    }
+                    ActiveNameField.UPPER_INDEX -> {
+                        onSupChange(superscript + symbol)
+                        supFR.requestFocus()
+                    }
+                    ActiveNameField.LOWER_INDEX -> {
+                        onLowerSupChange(lowersuperscript + symbol)
+                        lowSupFR.requestFocus()
+                    }
+                }
+            }
+
+            /* 3️⃣ Kóta (volitelně) */
+            if (showKota) {
+                MongeTextField(
+                    value = kota,
+                    onValueChange = onKotaChange,
+                    label = kotaLabel,
+                    numericOnly = kotaNumericOnly,
+                    modifier = Modifier.focusRequester(kotaFR),
+                    fieldModifier = kotaFieldModifier,
+
                 )
             }
         }
 
-        /* 3️⃣ Kóta (volitelně) */
-        if (showKota) {
-            MongeTextField(
-                value = kota,
-                onValueChange = onKotaChange,
-                label = kotaLabel,
-                numericOnly = kotaNumericOnly,
-                modifier = Modifier.focusRequester(kotaFR),
-
+        if (showParenthesesButton) {
+            NameParenthesesButton(
+                name = name,
+                onNameChange = onNameChange,
+                ui = ui
             )
         }
     }
@@ -470,6 +544,8 @@ fun NameLineNarysDialog(state: MongeState) {
         if (state.skipnaming) {
             state.inputName=""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
             MongeDialog(
                 onDismissRequest = {
@@ -570,6 +646,8 @@ fun NamedLineBokorysDialog(state: MongeState) {
         if (state.skipnaming) {
             state.inputName=""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
         MongeDialog(
             onDismissRequest = {
@@ -664,6 +742,9 @@ fun NameLinePudorysDialog(state: MongeState) {
             setProjectionPhase("pudorys_start", state)
             state.rename.lineBeingRenamedPudorys = null
             state.selectedLineForParallelPudorys = null
+            // Nástroj Přímka zůstal z předchozího kroku aktivní – bez přepnutí na NONE by
+            // nebylo možné tento (samostatný) průmět vybrat a doplnit tlačítkem + (viz
+            // handleSelectionPudorysLine, které to u drawobjects==LINES bez modifikátoru nedovolí).
             commitSnapshot(state)
             repeatCons(state)
             updateConstructionInfo(state)
@@ -671,6 +752,8 @@ fun NameLinePudorysDialog(state: MongeState) {
         if (state.skipnaming) {
             state.inputName = ""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
 
             MongeDialog(
@@ -769,6 +852,8 @@ fun NameAOLineDialog(state: MongeState) {
         if (state.skipnaming) {
             state.inputName = ""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
 
         MongeDialog(
@@ -797,6 +882,7 @@ fun NameAOLineDialog(state: MongeState) {
                     onLowerSupChange = { state.inputLowerSuperscript = it },
                     onSupChange = { state.inputSuperscript = it },
                     onSubmit = { confirm() },
+                    showParenthesesButton = true,
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
             },
@@ -871,6 +957,8 @@ fun NameAxoLineDialog(state: MongeState) {
         if (state.skipnaming) {
             state.inputName = ""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
 
         MongeDialog(
@@ -1528,6 +1616,8 @@ fun RenameHelpLineNarysDialog(state: MongeState) {
             state.inputSuperscript=""
             state.inputLowerSuperscript = ""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
         /* DIALOG */
             MongeDialog(
@@ -1551,6 +1641,7 @@ fun RenameHelpLineNarysDialog(state: MongeState) {
                         onSubmit = { confirm() },
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                         onLowerSupChange = { state.inputLowerSuperscript = it },
+                        showParenthesesButton = true,
                     )
                 },
                 confirmButton = {
@@ -1649,6 +1740,8 @@ fun RenameHelpLinePudorysDialog(state: MongeState) {
             state.inputSuperscript=""
             state.inputLowerSuperscript = ""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
         val label = if (state.projectionMode== ProjectionMode.PLANE) "Název přímky" else "Název pomocné přímky"
         /* DIALOG */
@@ -1673,6 +1766,7 @@ fun RenameHelpLinePudorysDialog(state: MongeState) {
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                         lowersuperscript = state.inputLowerSuperscript,
                         onLowerSupChange = { state.inputLowerSuperscript = it },
+                        showParenthesesButton = true,
                     )
                 },
                 confirmButton = {
@@ -1766,6 +1860,8 @@ fun RenameAOLineDialog(state: MongeState) {
             state.inputSuperscript=""
             state.inputLowerSuperscript = ""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
         /* DIALOG */
         MongeDialog(
@@ -1789,6 +1885,7 @@ fun RenameAOLineDialog(state: MongeState) {
                     modifier = Modifier.align(Alignment.CenterHorizontally),
                     lowersuperscript = state.inputLowerSuperscript,
                     onLowerSupChange = { state.inputLowerSuperscript = it },
+                    showParenthesesButton = true,
                 )
             },
             confirmButton = {
@@ -1846,6 +1943,16 @@ fun Name3DLineDialog(state: MongeState) {
                 state.rename.lineBeingRenamedNarys = upd
             }
 
+            /* 2b) axonometrický a bokorysný průmět (axonometrie) dědí jméno z 3D přímky */
+            state.lines3DAxo.indices.filter { state.lines3DAxo[it].parent?.id == old3D.id }.forEach { i ->
+                val old = state.lines3DAxo[i]
+                state.lines3DAxo[i] = old.copy(parent = new3D, showInAxoInitial = old.showInAxo)
+            }
+            state.lines3DBokorys.indices.filter { state.lines3DBokorys[it].parent?.id == old3D.id }.forEach { i ->
+                val old = state.lines3DBokorys[i]
+                state.lines3DBokorys[i] = old.copy(parent = new3D, showInAxoInitial = old.showInAxo)
+            }
+
             /* 3️⃣ Aktualizuj body (pokud existují) */
             state.rename.pointPudorysBeingRenamed?.let { pt ->
                 state.pointsPudorys.replace(pt, pt.copy(name = base))
@@ -1863,6 +1970,8 @@ fun Name3DLineDialog(state: MongeState) {
         if (state.skipnaming) {
             state.inputName=""
             confirm()
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
 
             MongeDialog(

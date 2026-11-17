@@ -830,15 +830,8 @@ fun handleSelectionAxoLine(
         return
     }
     val snapped = state.snappedAxoPoint
-    if (snapped != null) {
-        val snappedX = snapped.y
-        val snappedY = snapped.y
-        val isNearPoint = state.pointsAxo.any {
-            abs(it.x - snappedX) < 0.01f && abs(it.y - snappedY) < 0.01f
-        }
-
-        if (isNearPoint) return
-    }
+    // přichycený bod (objekt ze seznamu) má přednost před přímkou
+    if (snapped != null && state.pointsAxo.any { it === snapped }) return
 
     val isNearSegment = state.snappedSegmentAxo!=null
     if (isNearSegment) return

@@ -801,7 +801,7 @@ fun intersectPlaneCone(plane: Plane3D, cone: ConicalSurface3D, state: MongeState
         u = cutU,
         v = cutV,
         matrix = cutMatrix,
-        rawName = "ρ",
+        rawName = "",
         color = cone.color,
         strokeWidth = cone.wireWidth,
         creationIndex = allocIndex(state)
@@ -814,7 +814,7 @@ fun intersectPlaneCone(plane: Plane3D, cone: ConicalSurface3D, state: MongeState
             baseConic = conic,
             planeN = planeN,
             planeD = eq.d,
-            conic = rawCut.copy(rawName = "ε")
+            conic = rawCut.copy(rawName = "")
         )
         ConicKind.PARABOLA -> addFiniteConeParabolaIntersection(
             state = state,
@@ -822,10 +822,10 @@ fun intersectPlaneCone(plane: Plane3D, cone: ConicalSurface3D, state: MongeState
             baseConic = conic,
             planeN = planeN,
             planeD = eq.d,
-            conic = rawCut.copy(rawName = "π")
+            conic = rawCut.copy(rawName = "")
         )
         ConicKind.HYPERBOLA -> {
-            val hyperbola = canonicalHyperbolaForSampling(rawCut.copy(rawName = "η", creationIndex = allocIndex(state)))
+            val hyperbola = canonicalHyperbolaForSampling(rawCut.copy(rawName = "", creationIndex = allocIndex(state)))
             if (hyperbola == null) {
                 notifyEmptyIntersection(state)
                 return
@@ -898,7 +898,7 @@ internal fun coneSectionConic(
     )
     val rawCut = ConicSection3D(
         p0 = cutP0, u = cutU, v = cutV, matrix = cutMatrix,
-        rawName = "ρ", color = cone.color, strokeWidth = cone.wireWidth, creationIndex = creationIndex
+        rawName = "", color = cone.color, strokeWidth = cone.wireWidth, creationIndex = creationIndex
     )
 
     return when (classifyConic2D(cutMatrix)) {
@@ -907,14 +907,14 @@ internal fun coneSectionConic(
             val matrix = Matrix3x3.fromCoefficients(1f / (el.a * el.a), 0f, 1f / (el.b * el.b), 0f, 0f, -1f)
             ConicKindPublic.ELLIPSE to ConicSection3D(
                 p0 = el.center3D, u = el.uRot.normalize(), v = el.vRot.normalize(),
-                matrix = matrix, rawName = "ε", color = cone.color, strokeWidth = cone.wireWidth,
+                matrix = matrix, rawName = "", color = cone.color, strokeWidth = cone.wireWidth,
                 a = el.a, b = el.b, creationIndex = creationIndex
             )
         }
         ConicKind.PARABOLA ->
-            ConicKindPublic.PARABOLA to canonizeParabolaFrame(rawCut.copy(rawName = "π"))
+            ConicKindPublic.PARABOLA to canonizeParabolaFrame(rawCut.copy(rawName = ""))
         ConicKind.HYPERBOLA -> {
-            val hyp = canonicalHyperbolaForSampling(rawCut.copy(rawName = "η")) ?: return null
+            val hyp = canonicalHyperbolaForSampling(rawCut.copy(rawName = "")) ?: return null
             ConicKindPublic.HYPERBOLA to hyp
         }
     }
@@ -1098,7 +1098,7 @@ private fun cylinderPlaneSectionEllipse(
         u = cutEllipse.uRot.normalize(),
         v = cutEllipse.vRot.normalize(),
         matrix = matrix,
-        rawName = "ε",
+        rawName = "",
         color = cylinder.color,
         strokeWidth = cylinder.wireWidth,
         a = cutEllipse.a,
@@ -1821,7 +1821,7 @@ private fun addCircleInPlane(state: MongeState, center: Offset3D, nUnit: Offset3
     val matrix = Matrix3x3.fromCoefficients(1f, 0f, 1f, 0f, 0f, -rho * rho)
     val conic3D = ConicSection3D(
         p0 = center, u = u, v = v, matrix = matrix,
-        rawName = "k", a = rho, b = rho, creationIndex = allocIndex(state)
+        rawName = "", a = rho, b = rho, creationIndex = allocIndex(state)
     )
     addIntersectionConic3D(state, conic3D)
 }

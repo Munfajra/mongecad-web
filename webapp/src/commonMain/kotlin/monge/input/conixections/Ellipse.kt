@@ -72,7 +72,7 @@ fun handleEllipseConstructionPudorys(logical: Offset, state: MongeState) {
                 d = conic.d,
                 e = conic.e,
                 f = conic.f,
-                rawName = state.inputName.takeIf { it.isNotBlank() } ?: "ε",
+                rawName = "",
                 localColor = color,
                 strokeWidth = width,
                 lineStyle = style, creationIndex = allocIndex(state)
@@ -206,7 +206,7 @@ fun handleEllipseConstructionNarys(logical: Offset, state: MongeState) {
                 d = c.d,
                 e = c.e,
                 f = c.f,
-                rawName = state.inputName.takeIf { it.isNotBlank() } ?: "ε",
+                rawName = "",
                 localColor = state.currentLineStyleSettings.color,
                 strokeWidth = state.currentLineStyleSettings.strokeWidth,
                 lineStyle = state.currentLineStyleSettings.style, creationIndex = allocIndex(state)

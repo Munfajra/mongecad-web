@@ -7,7 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,7 +49,7 @@ private fun Point3DNarys.labelBaseName(): String =
 
 private fun Point3DNarys.labelText(state: MongeState): String {
     val part = labelPart(state)
-    return part.base + part.superscript
+    return part.plainText()
 }
 
 private fun Point3DNarys.labelPart(state: MongeState): RichLabelPart {
@@ -65,7 +65,7 @@ private fun Point3DNarys.labelPart(state: MongeState): RichLabelPart {
         else
             ""
     val sup = (localSuperscript ?: parent?.superscript).orEmpty()
-    return RichLabelPart(base = baseName + suffix + kotaSuffix, superscript = sup)
+    return RichLabelPart(base = baseName + suffix, superscript = sup, afterIndices = kotaSuffix)
 }
 
 private fun Point3DAxo.axoLabelBaseName(): String =
@@ -86,6 +86,13 @@ private fun Point3DAxo.axoLabelPart(state: MongeState): RichLabelPart {
     val sup = (localSuperscript ?: parent?.superscript).orEmpty()
     return RichLabelPart(base = baseName + suffix, superscript = sup)
 }
+
+/** Logické pozice popisků bodů v nártysu (pro slučování s pomocnými body). */
+internal fun narysPointHostKeys(state: MongeState): Set<String> =
+    if (state.projectionMode != ProjectionMode.MONGE) emptySet()
+    else state.pointsNarys
+        .filter { it.showInAxo && !it.isSegmentEndpoint && it.labelBaseName().isNotBlank() }
+        .mapTo(mutableSetOf()) { logicalPositionKey(Offset(it.x, -it.z)) }
 
 private fun narysPointLabelGroups(
     state: MongeState,
@@ -197,9 +204,13 @@ fun LabelsNarysPoints(state: MongeState,
         val projectionLabels = group.points.map { it.labelPart(state) }
         val labelParts = (
             projectionLabels +
-                if (state.projectionMode == ProjectionMode.AXO) axoLabelsByKey[group.key].orEmpty() else emptyList()
-            ).distinctBy { "${it.base}\u0000${it.superscript}" }
-        val labelKey = labelParts.joinToString("|") { "${it.base}^${it.superscript}" }
+                (if (state.projectionMode == ProjectionMode.AXO) axoLabelsByKey[group.key].orEmpty() else emptyList()) +
+                aidPartsAt(state, state.showConstruction.value, group.logicalBase)
+            ).distinctBy { "${it.base}\u0000${it.superscript}|${it.subscript}|${it.afterIndices}" }
+        val labelKey = labelParts.joinToString("|") { "${it.base}^${it.superscript}|${it.subscript}|${it.afterIndices}" }
+        val hostedEntries = if (state.showConstruction.value && state.projectionMode != ProjectionMode.AXO)
+            aidPickEntries(state, aidLabelPlan(state).hostedIds[logicalPositionKey(group.logicalBase)].orEmpty())
+        else emptyList()
 
         // škálování fontu stejně jako v pudorysu
         val s = if (SettingsManager.current.scaleLabelsWithCanvas) scale else 1f
@@ -272,12 +283,20 @@ fun LabelsNarysPoints(state: MongeState,
 
             onDoubleTap = {
                 if (state.drawobjects == Mongeobjects.NONE) {
-                    if (group.points.size == 1) startNarysPointRename(state, firstPoint)
+                    if (group.points.size == 1 && hostedEntries.isEmpty()) startNarysPointRename(state, firstPoint)
                     else pickerOpen = true
                 }
             }
         )
-        if (pickerOpen) {
+        if (pickerOpen && hostedEntries.isNotEmpty()) {
+            LabelPickerPopup(
+                anchor = hitTopLeft + Offset(0f, hitSize.height + 4f),
+                entries = group.points.map { p ->
+                    PickEntry(p.labelText(state)) { startNarysPointRename(state, p) }
+                } + hostedEntries,
+                onDismiss = { pickerOpen = false }
+            )
+        } else if (pickerOpen) {
             NarysPointLabelPickerPopup(
                 anchor = hitTopLeft + Offset(0f, hitSize.height + 4f),
                 points = group.points,
@@ -294,7 +313,8 @@ fun DrawScope.drawPointNarysLabelsExport(
     offset: Offset,
     fontPx: Float = 6f,
     pxFactor: Float = 1f,
-    projector: (Point3DNarys) -> Offset = { Offset(it.x, it.z) }
+    projector: (Point3DNarys) -> Offset = { Offset(it.x, it.z) },
+    includeHelpers: Boolean = state.showConstruction.value
 ) {
     val labelScale = exportLabelScale(state, scale, pxFactor)
 
@@ -309,8 +329,9 @@ fun DrawScope.drawPointNarysLabelsExport(
         val projectionLabels = group.points.map { it.labelPart(state) }
         val labelParts = (
             projectionLabels +
-                if (isAxo) axoLabelsByKey[group.key].orEmpty() else emptyList()
-            ).distinctBy { "${it.base}\u0000${it.superscript}" }
+                (if (isAxo) axoLabelsByKey[group.key].orEmpty() else emptyList()) +
+                aidPartsAt(state, includeHelpers, group.logicalBase)
+            ).distinctBy { "${it.base}\u0000${it.superscript}|${it.subscript}|${it.afterIndices}" }
 
         val pos = if (isAxo) {
             val userLocal = group.points

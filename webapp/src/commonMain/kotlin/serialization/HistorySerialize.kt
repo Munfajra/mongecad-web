@@ -144,6 +144,7 @@ data class SerializableMongeSnapshot(
     val labelOffsetsSegmentsPudorys: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsSegmentsNarys: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsSegmentsBokorys: Map<String, SerializableOffset> = emptyMap(),
+    val labelOffsetsConics: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsSegmentsAxo: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsHelpSegmentsPudorys: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsHelpSegmentsNarys: Map<String, SerializableOffset> = emptyMap(),
@@ -297,6 +298,7 @@ fun MongeSnapshot.toSerializable(): SerializableMongeSnapshot = SerializableMong
     labelOffsetsSegmentsPudorys = labelOffsetsSegmentsPudorys.mapValues { it.value.toSerializable() },
     labelOffsetsSegmentsNarys = labelOffsetsSegmentsNarys.mapValues { it.value.toSerializable() },
     labelOffsetsSegmentsBokorys = labelOffsetsSegmentsBokorys.mapValues { it.value.toSerializable() },
+    labelOffsetsConics = labelOffsetsConics.mapValues { it.value.toSerializable() },
     labelOffsetsSegmentsAxo = labelOffsetsSegmentsAxo.mapValues { it.value.toSerializable() },
     labelOffsetsHelpSegmentsPudorys = labelOffsetsHelpSegmentsPudorys.mapValues { it.value.toSerializable() },
     labelOffsetsHelpSegmentsNarys = labelOffsetsHelpSegmentsNarys.mapValues { it.value.toSerializable() },
@@ -544,6 +546,7 @@ fun SerializableMongeSnapshot.toRuntime(): MongeSnapshot {
     val labelOffsetsSegmentsPudorysRt = labelOffsetsSegmentsPudorys.mapValues { it.value.toOffset() }
     val labelOffsetsSegmentsNarysRt = labelOffsetsSegmentsNarys.mapValues { it.value.toOffset() }
     val labelOffsetsSegmentsBokorysRt = labelOffsetsSegmentsBokorys.mapValues { it.value.toOffset() }
+    val labelOffsetsConicsRt = labelOffsetsConics.mapValues { it.value.toOffset() }
     val labelOffsetsSegmentsAxoRt = labelOffsetsSegmentsAxo.mapValues { it.value.toOffset() }
     val labelOffsetsHelpSegmentsPudorysRt = labelOffsetsHelpSegmentsPudorys.mapValues { it.value.toOffset() }
     val labelOffsetsHelpSegmentsNarysRt = labelOffsetsHelpSegmentsNarys.mapValues { it.value.toOffset() }
@@ -649,6 +652,7 @@ fun SerializableMongeSnapshot.toRuntime(): MongeSnapshot {
         labelOffsetsSegmentsPudorys = labelOffsetsSegmentsPudorysRt,
         labelOffsetsSegmentsNarys = labelOffsetsSegmentsNarysRt,
         labelOffsetsSegmentsBokorys = labelOffsetsSegmentsBokorysRt,
+        labelOffsetsConics = labelOffsetsConicsRt,
         labelOffsetsSegmentsAxo = labelOffsetsSegmentsAxoRt,
         labelOffsetsHelpSegmentsPudorys = labelOffsetsHelpSegmentsPudorysRt,
         labelOffsetsHelpSegmentsNarys = labelOffsetsHelpSegmentsNarysRt,
@@ -683,6 +687,21 @@ fun MongeState.canUndoNow(): Boolean {
 fun MongeState.canRedoNow(): Boolean {
     historyVersion
     return canRedo(history)
+}
+
+/**
+ * Během tutoriálu uživatel nesmí vracet / opakovat kroky (Zpět/Vpřed, Ctrl+Z/Y, menu), jinak by
+ * rozbil stav úlohy. Interní `undo(state)` z evaluátorů tutoriálu tím zablokovaný není.
+ */
+
+
+/** Uživatelský undo/redo (menu, zkratky, ImGui) – během tutoriálu nic neudělá. */
+fun userUndo(state: MongeState) {
+    undo(state)
+}
+
+fun userRedo(state: MongeState) {
+    redo(state)
 }
 fun canRedo(h: HistoryState) = h.cursor < h.snapshots.lastIndex
 fun pushSnapshot(h: HistoryState, s: MongeSnapshot) {
@@ -963,6 +982,7 @@ private fun MongeSnapshot.normalizedForHistory(): MongeSnapshot = copy(
     labelOffsetsSegmentsPudorys = emptyMap(),
     labelOffsetsSegmentsNarys = emptyMap(),
     labelOffsetsSegmentsBokorys = emptyMap(),
+    labelOffsetsConics = emptyMap(),
     labelOffsetsSegmentsAxo = emptyMap(),
     labelOffsetsHelpSegmentsPudorys = emptyMap(),
     labelOffsetsHelpSegmentsNarys = emptyMap(),

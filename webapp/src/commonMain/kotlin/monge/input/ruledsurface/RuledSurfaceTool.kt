@@ -1,5 +1,6 @@
 package monge.input.ruledsurface
 
+import i18n.tr
 import draw.mongescreen.labels.clearSelection
 import model.Mongeobjects
 import model.classes.Line3D
@@ -55,8 +56,8 @@ fun handleRuledSurfaceSelection(state: MongeState) {
 fun ruledSurfaceSelectionInfo(state: MongeState): String {
     val picked = state.pendingRuledSurfaceDirectrices.size +
             if (state.pendingRuledSurfaceDirectorPlaneId == null) 0 else 1
-    return "Přímková plocha: vyberte 3D přímku, křivku, kuželosečku nebo kulovou plochu" +
-            " (a jednu řídicí rovinu pro konoid). Vybráno: $picked/3."
+    return tr("Přímková plocha: vyberte 3D přímku, křivku, kuželosečku nebo kulovou plochu") +
+            tr(" (a jednu řídicí rovinu pro konoid). Vybráno: {0}/3.", picked)
 }
 
 private fun addDirectorPlane(state: MongeState, plane: Plane3D) {

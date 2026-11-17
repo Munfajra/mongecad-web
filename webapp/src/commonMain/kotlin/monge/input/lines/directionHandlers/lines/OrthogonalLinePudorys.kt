@@ -348,15 +348,16 @@ fun handleOrthogonalLineConstructionPudorys(logical: Offset, state: MongeState) 
                 parentAny = null, creationIndex = allocIndex(state)
             )
 
+            // pojmenování jako u pomocné přímky dvěma body: dialog přímku přidá a uloží krok (se skipnaming ho přeskočí)
             state.inputName = ""
-            state.isNameConfirmed = true
-            state.helpLinePudorys.add(newLine)
+            state.rename.helplineBeingRenamedPudorys = newLine
+            state.isNameConfirmed = false
+            setProjectionPhase("rename_helpline_pudorys", state)
             state.deferSelectionUntil = System.currentTimeMillis() + 100
 
             val sourceName =
                 state.selectedLineForParallelPudorys?.name ?: state.selectedSegmentForParallelPudorys?.name ?: ""
             println("🟢 Vytvořena pomocná přímka kolmá na $sourceName, skrze bod $basePoint")
-            commitSnapshot(state)
 // Reset
             state.selectedLineForParallelPudorys = null
             state.selectedSegmentForParallelPudorys = null

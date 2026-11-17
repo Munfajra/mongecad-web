@@ -3,6 +3,7 @@ package state
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import model.classes.ConicSection2D
 import model.classes.HelpLineNarys
 import model.classes.HelpLinePudorys
 import model.classes.Line3D
@@ -46,6 +47,8 @@ class RenameInProgressState {
     var helplineBeingRenamedNarys by mutableStateOf<HelpLineNarys?>(null)
     var helplineBeingRenamedPudorys by mutableStateOf<HelpLinePudorys?>(null)
     var planeBeingRenamed by mutableStateOf<Plane3D?>(null)
+    var conicBeingRenamed by mutableStateOf<ConicSection2D?>(null)
+    var conicRenameReturnPhase: String = "pudorys_start"
 
     /**
      * Zruší probíhající přejmenování bodů a přímek (odpovídá tomu, co dřív
@@ -61,6 +64,7 @@ class RenameInProgressState {
         segmentBeingRenamedNarys = null
         segmentBeingRenamedBokorys = null
         segmentBeingRenamedAxo = null
+        conicBeingRenamed = null
         pointNarysBeingRenamed = null
         pointBokorysBeingRenamed = null
         pointPudorysBeingRenamed = null

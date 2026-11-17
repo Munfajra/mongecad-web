@@ -1,5 +1,7 @@
 package dialogs.batchinput
 
+import i18n.AppLanguage
+import i18n.currentLanguage
 import ui.components.MiniInputField
 import model.classes.dummyBokorys
 import model.classes.dummyNarys
@@ -11,7 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,11 +46,13 @@ import utils.allocIndex
 import utils.update2DSnapshots
 import utils.UUID
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.math.roundToInt
 
 @Composable
 fun BatchPointDialog(
     showDialog: Boolean,
     onDismiss: () -> Unit,
+    onCancel: () -> Unit = onDismiss,
     onConfirm3D: (List<Point3D>) -> Unit = {},
     onConfirmPudorys: (List<Point3DPudorys>) -> Unit = {},
     onConfirmNarys: (List<Point3DNarys>) -> Unit = {},
@@ -73,6 +77,7 @@ fun BatchPointDialog(
     )
 
     val points = remember { mutableStateListOf(PointFields()) }
+
 
     LaunchedEffect(showDialog) {
         if (showDialog) {
@@ -156,7 +161,8 @@ fun BatchPointDialog(
     fun Modifier.onEnterSubmit(field: PointFields): Modifier = onPreviewKeyEvent { e ->
         if ((e.key == Key.Enter || e.key == Key.NumPadEnter) && e.type == KeyEventType.KeyDown) {
             // chování jako u tebe: potvrdit a zavřít jen když je řádek validní
-            if (rowIsValidToSubmit(field)) {
+            val valid = rowIsValidToSubmit(field)
+            if (valid) {
                 confirmAndMaybeClose(close = true)
             }
             true
@@ -249,55 +255,67 @@ fun BatchPointDialog(
                             modifier = Modifier.onEnterSubmit(field)
                         ) {
                             Spacer(Modifier.width(actionWidth))
-                        MiniInputField(
-                            value = field.name.value,
-                            ui=ui,
-                            onValueChange = { field.name.value = it },
-                            placeholder = "A",
-                            numericOnly = false,
-                            modifier = Modifier
-                                .focusRequester(field.nameFocus)
-                                .tabNavigation(field.nameFocus, focusList),
-                            width = fieldWidth,
-                            height = fieldHeight
-                        )
-
-                        MiniInputField(
-                            ui=ui,
-                            value = field.x.value,
-                            onValueChange = { field.x.value = it.filterValidFloatInput() },
-                            placeholder = "X",
-                            modifier = Modifier
-                                .focusRequester(field.xFocus)
-                                .tabNavigation(field.xFocus, focusList),
-                            width = fieldWidth,
-                            height = fieldHeight
-                        )
-
-                        MiniInputField(
-                            ui=ui,
-                            value = field.y.value,
-                            onValueChange = { field.y.value = it.filterValidFloatInput() },
-                            placeholder = "Y",
-                            modifier = Modifier
-                                .focusRequester(field.yFocus)
-                                .tabNavigation(field.yFocus, focusList),
-                            width = fieldWidth,
-                            height = fieldHeight
-                        )
-
-                        if (isMonge) {
                             MiniInputField(
+                                value = field.name.value,
                                 ui=ui,
-                                value = field.z.value,
-                                onValueChange = { field.z.value = it.filterValidFloatInput() },
-                                placeholder = "Z",
+                                onValueChange = {
+                                    field.name.value = it
+                                },
+                                placeholder = "A",
+                                numericOnly = false,
                                 modifier = Modifier
-                                    .focusRequester(field.zFocus)
-                                    .tabNavigation(field.zFocus, focusList),
+                                    .focusRequester(field.nameFocus)
+                                    .tabNavigation(field.nameFocus, focusList),
                                 width = fieldWidth,
                                 height = fieldHeight
                             )
+                        
+
+                            MiniInputField(
+                                ui=ui,
+                                value = field.x.value,
+                                onValueChange = {
+                                    field.x.value = it.filterValidFloatInput()
+                                },
+                                placeholder = "X",
+                                modifier = Modifier
+                                    .focusRequester(field.xFocus)
+                                    .tabNavigation(field.xFocus, focusList),
+                                width = fieldWidth,
+                                height = fieldHeight
+                            )
+                        
+
+                            MiniInputField(
+                                ui=ui,
+                                value = field.y.value,
+                                onValueChange = {
+                                    field.y.value = it.filterValidFloatInput()
+                                },
+                                placeholder = "Y",
+                                modifier = Modifier
+                                    .focusRequester(field.yFocus)
+                                    .tabNavigation(field.yFocus, focusList),
+                                width = fieldWidth,
+                                height = fieldHeight
+                            )
+                        
+
+                        if (isMonge) {
+                                MiniInputField(
+                                    ui=ui,
+                                    value = field.z.value,
+                                    onValueChange = {
+                                        field.z.value = it.filterValidFloatInput()
+                                    },
+                                    placeholder = "Z",
+                                    modifier = Modifier
+                                        .focusRequester(field.zFocus)
+                                        .tabNavigation(field.zFocus, focusList),
+                                    width = fieldWidth,
+                                    height = fieldHeight
+                                )
+                            
                         }
                             val showTrash = points.size > 1
                             Box(modifier = Modifier.width(actionWidth), contentAlignment = Alignment.Center) {
@@ -316,7 +334,10 @@ fun BatchPointDialog(
 
                 // Add row
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
-                    SkikoButton(onClick = { addRowAndFocus() }, width = 170*ui.dp) {
+                    SkikoButton(
+                        onClick = { addRowAndFocus() },
+                        width = 170*ui.dp
+                    ) {
                         Icon(
                             painter = painterResource("icons/circle-plus.svg"),
                             contentDescription = "Přidat řádek",
@@ -328,16 +349,19 @@ fun BatchPointDialog(
 
                 // Bottom actions
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    SkikoButton(onClick = onDismiss) { Text("Zrušit") }
+                    SkikoButton(onClick = onCancel) { Text("Zrušit") }
                     Spacer(Modifier.width(8*ui.dp))
-                    SkikoButton(onClick = { confirmAndMaybeClose(close = true) }) {
-                        Icon(
-                            painter = painterResource("icons/check.svg"),
-                            contentDescription = "Vložit",
-                            modifier = Modifier.size(22*ui.dp)
-                        )
-                        Text("Vložit", modifier = Modifier.padding(start = 8*ui.dp))
-                    }
+                        SkikoButton(
+                            onClick = { confirmAndMaybeClose(close = true) }
+                        ) {
+                            Icon(
+                                painter = painterResource("icons/check.svg"),
+                                contentDescription = "Vložit",
+                                modifier = Modifier.size(22*ui.dp)
+                            )
+                            Text("Vložit", modifier = Modifier.padding(start = 8*ui.dp))
+                        }
+                    
                 }
             }
         }
@@ -367,36 +391,43 @@ fun CoordinateInputDropdown(
         .height(buttonsize)
 
     Box(modifier = dropdownButtonSize) {
-        SkikoButton(
-            onClick = { expanded = true },
-            isSelected = expanded,
-            modifier = Modifier.fillMaxSize(),
-            enabled = state.projectionPhase == "pudorys_start" || state.projectionPhase == "narys_start"
-        ) {
-            Icon(
-                painter = painterResource("icons/souradnicovezadani.png"),
-                contentDescription = "Souřadnicové zadání",
-                modifier = Modifier.size(160*ui.dp)
-            )
-        }
+            SkikoButton(
+                onClick = {
+                    expanded = true
+                },
+                isSelected = expanded,
+                modifier = Modifier.fillMaxSize(),
+                enabled = (state.projectionPhase == "pudorys_start" || state.projectionPhase == "narys_start")
+            ) {
+                Icon(
+                    painter = painterResource(coordinateInputIcon()),
+                    contentDescription = "Souřadnicové zadání",
+                    modifier = Modifier.size(160*ui.dp)
+                )
+            }
+        
 
         if (expanded) {
             RichDropdownPopup(
                 ui = ui,
-                onDismiss = { expanded = false }
+                onDismiss = {
+                    expanded = false
+                }
             ) {
-                ConicMenuItem(
-                    title = "Bod",
-                    subtitle = "Zadat souřadnice bodu pro jeden či oba průměty",
-                    painter = "icons/point.svg",
-                    onClick = {
-                        expanded = false
-                        onBodClick()
-                    },
-                    isDark = LocalMongeColors.current.isDark,
-                    tint = true,
-                    ui=ui
-                )
+                    ConicMenuItem(
+                        title = "Bod",
+                        subtitle = "Zadat souřadnice bodu pro jeden či oba průměty",
+                        painter = "icons/point.svg",
+                        onClick = {
+                            expanded = false
+                            onBodClick()
+                        },
+                        enabled = true,
+                        isDark = LocalMongeColors.current.isDark,
+                        tint = true,
+                        ui=ui
+                    )
+                
                 RichDropdownDivider()
 
                 ConicMenuItem(
@@ -407,24 +438,27 @@ fun CoordinateInputDropdown(
                         expanded = false
                         onPrimkaClick()
                     },
+                    enabled = true,
                     isDark = LocalMongeColors.current.isDark,
                     tint = true,
                     ui=ui
                 )
                 RichDropdownDivider()
 
-                ConicMenuItem(
-                    title = "Rovina",
-                    subtitle = "Zadat obecnou rovnici roviny Ax+By+Cz+D=0",
-                    painter = "icons/rovina.svg",
-                    onClick = {
-                        expanded = false
-                        onRovinaClick()
-                    },
-                    isDark = LocalMongeColors.current.isDark,
-                    tint = true,
-                    ui=ui
-                )
+                    ConicMenuItem(
+                        title = "Rovina",
+                        subtitle = "Zadat obecnou rovnici roviny Ax+By+Cz+D=0",
+                        painter = "icons/rovina.svg",
+                        onClick = {
+                            expanded = false
+                            onRovinaClick()
+                        },
+                        enabled = true,
+                        isDark = LocalMongeColors.current.isDark,
+                        tint = true,
+                        ui=ui
+                    )
+                
             }
         }
     }
@@ -451,7 +485,7 @@ fun CoordinateInputDropdownPlane(
             enabled = state.projectionPhase == "pudorys_start"
         ) {
             Icon(
-                painter = painterResource("icons/souradnicovezadani.png"),
+                painter = painterResource(coordinateInputIcon()),
                 contentDescription = "Souřadnicové zadání",
                 modifier = Modifier.size(buttonsize*2f)
             )
@@ -583,6 +617,9 @@ fun BatchInputLauncherDialogs(
         BatchPointDialog(
             showDialog = true,
             onDismiss = { showDialog.value = false },
+            onCancel = {
+                showDialog.value = false
+            },
 
             // ✅ 3D body (x,y,z vyplněné)
             onConfirm3D = { newPoints3D ->
@@ -927,7 +964,10 @@ fun BatchInputLauncherDialogs(
     if (showPlaneDialog.value) {
         PlaneEquationInputDialog(
             showDialog = true,
-            onDismiss = { showPlaneDialog.value = false },
+            state = state,
+            onDismiss = {
+                showPlaneDialog.value = false
+            },
             onConfirm = { equation, nameText ->
 
 
@@ -968,3 +1008,10 @@ fun BatchInputLauncherDialogs(
 }
 
 
+
+/** Ikona „Souřadnicové zadání“ má text vypálený v obrázku, proto má variantu pro každý jazyk. */
+private fun coordinateInputIcon(): String = when (currentLanguage) {
+    AppLanguage.EN -> "icons/souradnicovezadani_en.png"
+    AppLanguage.SK -> "icons/souradnicovezadani_sk.png"
+    else -> "icons/souradnicovezadani.png"
+}

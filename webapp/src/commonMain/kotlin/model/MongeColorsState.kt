@@ -156,3 +156,29 @@ fun MongeTheme(
         content()
     }
 }
+
+/** Barvy režimů (karta režimu na úvodní obrazovce, nastavení vlastní axonometrie, výběr režimu). */
+object ModeAccent {
+    val MONGE = Color(0xFF4D7CDB)
+    val AXO = Color(0xFF7B61C8)
+    val KOTO = Color(0xFFC8832D)
+    val PLANE = Color(0xFF3C8F6A)
+}
+
+/**
+ * Kopie palety [colors], ve které je barva výběru ([MongeColorsState.selected]) nahrazena barvou režimu [accent].
+ * Poskytuje se přes `CompositionLocalProvider(LocalMongeColors provides …)`, takže se přebarví vše, co používá
+ * `colors.selected` (tlačítka, zvýraznění, přepínače).
+ */
+@Composable
+fun rememberAccentColors(colors: MongeColorsState, accent: Color): MongeColorsState {
+    val themed = remember(accent) {
+        MongeColorsState(colors.base, colors.text, colors.background, colors.hover, accent, colors.disabled, colors.tab, colors.buttonColor)
+    }
+    // stejné hodnoty stav nezneplatní; po přepnutí motivu se paleta srovná
+    themed.apply(
+        MongePalette(colors.base, colors.text, colors.background, colors.hover, accent, colors.disabled, colors.tab, colors.buttonColor),
+        colors.isDark,
+    )
+    return themed
+}

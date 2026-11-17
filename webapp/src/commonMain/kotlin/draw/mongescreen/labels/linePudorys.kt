@@ -1,7 +1,10 @@
 package draw.mongescreen.labels
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -148,10 +151,21 @@ private fun PudorysLabelSource.setOffsetInState(state: MongeState, value: Offset
     }
 }
 
+/** Nosiče skutečných přímek s popiskem (mimo axonometrii) – hostitelé pro sloučení s pomocnými přímkami. */
+internal fun pudorysLineHostKeys(state: MongeState): Set<String> =
+    if (state.projectionMode == ProjectionMode.AXO) emptySet()
+    else pudorysLabelGroups(
+        state,
+        { Offset(it.point.x, it.point.y) },
+        { Offset(it.point.x, it.point.y) },
+        includeHelpers = false
+    ).mapTo(mutableSetOf()) { it.key }
+
 private fun pudorysLabelGroups(
     state: MongeState,
     projectorLine: (Line3DProjectionPudorys) -> Offset,
-    projectorTrace: (PlaneTracePudorys) -> Offset
+    projectorTrace: (PlaneTracePudorys) -> Offset,
+    includeHelpers: Boolean
 ): List<PudorysLineLabelGroup> {
     val lineSources = state.lines3DPudorys
         .filter {
@@ -182,8 +196,11 @@ private fun pudorysLabelGroups(
         }
         .mapNotNull { (key, sources) ->
             val sorted = sources.sortedBy { it.effectiveCreationIndex }
-            val parts = sorted.mapNotNull { it.labelPart(state) }.distinctBy { "${it.base}\u0000${it.superscript}" }
-            if (parts.isEmpty()) return@mapNotNull null
+            val ownParts = sorted.mapNotNull { it.labelPart(state) }
+            if (ownParts.isEmpty()) return@mapNotNull null
+            // pomocné přímky ležící na stejném nosiči se připojí k popisku („p=a“)
+            val helpParts = if (includeHelpers) helpLinePudorysPlan(state).hostedParts[key].orEmpty() else emptyList()
+            val parts = (ownParts + helpParts).distinctBy { "${it.base}\u0000${it.superscript}|${it.subscript}" }
             PudorysLineLabelGroup(key, sorted.first().logicalBase(state, projectorLine, projectorTrace), sorted, parts)
         }
 }
@@ -202,14 +219,14 @@ fun LabelsPudorysLines(
     val baseScreenOffsetPx =
         if (SettingsManager.current.scaleLabelsWithCanvas) basePx * scale else basePx
 
-    pudorysLabelGroups(state, projector, traceProjector).forEach { group ->
+    pudorysLabelGroups(state, projector, traceProjector, state.showConstruction.value).forEach { group ->
         val rep = group.sources.first()
         val lineRep = (rep as? PudorysLineSource)?.line
         val traceRep = group.sources.firstNotNullOfOrNull { (it as? PudorysTraceSource)?.trace }
 
         val s = if (SettingsManager.current.scaleLabelsWithCanvas) scale else 1f
         val fontPx = SettingsManager.current.activeLabelSizePx * 0.7f * s
-        val labelKey = group.parts.joinToString("|") { "${it.base}^${it.superscript}" }
+        val labelKey = group.parts.joinToString("|") { "${it.base}^${it.superscript}|${it.subscript}" }
         val metrics = remember(labelKey, fontPx) { measureRichLabelMetrics(group.parts, fontPx) }
 
         val pad = 4f * s
@@ -236,6 +253,24 @@ fun LabelsPudorysLines(
 
         val textTopLeft = Offset(baselineAnchor.x, baselineAnchor.y + metrics.top)
         val hitTopLeft = textTopLeft - Offset(pad, pad)
+
+        var pickerOpen by remember(group.key, group.sources.size) { mutableStateOf(false) }
+        val pickEntries: List<PickEntry> = group.sources.mapNotNull { src ->
+            val text = src.labelPart(state)?.plainText() ?: return@mapNotNull null
+            when (src) {
+                is PudorysLineSource -> PickEntry(text) {
+                    val live = state.lines3DPudorys.firstOrNull { it.id == src.line.id } ?: return@PickEntry
+                    state.inputName = live.name?.removeSuffix("\u2081") ?: ""
+                    state.isNameConfirmed = false
+                    setProjectionPhase("rename_line_pudorys", state)
+                    state.rename.lineBeingRenamedPudorys = live
+                }
+                is PudorysTraceSource -> PickEntry(text) { beginPlaneTraceRename(state, src.trace) }
+            }
+        } + helpPudorysPickEntries(
+            state,
+            if (state.showConstruction.value) helpLinePudorysPlan(state).hostedIds[group.key].orEmpty() else emptyList()
+        )
 
         DraggableLabelHitbox(
             key = "pudorys-line-${group.key}",
@@ -273,7 +308,9 @@ fun LabelsPudorysLines(
             },
             onDoubleTap = {
                 if (state.drawobjects == Mongeobjects.NONE) {
-                    if (lineRep != null) {
+                    if (pickEntries.size > 1) {
+                        pickerOpen = true
+                    } else if (lineRep != null) {
                         val live = state.lines3DPudorys.firstOrNull { it.id == lineRep.id } ?: return@DraggableLabelHitbox
                         state.inputName = live.name?.removeSuffix("\u2081") ?: ""
                         state.isNameConfirmed = false
@@ -285,6 +322,14 @@ fun LabelsPudorysLines(
                 }
             }
         )
+
+        if (pickerOpen) {
+            LabelPickerPopup(
+                anchor = hitTopLeft + Offset(0f, hitSize.height + 4f),
+                entries = pickEntries,
+                onDismiss = { pickerOpen = false }
+            )
+        }
     }
 }
 
@@ -296,7 +341,8 @@ fun DrawScope.drawLinePudorysLabelsExport(
     fontPx: Float = 14f,
     pxFactor: Float = 1f,
     projector: (Line3DProjectionPudorys) -> Offset = { Offset(it.point.x, it.point.y) },
-    traceProjector: (PlaneTracePudorys) -> Offset = { Offset(it.point.x, it.point.y) }
+    traceProjector: (PlaneTracePudorys) -> Offset = { Offset(it.point.x, it.point.y) },
+    includeHelpers: Boolean = state.showConstruction.value
 ) {
     val labelScale = exportLabelScale(state, scale, pxFactor)
 
@@ -326,7 +372,7 @@ fun DrawScope.drawLinePudorysLabelsExport(
         )
     }
 
-    for (group in pudorysLabelGroups(state, projector, traceProjector)) {
+    for (group in pudorysLabelGroups(state, projector, traceProjector, includeHelpers)) {
         val rep = group.sources.first()
         val repLine = group.sources.firstNotNullOfOrNull { (it as? PudorysLineSource)?.line }
         val pos = if (isAxo) {

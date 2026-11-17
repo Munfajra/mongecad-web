@@ -20,9 +20,9 @@
     <nav class="tabs">
       <a href="index.html">Domů</a>
       <a class="active" href="stazeni.html">Stažení</a>
+      <a href="navody.html">Návody a úlohy</a>
       <a href="o-programu.html">O programu</a>
-      <a href="navody.html">Návody</a>
-      <a href="aplikace.html">MongeCAD Web<span class="tab-badge">BETA</span></a>
+      <a href="aplikace.html">MongeCAD Web</a>
     </nav>
   </div>
 </header>
@@ -37,6 +37,82 @@
     <section>
       <div class="release-list">
         <details class="release-entry" open>
+          <summary>
+            <span class="release-version">
+              <strong>Verze 1.4.0</strong>
+              <time datetime="2026-11-17"> - 17. listopadu 2026</time>
+            </span>
+          </summary>
+
+          <div class="release-body">
+            <h3>Lokalizace</h3>
+            <ul>
+              <li>MongeCAD je nyní možné používat v angličtině nebo slovenštině.</li>
+            </ul>
+
+            <h3>Usnadnění</h3>
+            <ul>
+              <li>Nastavení aplikace je nyní přehlednější.</li>
+              <li>Ořezávání přímek po vytvoření v axonometrii nebo Mongeově promítání lze nyní globálně vypnout v nastavení.</li>
+              <li>Nově lze vložit rovinu i pomocí osových úseků (souřadnicové zadání roviny).</li>
+              <li>V axonometrii přibyl sdružený mód pro body, přímky a úsečky. Funkčnost je shodná s kótovaným promítáním.</li>
+              <li>Veškeré kuželosečky mají teď ve výkresu interaktivní popisek stejně jako ostatní objekty.</li>
+              <li>Nabídka speciálních znaků pro pojmenování objektů byla rozšířena.</li>
+              <li>Přidána podpora uzávorkování názvů pomocných konstrukcí a indexy se nyní vepisují dovnitř závorek.</li>
+            </ul>
+
+            <h3>Aktualizace</h3>
+            <ul>
+              <li>Aplikace se nově umí aktualizovat sama: při nové verzi stačí v dialogu kliknout na „Aktualizovat a restartovat“ (platí pro instalaci z instalátoru ve Windows a z balíčku .deb v Linuxu).</li>
+            </ul>
+
+            <h3>Návody</h3>
+            <ul>
+              <li>Přidána základní sada návodů pro Mongeovo promítání, kótované promítání, kosoúhlé promítání a kolmou axonometrii.</li>
+              <li>Návody slouží k nauce základních konstrukcí a osvojení si používání programu.</li>
+              <li>Počet návodů bude v budoucnu rozšiřován.</li>
+            </ul>
+
+            <h3>Samostatné úlohy</h3>
+            <ul>
+              <li>Pro každý režim byla přidána sada úloh (celkem přes 120), na jejichž vypracování jsou dovoleny pouze základní nástroje.</li>
+              <li>Program sám rozpozná, zda byl zadaný úkol v úloze splněn. Uživatel má možnost si řešení zobrazit, úlohu však v takovém pokusu nebude dále možno označit za splněnou.</li>
+              <li>Zadání jsou generována náhodně v rámci předem daných pravidel, takže je každá polohová úloha unikátní.</li>
+              <li>Odměnou za každou vyřešenou úlohu jsou body, kterými si uživatel buduje svůj titul v aplikaci.</li>
+              <li>Počet úloh bude v budoucnu rozšiřován.</li>
+            </ul>
+
+            <h3>Opravy</h3>
+            <ul>
+              <li>Opraven pád aplikace při nešťastném načasování výběru rovnoběžné/kolmé úsečky a resetování konstrukce.</li>
+              <li>Přímky sloužící jako vzor pro rovnoběžné nebo kolmé směry již indikují výběr podobně jako úsečky.</li>
+              <li>Přepracována logika speciálního kurzoru, který se na některých strojích nevykresloval správně.</li>
+              <li>Aktualizovány popisky nástrojů, které zobrazovaly špatnou klávesovou zkratku.</li>
+              <li>V kótovaném promítání sdružené konstrukce pro přímky, roviny a úsečky již akceptují výběr bodů ze seznamu objektů (dříve jen kliknutí na výkresu).</li>
+              <li>U nástroje "Přenést vzdálenost" se již kurzor přichytává k průsečíkům, které leží v horizontálním či vertikálním směru od prvního bodu.</li>
+              <li>Detekce vytvořených mnohoúhelníků přepracována, aby rozpoznala i rozšíření na mnohoúhelník o více vrcholech než byl původní.</li>
+              <li>Pojmenování mnohoúhelníků, jehlanů a kvádrů bylo přepracováno, aby přejmenování vrcholů bylo přehlednější.</li>
+              <li>Sdílené popisky objektů, překrývají-li se, nově zahrnují i pomocné body a přímky.</li>
+              <li>Opravena chyba, kdy se horní indexy v názvu bodů v kótovaném promítání zobrazovaly za kótou.</li>
+              <li>Popisky konstrukcí v PDF exportu jsou nyní konzistentnější s náhledem.</li>
+              <li>Barvy průměten ve 3D náhledu se po zavření a opětovném otevření již neresetují.</li>
+              <li>Horní indexy by již neměly zůstávat v nabídce pojmenování objektů z předchozích konstrukcí.</li>
+              <li>Hlavní menu aplikace si nyní drží rozpracovaný stav při přepínání mezi kartami výkresů a domovskou obrazovkou.</li>
+              <li>Spuštění vestavěného 3D okna nyní správně centruje výkres (zejména v Axonometrii).</li>
+              <li>Při převodu výkresu mezi režimy Mongeovo a Kótované promítání se nyní resetují veškeré pomocné konstrukce.</li>
+              <li>Okno aplikace nyní respektuje světlý/tmavý režim.</li>
+              <li>Doplnění průmětů přímek v axonometrii již akceptuje jako vzor pro rovnoběžný a kolmý směr i axonometrický průmět jiné přímky.</li>
+              <li>Dokončení přímek se zapnutou kolmostí nebo rovnoběžností nyní nepřeskakuje pojmenování (pokud bylo zapnuto).</li>
+              <li>U hyperbol v nárysu je opraveno přichytávání kurzoru a nastavování viditelnosti.</li>
+              <li>Doplnění průmětu úsečky v Mongeově promítání už nebude duplikovat původní průmět při zapnuté kolmosti nebo rovnoběžnosti.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section>
+      <div class="release-list">
+        <details class="release-entry">
           <summary>
             <span class="release-version">
               <strong>Verze 1.3.0</strong>
@@ -227,6 +303,7 @@
   </div>
 </footer>
 
+<script src="site-i18n.js"></script>
 <script src="lightbox.js" defer></script>
 </body>
 </html>

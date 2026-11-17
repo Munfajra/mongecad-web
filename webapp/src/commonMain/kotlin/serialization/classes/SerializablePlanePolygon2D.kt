@@ -18,7 +18,8 @@ data class SerializablePlanePolygon2D(
     val width: Float,
     val style: SerializableLineStyle,
     val creationIndex: Long,
-    val show: Boolean = true
+    val show: Boolean = true,
+    val narys: Boolean = false
 )
 
 fun PlanePolygon2D.toSerializable() = SerializablePlanePolygon2D(
@@ -31,7 +32,8 @@ fun PlanePolygon2D.toSerializable() = SerializablePlanePolygon2D(
     width = width,
     style = style.toSerializable(),
     creationIndex = creationIndex,
-    show = show
+    show = show,
+    narys = narys
 )
 
 fun SerializablePlanePolygon2D.toRuntime() = PlanePolygon2D(
@@ -44,5 +46,6 @@ fun SerializablePlanePolygon2D.toRuntime() = PlanePolygon2D(
     width = width,
     style = style.toLineStyle(),
     creationIndex = creationIndex,
-    show = show
+    show = show,
+    narys = narys
 )

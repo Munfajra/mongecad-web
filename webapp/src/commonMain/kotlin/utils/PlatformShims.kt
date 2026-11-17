@@ -61,3 +61,24 @@ inline fun <R> synchronized(lock: Any, block: () -> R): R = block()
  * přijatelné; kdyby vadilo, musí volající cache při zavření záložky vyprázdnit.
  */
 class WeakHashMap<K, V> : MutableMap<K, V> by mutableMapOf()
+
+/**
+ * Náhrada za `java.util.IdentityHashMap`: klíče se porovnávají identitou (`===`), ne
+ * přes `equals`. Wasm nemá `System.identityHashCode`, takže se klíče rozdělí do košů
+ * podle běžného `hashCode()` a uvnitř koše se hledá identitou. Klíč proto nesmí během
+ * pobytu v mapě měnit svůj `hashCode()` (u neměnných data class splněno).
+ */
+class IdentityHashMap<K : Any, V> {
+    private val buckets = HashMap<Int, MutableList<Pair<K, V>>>()
+
+    operator fun get(key: K): V? =
+        buckets[key.hashCode()]?.firstOrNull { it.first === key }?.second
+
+    operator fun set(key: K, value: V) {
+        val bucket = buckets.getOrPut(key.hashCode()) { mutableListOf() }
+        val index = bucket.indexOfFirst { it.first === key }
+        if (index >= 0) bucket[index] = key to value else bucket += key to value
+    }
+
+    fun clear() = buckets.clear()
+}

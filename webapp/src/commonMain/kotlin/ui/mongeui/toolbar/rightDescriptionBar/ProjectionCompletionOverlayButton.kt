@@ -167,6 +167,7 @@ fun ProjectionCompletionOverlayButton(state: MongeState) {
             modifier = Modifier.size(ui.dp(28f))
         )
     }
+    
 }
 
 /**
@@ -231,7 +232,11 @@ private fun pointCompletionAction(state: MongeState, point: Point2DProjection): 
     if (point.parent != null) return null
     if (isProjectedLinePoint(point)) return null
     return when (state.projectionMode) {
-        ProjectionMode.MONGE -> ProjectionOverlayAction("Dokončit", 100f, true) {
+        ProjectionMode.MONGE -> ProjectionOverlayAction(
+            "Dokončit",
+            100f,
+            true
+        ) {
             state.drawobjects = Mongeobjects.NONE
             state.mongeMode = if (point is Point3DPudorys) DrawingModeMonge.NARYS else DrawingModeMonge.PUDORYS
             CompletePointAdd(state)

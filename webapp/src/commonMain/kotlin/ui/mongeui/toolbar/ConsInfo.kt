@@ -10,6 +10,7 @@ import model.axo.AxoMode
 import monge.input.selection.CylinderPhase
 import state.MongeState
 import ui.resetStavu
+import i18n.tr
 
 // Zpráva pro PLATONIC_SOLID podle rozestavěné konstrukce (viz monge/input/solids/Platonic.kt).
 // Počítá se tu, ne přímo v handleru, protože updateConstructionInfo se volá i při každém
@@ -31,11 +32,11 @@ private fun platonicSolidInfo(state: MongeState): String {
 // "přepněte do ...".
 private fun axoLineCompletionWaitingInfo(state: MongeState): String {
     val pending = state.pendingAxoLineCompletion ?: return ""
-    val action = if (state.reusingExistingProjection) "vyberte existující průmět přímky" else "zadejte druhý průmět přímky"
+    val action = if (state.reusingExistingProjection) tr("vyberte existující průmět přímky") else tr("zadejte druhý průmět přímky")
 
     return when (pending.firstKind) {
-        ProjectionKind.PUDORYS, ProjectionKind.BOKORYS, ProjectionKind.NARYS -> "Přepněte do jiné průmětny a $action."
-        ProjectionKind.AXO -> "Přepněte do půdorysu, nárysu nebo bokorysu a $action."
+        ProjectionKind.PUDORYS, ProjectionKind.BOKORYS, ProjectionKind.NARYS -> tr("Přepněte do jiné průmětny a {0}.", action)
+        ProjectionKind.AXO -> tr("Přepněte do půdorysu, nárysu nebo bokorysu a {0}.", action)
     }
 }
 
@@ -295,20 +296,20 @@ fun updateConstructionInfo(state: MongeState) {
                         "Zvolte postupně body, kterámi bude procházet křivka"
                     }
                     else {"Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter."}+
-                            "Počet vybraných bodů:${state.pudorysCurvePickPointIds.size}"
-                    ProjectionType.ASSOCIATED -> "Zvolte postupně body (s oběma průměty), kterými bude procházet 3D křivka, poté potvrďte klávesou Enter.  "+
-                            "Počet vybraných bodů:${state.curve3DPickPointIds.size}"
+                            tr("Počet vybraných bodů:{0}", state.pudorysCurvePickPointIds.size)
+                    ProjectionType.ASSOCIATED -> tr("Zvolte postupně body (s oběma průměty), kterými bude procházet 3D křivka, poté potvrďte klávesou Enter.  ") +
+                            tr("Počet vybraných bodů:{0}", state.curve3DPickPointIds.size)
                     ProjectionType.AUXILIARY -> if (state.projectionMode == ProjectionMode.PLANE) {
                         "Zvolte postupně body, kterámi bude procházet křivka"
                     }
                     else {"Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter."}+
-                            "Počet vybraných bodů:${state.pudorysCurvePickPointIds.size}"
+                            tr("Počet vybraných bodů:{0}", state.pudorysCurvePickPointIds.size)
                 }
                 Mongeobjects.HELIX -> "Zvolte osu šroubovice kolmou na některou z průměten."
                 Mongeobjects.SOLID_OF_REVOLUTION -> "Zvolte osu rotace kolmou na půdorysnu"
                 Mongeobjects.INTERSECTION -> if (state.intersectionPicks.isEmpty())
                     "Průnik: vyberte první objekt."
-                else "Průnik: vyberte druhý objekt (1. = ${state.intersectionPicks.first().label})."
+                else tr("Průnik: vyberte druhý objekt (1. = {0}).", state.intersectionPicks.first().label)
                 Mongeobjects.PYRAMID -> "Vyberte podstavu (n-úhelník) a vrchol jehlanu."
                 Mongeobjects.PRISM -> "Vyberte podstavu a výšku hranolu."
                 Mongeobjects.PLATONIC_SOLID -> platonicSolidInfo(state)
@@ -413,18 +414,18 @@ fun updateConstructionInfo(state: MongeState) {
                 Mongeobjects.CONICARCAS -> "Označte jeden z průmětů kuželosečky."
                 Mongeobjects.REGULAR_POLYGON_IN_PLANE ->  "Zvolte rovinu obrazce."
                 Mongeobjects.CURVE -> when (state.projekcnityp){
-                    ProjectionType.SINGLE ->"Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  "+
-                            "Počet vybraných bodů:${state.pudorysCurvePickPointIds.size}"
-                    ProjectionType.ASSOCIATED -> "Zvolte postupně body (s oběma průměty), kterými bude procházet 3D křivka, poté potvrďte klávesou Enter.  "+
-                            "Počet vybraných bodů:${state.curve3DPickPointIds.size}"
-                    ProjectionType.AUXILIARY -> "Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  "+
-                            "Počet vybraných bodů:${state.pudorysCurvePickPointIds.size}"
+                    ProjectionType.SINGLE ->tr("Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  ") +
+                            tr("Počet vybraných bodů:{0}", state.pudorysCurvePickPointIds.size)
+                    ProjectionType.ASSOCIATED -> tr("Zvolte postupně body (s oběma průměty), kterými bude procházet 3D křivka, poté potvrďte klávesou Enter.  ") +
+                            tr("Počet vybraných bodů:{0}", state.curve3DPickPointIds.size)
+                    ProjectionType.AUXILIARY -> tr("Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  ") +
+                            tr("Počet vybraných bodů:{0}", state.pudorysCurvePickPointIds.size)
                 }
                 Mongeobjects.HELIX -> "Zvolte osu šroubovice kolmou na některou z průměten."
                 Mongeobjects.SOLID_OF_REVOLUTION -> "Zvolte osu rotace (podporována je pouze kolmice na jednu z průměten)"
                 Mongeobjects.INTERSECTION -> if (state.intersectionPicks.isEmpty())
                     "Průnik: vyberte první objekt."
-                else "Průnik: vyberte druhý objekt (1. = ${state.intersectionPicks.first().label})."
+                else tr("Průnik: vyberte druhý objekt (1. = {0}).", state.intersectionPicks.first().label)
                 Mongeobjects.PYRAMID -> "Vyberte podstavu (n-úhelník) a vrchol jehlanu."
                 Mongeobjects.PRISM -> "Vyberte podstavu a výšku hranolu."
                 Mongeobjects.PLATONIC_SOLID -> platonicSolidInfo(state)
@@ -445,7 +446,7 @@ fun updateConstructionInfo(state: MongeState) {
                   ProjectionType.ASSOCIATED -> "Umístěte půdorysný průmět vrcholu paraboly."
                   else -> ""
                 }}
-                Mongeobjects.HYPERBOLA -> "Umístěte půdorysný průmět vrcholu hyperboly v rovině ${state.selectedPlaneForCircle?.name}."
+                Mongeobjects.HYPERBOLA -> tr("Umístěte půdorysný průmět vrcholu hyperboly v rovině {0}.", state.selectedPlaneForCircle?.name)
                 else -> ""
 
             }
@@ -459,7 +460,7 @@ fun updateConstructionInfo(state: MongeState) {
                    ProjectionType.ASSOCIATED -> "Umístěte nárysný průmět vrcholu paraboly."
                    else -> ""
                }}
-               Mongeobjects.HYPERBOLA -> "Umístěte nárysný průmět vrcholu hyperboly v rovině ${state.selectedPlaneForCircle?.name}."
+               Mongeobjects.HYPERBOLA -> tr("Umístěte nárysný průmět vrcholu hyperboly v rovině {0}.", state.selectedPlaneForCircle?.name)
                 else -> ""
             }
 
@@ -560,7 +561,7 @@ fun updateConstructionInfo(state: MongeState) {
             "Vyberte nárysný průmět druhé asymptoty hyperboly."
         }
         "pudorys_focus","narys_focus"  -> {
-            "Umístěte ohnisko paraboly v rovině ${state.selectedPlaneForCircle?.name}."
+            tr("Umístěte ohnisko paraboly v rovině {0}.", state.selectedPlaneForCircle?.name)
         }
         "plane_trace_pudorys_start" -> {
             "Umístěte druhý bod půdorysné stopy."
@@ -702,14 +703,14 @@ fun updateConstructionInfo(state: MongeState) {
         "ready_planelift" -> "Vyberte objekt, který chcete zvednout do roviny (bod, přímka nebo kuželosečka)"
         "plane_point_pick_xy" -> "Umístěte průmět bodu v rovině"
         "line_point_pick_xy" -> "Umístěte průmět bodu na přímku"
-        "curve3d_pick_points" -> "Zvolte postupně body (s oběma průměty), kterými bude procházet 3D křivka, poté potvrďte klávesou Enter.  "+
-        "Počet vybraných bodů:${state.curve3DPickPointIds.size}"
-        "pudorys_curve_pick" -> "Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  "+
-                "Počet vybraných bodů:${state.pudorysCurvePickRefs.size}"
-        "narys_curve_pick" -> "Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  "+
-                "Počet vybraných bodů:${state.narysCurvePickPointIds.size}"
-        "bokorys_curve_pick" -> "Zvolte postupně body bokorvsu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  "+
-                "Počet vybraných bodů:${state.bokorysCurvePickPointIds.size}"
+        "curve3d_pick_points" -> tr("Zvolte postupně body (s oběma průměty), kterými bude procházet 3D křivka, poté potvrďte klávesou Enter.  ") +
+        tr("Počet vybraných bodů:{0}", state.curve3DPickPointIds.size)
+        "pudorys_curve_pick" -> tr("Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  ") +
+                tr("Počet vybraných bodů:{0}", state.pudorysCurvePickRefs.size)
+        "narys_curve_pick" -> tr("Zvolte postupně body půdorysu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  ") +
+                tr("Počet vybraných bodů:{0}", state.narysCurvePickPointIds.size)
+        "bokorys_curve_pick" -> tr("Zvolte postupně body bokorvsu, kterými bude procházet křivka, poté potvrďte klávesou Enter.  ") +
+                tr("Počet vybraných bodů:{0}", state.bokorysCurvePickPointIds.size)
         "rev_axis_select" -> "Zvolte osu rotace (podporována je pouze kolmice na jednu z průměten)"
         "helix_axis_select_tangent", "helix_axis_select_pitch" -> "Zvolte prostorovou osu kolmou na půdorysnu, nárysnu nebo bokorysnu."
         "helix_tangent_select" -> "Zvolte prostorovou tečnou přímku šroubovice."
@@ -735,6 +736,7 @@ fun updateConstructionInfo(state: MongeState) {
 
     state.consInfo.value = info ?: ""
 }
+
 fun setProjectionPhase(phase: String, state: MongeState) {
     state.projectionPhase = phase
     updateConstructionInfo(state)

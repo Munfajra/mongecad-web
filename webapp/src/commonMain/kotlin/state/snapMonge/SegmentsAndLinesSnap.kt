@@ -601,15 +601,25 @@ fun snapToCircleWithFallback(
 
     // vyber nejbližší kandidát v toleranci
 // 1) nejdřív skutečné snap kandidáty: průsečíky, existující body atd.
-    val closest = snapCandidates.minByOrNull { it.second }
-    if (closest != null && closest.second <= tol) {
-        return closest.first
-    }
-
-// 2) střed kružnice v aktuálním logickém pohledu
     val viewCenter = when (state.mongeMode) {
         DrawingModeMonge.NARYS -> Offset(center.x, center.y)
         DrawingModeMonge.PUDORYS -> center
+    }
+
+    // Kurzor se nakonec promítá na kružnici, proto průsečíky porovnáváme i s tímto
+    // promítnutým bodem (jinak je přebije snap na vodorovný/svislý směr).
+    val cursorOnCircle: Offset? = run {
+        val v = worldCursor - viewCenter
+        val len = v.getDistance()
+        if (len < 1e-6f) null else viewCenter + v * (radius / len)
+    }
+    val closest = snapCandidates
+        .map { (pt, distCursor) ->
+            pt to minOf(distCursor, cursorOnCircle?.let { (pt - it).getDistance() } ?: Float.MAX_VALUE)
+        }
+        .minByOrNull { it.second }
+    if (closest != null && closest.second <= tol) {
+        return closest.first
     }
 
     // 3) snap-kříž podle směru, ne podle blízkosti ke konkrétnímu bodu na kružnici

@@ -8,7 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.Divider
-import androidx.compose.material.Text
+import i18n.Text
+import ui.updateCanvasSizePreservingCenter
 import androidx.compose.runtime.*
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -387,7 +388,7 @@ fun PlaneUI(state: MongeState, requestGlobalFocus: () -> Unit) {
                                     }
                                 }
                             }
-                            .onSizeChanged { state.canvasSizePx = it }
+                            .onSizeChanged { updateCanvasSizePreservingCenter(state, it) }
                     ) {
                         Box(
                             modifier = Modifier

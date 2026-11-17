@@ -197,6 +197,7 @@ fun MongeState.toSerialized(): SerializedMongeState {
         labelOffsetsSegmentsPudorys = this.labelOffsetsSegmentsPudorys.mapValues { it.value.toSerializable() },
         labelOffsetsSegmentsNarys = this.labelOffsetsSegmentsNarys.mapValues { it.value.toSerializable() },
         labelOffsetsSegmentsBokorys = this.labelOffsetsSegmentsBokorys.mapValues { it.value.toSerializable() },
+        labelOffsetsConics = this.labelOffsetsConics.mapValues { it.value.toSerializable() },
         labelOffsetsSegmentsAxo = this.labelOffsetsSegmentsAxo.mapValues { it.value.toSerializable() },
         labelOffsetsHelpSegmentsPudorys = this.labelOffsetsHelpSegmentsPudorys.mapValues { it.value.toSerializable() },
         labelOffsetsHelpSegmentsNarys = this.labelOffsetsHelpSegmentsNarys.mapValues { it.value.toSerializable() },
@@ -224,8 +225,6 @@ fun MongeState.toSerialized(): SerializedMongeState {
                 creationIndex = group.creationIndex
             )
         },
-
-
         )
 
 }

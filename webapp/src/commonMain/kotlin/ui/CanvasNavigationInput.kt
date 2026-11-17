@@ -3,12 +3,14 @@ package ui
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import model.XAxisDirection
 import model.YAxisDirectionPlane
 import state.MongeState
 import utils.System
+import model.ProjectionMode
 import utils.cursorToScreen
 
 /**
@@ -301,19 +303,48 @@ const val MIN_CANVAS_SCALE = 1f
 const val MAX_CANVAS_SCALE = 50f
 
 /**
- * Změní měřítko a nechá na místě střed plátna.
+ * Aktualizuje velikost kreslicí plochy a ponechá stejný logický bod uprostřed.
  *
- * Gesta i kolečko drží na místě bod pod prstem nebo kurzorem, ovladač zoomu
- * ale žádný takový bod nemá – kotvou je proto střed nákresny.
+ * V Mongeově, kótovaném a rovinném promítání stačí posunout [MongeState.canvasOffset]
+ * o změnu středu obrazovky. V axonometrii se ale [monge.input.axo.AxoRenderBasis.origin]
+ * při změně velikosti sama přesune do nového středu a následně se ještě násobí měřítkem,
+ * proto musí offset vykompenzovat i tento druhý posun.
  */
-fun zoomCanvasAroundCenter(state: MongeState, newScale: Float) {
+fun updateCanvasSizePreservingCenter(state: MongeState, newSize: IntSize) {
+    if (newSize.width <= 0 || newSize.height <= 0) return
+
+    val oldSize = state.canvasSizePx
+    if (
+        state.isOffsetInitialized &&
+        oldSize.width > 0 &&
+        oldSize.height > 0 &&
+        oldSize != newSize
+    ) {
+        val centerDelta = Offset(
+            x = (newSize.width - oldSize.width) / 2f,
+            y = (newSize.height - oldSize.height) / 2f
+        )
+        val offsetDelta = if (state.projectionMode == ProjectionMode.AXO) {
+            centerDelta * (1f - state.scale)
+        } else {
+            centerDelta
+        }
+
+        state.canvasOffset += offsetDelta
+        state.triggerRedraw++
+    }
+
+    state.canvasSizePx = newSize
+}
+
+/** Změní měřítko a ponechá na místě logický bod pod [anchor]. */
+fun zoomCanvasAroundPoint(state: MongeState, anchor: Offset, newScale: Float) {
     val target = newScale.coerceIn(MIN_CANVAS_SCALE, MAX_CANVAS_SCALE)
     val oldScale = state.scale
     if (target == oldScale || oldScale <= 0f) return
 
-    val center = Offset(state.canvasWidth / 2f, state.canvasHeight / 2f)
     val centerScreen = cursorToScreen(
-        cursor = center,
+        cursor = anchor,
         canvasWidth = state.canvasWidth,
         canvasHeight = state.canvasHeight,
         flipX = state.xAxisDirection == XAxisDirection.POSITIVE_LEFT,
@@ -324,6 +355,20 @@ fun zoomCanvasAroundCenter(state: MongeState, newScale: Float) {
     state.scale = target
     state.canvasOffset = centerScreen - logicalAtCenter * target
     state.triggerRedraw++
+}
+
+/**
+ * Změní měřítko a nechá na místě střed plátna.
+ *
+ * Gesta i kolečko drží na místě bod pod prstem nebo kurzorem, ovladač zoomu
+ * ale žádný takový bod nemá – kotvou je proto střed nákresny.
+ */
+fun zoomCanvasAroundCenter(state: MongeState, newScale: Float) {
+    zoomCanvasAroundPoint(
+        state = state,
+        anchor = Offset(state.canvasWidth / 2f, state.canvasHeight / 2f),
+        newScale = newScale
+    )
 }
 
 /** Posun plátna o kus, o který se hnul ukazatel. */

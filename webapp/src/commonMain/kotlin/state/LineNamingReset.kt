@@ -17,6 +17,8 @@ fun MongeState.reset3DLineNaming() {
     }
 
     inputName = ""
+    inputSuperscript = ""
+    inputLowerSuperscript = ""
     rename.lineBeingRenamed3D = null
     rename.lineBeingRenamedNarys = null
     pendingAOLine = null

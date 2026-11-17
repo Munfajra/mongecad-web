@@ -16,7 +16,7 @@ data class ConicSection3D(
     val u: Offset3D,                // jednotkový vektor v rovině
     val v: Offset3D,                // ortogonální jednotkový vektor v rovině
     val matrix: Matrix3x3,          // koeficienty A-F v rovině, uložené jako symetrická matice
-    val rawName: String = "ρ",
+    val rawName: String = "",
     var color: Color = Color.Black,
     var strokeWidth: Float = 1.5f,
     val lineStyle: LineStyle = LineStyle.Solid,

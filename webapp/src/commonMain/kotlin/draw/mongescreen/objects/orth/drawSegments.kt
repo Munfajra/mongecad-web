@@ -167,12 +167,18 @@ fun DrawScope.drawSegmentHighlightsNarys(
     }
 
     val pendingSolidBasePolygon = monge.input.solids.pendingSolidBasePolygon(state)
+    // Stejné lomené čáry jako při kreslení úseček – zvýraznění pak navazuje na jejich vzorek čárkování.
+    val polylines = groupIntoPolylines(allSegments.map {
+        DrawableSegment2D(Offset(it.start.x, it.start.z), Offset(it.end.x, it.end.z), it.color, strokePx(it.strokeWidth, pxPerPt), it.lineStyle)
+    })
+    val toScreenNarys = { w: Offset -> Offset(w.x * scale + canvasOffset.x, -w.y * scale + canvasOffset.y) }
 
     for (segment in allSegments) {
         val isPending  = segment.parent?.let { state.pendingSegment3DId == it.id } ?: false
         val isPattern  = state.selectedSegmentForParallelNarys === segment
         val isHovered  = state.hoveredSegmentNarys == segment
-        val isSelected = state.selectedSegmentsNarys.any { it.id == segment.id }
+        val isSelected = state.selectedSegmentsNarys.any { it.id == segment.id } ||
+            state.selectedPlanePolygons2D.any { it.narys && segment.id in it.segmentIdsPudorys }
         val isMeridianSel = state.selectedMeridianNarysIds.contains(segment.id) ||
                 (segment.parent?.id?.let { state.selectedMeridianNarysIds.contains(it) } == true)
         val isPendingSolidBase = pendingSolidBasePolygon != null && segment.id in pendingSolidBasePolygon.segmentIdsNarys
@@ -196,17 +202,20 @@ fun DrawScope.drawSegmentHighlightsNarys(
             else -> baseStroke + HOVER_HALO_EXTRA_PX * pxPerPt
         }
 
-        val aExt = aWorld
-        val bExt = bWorld
         val patternPx = lineStylePatternPx(
             style = segment.lineStyle,
             scale = scale
         )
-        val pathEffect = patternPx?.let { PathEffect.dashPathEffect(it, 0f) }
+        val placement = dashPlacement(
+            polylines,
+            DrawableSegment2D(aWorld, bWorld, segment.color, baseStroke, segment.lineStyle),
+            toScreenNarys
+        ) ?: DashPlacement(toScreenNarys(aWorld), toScreenNarys(bWorld), 0f)
+        val pathEffect = patternPx?.let { PathEffect.dashPathEffect(it, placement.phase) }
         drawLine(
             color = highlightColor,
-            start = Offset(aExt.x * scale + canvasOffset.x, -aExt.y * scale + canvasOffset.y),
-            end   = Offset(bExt.x * scale + canvasOffset.x, -bExt.y * scale + canvasOffset.y),
+            start = placement.from,
+            end   = placement.to,
             pathEffect = pathEffect,
             strokeWidth = highlightStroke,
             cap = StrokeCap.Round
@@ -216,6 +225,36 @@ fun DrawScope.drawSegmentHighlightsNarys(
 
 
 // =================== HELPERY =======================
+
+/** Úsečka v obrazovkových souřadnicích ve směru lomené čáry a fáze čárkování v jejím počátku. */
+internal class DashPlacement(val from: Offset, val to: Offset, val phase: Float)
+
+/**
+ * Úsečky se kreslí spojené do lomených čar ([groupIntoPolylines]), takže vzorek čárkování plynule pokračuje přes
+ * navazující úsečky a začíná na jednom konci celé lomené čáry. Zvýraznění jedné úsečky musí použít stejný směr
+ * a fázi (délka lomené čáry před úsečkou), jinak se jeho čárky s čárkami úsečky nekryjí.
+ */
+internal fun dashPlacement(
+    polylines: List<Pair<DrawableSegment2D, List<Offset>>>,
+    segment: DrawableSegment2D,
+    toScreen: (Offset) -> Offset
+): DashPlacement? {
+    for ((style, points) in polylines) {
+        if (style.color != segment.color || style.stroke != segment.stroke || style.lineStyle != segment.lineStyle) continue
+        var travelled = 0f
+        for (i in 0 until points.size - 1) {
+            val p = points[i]
+            val q = points[i + 1]
+            val from = toScreen(p)
+            val to = toScreen(q)
+            val matches = (p.isCloseTo(segment.a, 1e-4f) && q.isCloseTo(segment.b, 1e-4f)) ||
+                (p.isCloseTo(segment.b, 1e-4f) && q.isCloseTo(segment.a, 1e-4f))
+            if (matches) return DashPlacement(from, to, travelled)
+            travelled += (to - from).getDistance()
+        }
+    }
+    return null
+}
 
 data class DrawableSegment2D(
     val a: Offset,
@@ -306,12 +345,18 @@ fun DrawScope.drawSegmentHighlightsPudorys(
     }
 
     val pendingSolidBasePolygon = monge.input.solids.pendingSolidBasePolygon(state)
+    // Stejné lomené čáry jako při kreslení úseček – zvýraznění pak navazuje na jejich vzorek čárkování.
+    val polylines = groupIntoPolylines(allSegments.map {
+        DrawableSegment2D(Offset(it.start.x, it.start.y), Offset(it.end.x, it.end.y), it.color, strokePx(it.strokeWidth, pxPerPt), it.lineStyle)
+    })
+    val toScreenPudorys = { w: Offset -> Offset(w.x * scale + canvasOffset.x, w.y * scale + canvasOffset.y) }
 
     for (segment in allSegments) {
         val isPending  = segment.parent?.let { state.pendingSegment3DId == it.id } ?: false
         val isPattern  = state.selectedSegmentForParallelPudorys === segment
         val isHovered  = state.hoveredSegmentPudorys == segment
-        val isSelected = state.selectedSegmentsPudorys.any { it.id == segment.id }
+        val isSelected = state.selectedSegmentsPudorys.any { it.id == segment.id } ||
+            state.selectedPlanePolygons2D.any { !it.narys && segment.id in it.segmentIdsPudorys }
         val isMeridianSel = state.selectedMeridianPudorysIds.contains(segment.id) ||
                 (segment.parent?.id?.let { state.selectedMeridianPudorysIds.contains(it) } == true)
         val isPendingSolidBase = pendingSolidBasePolygon != null && segment.id in pendingSolidBasePolygon.segmentIdsPudorys
@@ -338,14 +383,17 @@ fun DrawScope.drawSegmentHighlightsPudorys(
             style = segment.lineStyle,
             scale = scale
         )
-        val pathEffect = patternPx?.let { PathEffect.dashPathEffect(it, 0f) }
-        val aExt = aWorld
-        val bExt = bWorld
+        val placement = dashPlacement(
+            polylines,
+            DrawableSegment2D(aWorld, bWorld, segment.color, baseStroke, segment.lineStyle),
+            toScreenPudorys
+        ) ?: DashPlacement(toScreenPudorys(aWorld), toScreenPudorys(bWorld), 0f)
+        val pathEffect = patternPx?.let { PathEffect.dashPathEffect(it, placement.phase) }
 
         drawLine(
             color = highlightColor,
-            start = Offset(aExt.x * scale + canvasOffset.x, aExt.y * scale + canvasOffset.y),
-            end   = Offset(bExt.x * scale + canvasOffset.x, bExt.y * scale + canvasOffset.y),
+            start = placement.from,
+            end   = placement.to,
             strokeWidth = highlightStroke,
             pathEffect = pathEffect,
             cap = StrokeCap.Round

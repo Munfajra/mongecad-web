@@ -350,6 +350,12 @@ fun toggleAxisVisibilityForMode(state: MongeState) {
     state.aidPointsLogical.remove(origin)
 }
 
+/** Nastaví viditelnost pomocných os Monge/Koto/Rovina (nastavená hodnota se nemění, pokud už platí). */
+fun setAxisVisible(state: MongeState, visible: Boolean) {
+    if (state.projectionMode == ProjectionMode.AXO) return
+    if (state.axisVisible != visible) toggleAxisVisibilityForMode(state)
+}
+
 /** Je-li aktuální mód AXO, vrací viditelnost os; jinak `state.axisVisible`. */
 fun isAxisVisibleForMode(state: MongeState): Boolean =
     if (state.projectionMode == ProjectionMode.AXO) areAxoAxesVisible(state) else state.axisVisible

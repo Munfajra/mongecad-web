@@ -1,5 +1,6 @@
 package ui.mongeui.toolbar.rightDescriptionBar.ObjectList
 
+
 import monge.input.selection.isConic3DSelected
 import monge.input.selection.selectConic3DProjections
 import monge.input.intersections.INTERSECTION_RESULT_COLOR
@@ -24,7 +25,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
-import androidx.compose.material.Text
+import i18n.Text
+import i18n.trWords
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
@@ -32,6 +34,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import model.Mongeobjects
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -123,6 +126,7 @@ data class UiTreeItem(
     val isSelected: () -> Boolean,
     val onClick: () -> Unit,
     val children: List<UiTreeItem> = emptyList(),
+    // true = řádek je v tutoriálu právě cílem kliknutí (pulzující rámeček)
 )
 
 data class UiRow(
@@ -623,9 +627,11 @@ fun ObjectList(state: MongeState, clearAllOnClick: Boolean)
         }
         val polygonPoints3DIds: Set<String> =
             state.polygons3D.flatMap { it.vertexPointIds }.toHashSet()
+        // Koncové body úseček a vrcholy těles z úseček: vrcholy tělesa jsou sdílené (pojmenované) body, které
+        // tělesu přiřadí detekce (`withSharedVertices`) – zobrazují se jen ve stromu tělesa, ne v hlavním seznamu.
         val segmentEndpointPoint3DIds: Set<String> =
-            state.segments3D.asSequence()
-                .flatMap { sequenceOf(it.start.id, it.end.id) }
+            (state.segments3D.asSequence().flatMap { sequenceOf(it.start.id, it.end.id) } +
+                state.segmentSolids3D.asSequence().flatMap { it.vertexPointIds.asSequence() })
                 .toSet()
         val curvePoints3DIds: Set<String> =
             state.curves3D.asSequence()
@@ -1042,6 +1048,26 @@ fun ObjectList(state: MongeState, clearAllOnClick: Boolean)
                     )
                 }
 
+                // --- POMOCNÉ MNOHOÚHELNÍKY (z pomocných úseček v půdorysu / nárysu) ---
+                state.planePolygons2D.forEach { poly ->
+                    add(
+                        UiTreeItem(
+                            key = "poly2d:${poly.id}",
+                            sortIndex = sortKeyDesc(poly.creationIndex),
+                            name = auxPolygonDisplayName(state, poly),
+                            color = poly.color,
+                            is3D = false,
+                            icon = ObjectListIcon.Polygon(poly.n),
+                            isSelected = { state.selectedPlanePolygons2D.any { it.id == poly.id } },
+                            onClick = {
+                                if (clearAllOnClick) clearSelection(state)
+                                monge.input.selection.togglePlanePolygonSelection(state, poly.id, clearOthers = false)
+                            },
+                            children = buildPlanePolygonChildren(state, poly, clearAllOnClick)
+                        )
+                    )
+                }
+
                 // --- VÁLCE ---
                 state.cylindricalSurfaces.forEach { cyl ->
                     add(
@@ -1316,12 +1342,11 @@ fun ObjectList(state: MongeState, clearAllOnClick: Boolean)
                     .filterNot {it.id in meridianCircleIdsPudorys2D }
                     .filterNot { it.id in revolutionCircleIdsPudorys2D }
                     .forEach { c ->
-                        val nm = c.name.ifBlank { "Kružnice" }
                         add(
                             UiTreeItem(
                                 key = "circle:p:${c.id}",
                                 sortIndex = sortKeyDesc(c.effectiveCreationIndex),
-                                name = "Kružnice $nm",
+                                name = "Kružnice ${c.name}".trim(),
                                 color = c.localColor ?: Color.Black,
                                 is3D = false,
                                 isSelected = { state.selectedCirclesPudorys.contains(c) },
@@ -1342,12 +1367,11 @@ fun ObjectList(state: MongeState, clearAllOnClick: Boolean)
                     .filterNot { it.id in meridianCircleIdsNarys2D }        // ✅ meridián
                     .filterNot { it.id in revolutionCircleIdsNarys2D }
                     .forEach { c ->
-                        val nm = c.name.ifBlank { "Kružnice" }
                         add(
                             UiTreeItem(
                                 key = "circle:n:${c.id}",
                                 sortIndex = sortKeyDesc(c.effectiveCreationIndex),
-                                name = "Kružnice $nm",
+                                name = "Kružnice ${c.name}".trim(),
                                 color = c.localColor ?: Color.Black,
                                 is3D = false,
                                 isSelected = { state.selectedCirclesNarys.contains(c) },
@@ -1458,11 +1482,36 @@ fun ObjectList(state: MongeState, clearAllOnClick: Boolean)
                         )
                     }
 
-                // --- POMOCNÉ BODY ---
+                state.lineTracesBokorys
+                    .asSequence()
+                    .filter { it.parent == null }
+                    .forEach { trace ->
+                        val sup = trace.localName ?: "Stopa"
+                        add(
+                            UiTreeItem(
+                                key = "trace:b:${trace.id}",
+                                sortIndex = sortKeyDesc(trace.effectiveCreationIndex),
+                                name = "Stopa b₃",
+                                color = trace.color,
+                                is3D = false,
+                                superscript = sup,
+                                isSelected = { state.selectedLinesBokorys.contains(trace) },
+                                onClick = {
+                                    if (clearAllOnClick) clearSelection(state)
+                                    toggleSelectionBokorysLine(trace, state)
+                                },
+                                children = emptyList()
+                            )
+                        )
+                    }
+
+                // --- POMOCNÉ BODY --- (vrcholy pomocných mnohoúhelníků jsou jen mezi dětmi polygonu)
+                val auxPolygonVertexIds = state.planePolygons2D.flatMapTo(HashSet()) { it.vertexAidPointIds }
                 state.aidPointsLogical
                     .asSequence()
                     .filter { !it.name.isNullOrBlank() }
                     .filter { it.id != "origin" }
+                    .filterNot { it.id in auxPolygonVertexIds }
                     .forEach { p ->
                         add(
                             UiTreeItem(
@@ -1561,6 +1610,7 @@ fun ObjectList(state: MongeState, clearAllOnClick: Boolean)
                                 isPointSelected(point.parent as? Point3D, point.source, point.projectionType, state)
                             },
                             onClick = {
+
                                 if (clearAllOnClick) clearSelection(state)
 
                                 if (point.parent != null) {
@@ -2541,7 +2591,7 @@ fun NameWithSupSubText(
     Text(
         modifier = modifier,
         text = buildAnnotatedString {
-            append(name)
+            append(trWords(name))
             if (showSlot) appendInlineContent(slotId, "[idx]")
         },
         inlineContent = inline,
@@ -2736,4 +2786,45 @@ fun computeConic3DIdsUsedByRevolutions(state: MongeState): Set<String> {
     }
 
     return used
+}
+
+
+
+
+/**
+ * Rovina pro nástroj Doplnit průmět objektu v rovině je vybraná: klik na rovinu/stopu s tímto nástrojem
+ * ji neukládá do `selectedPlanes`, jen přepne fázi na `ready_planelift` (rovina v `selectedPlaneForCircle`).
+ */
+private fun isLiftPlaneChosen(state: MongeState): Boolean =
+    state.selectedPlanes.isNotEmpty() || state.projectionPhase == "ready_planelift"
+
+
+
+
+
+
+private val SUBSCRIPT_DIGITS = mapOf(
+    '0' to '₀', '1' to '₁', '2' to '₂', '3' to '₃', '4' to '₄',
+    '5' to '₅', '6' to '₆', '7' to '₇', '8' to '₈', '9' to '₉'
+)
+
+/** „Pomocný čtyřúhelník A₀B₀C₀D₀“ – názvy vrcholů včetně dolního indexu; bez názvů jen typ. */
+private fun auxPolygonDisplayName(state: MongeState, poly: model.classes.PlanePolygon2D): String {
+    val names = poly.vertexAidPointIds.mapNotNull { id ->
+        val point = state.aidPointsLogical.firstOrNull { it.id == id } ?: return@mapNotNull null
+        val name = point.name?.trim().orEmpty()
+        if (name.isEmpty()) return@mapNotNull null
+        name + point.lowerSuperscript.orEmpty().trim().map { SUBSCRIPT_DIGITS[it] ?: it }.joinToString("")
+    }
+    val compact = when {
+        names.size != poly.n -> ""
+        names.size <= 4 -> names.joinToString("")
+        else -> "${names.first()}…${names.last()}"
+    }
+    val type = when (poly.n) {
+        3 -> "Pomocný trojúhelník"
+        4 -> "Pomocný čtyřúhelník"
+        else -> "Pomocný mnohoúhelník"
+    }
+    return if (compact.isBlank()) type else "$type $compact"
 }

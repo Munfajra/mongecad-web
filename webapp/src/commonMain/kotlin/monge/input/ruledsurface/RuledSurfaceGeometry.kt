@@ -1,5 +1,6 @@
 package monge.input.ruledsurface
 
+import i18n.tr
 import model.Offset3D
 import model.classes.RuledSurface3D
 import model.classes.RuledSurfaceDirectrixKind
@@ -1152,25 +1153,25 @@ internal fun ruledSurfaceDirectrixGeometrySignature(state: MongeState, surface: 
 fun ruledSurfaceDefinitionError(state: MongeState, surface: RuledSurface3D): String? {
     if (ruledSurfaceIsSphericalConoid(surface)) {
         return if (sampleSphericalConoidGeneratorFamilies(state, surface, 24).any { it.size >= 4 }) null
-        else "Kulový konoid vyžaduje přímku vně koule, která není rovnoběžná s řídicí rovinou."
+        else tr("Kulový konoid vyžaduje přímku vně koule, která není rovnoběžná s řídicí rovinou.")
     }
     if (surface.directorPlaneId != null) {
         return if (sampleConoidGeneratorFamilies(state, surface, 24).any { it.size >= 2 }) null
-        else "Řídicí rovina nevytváří spojitou rodinu tvořic pokrývající celé obě řídicí křivky."
+        else tr("Řídicí rovina nevytváří spojitou rodinu tvořic pokrývající celé obě řídicí křivky.")
     }
     if (ruledSurfaceHasTwoLinesAndCurve(surface)) {
         return if (sampleTwoLinesAndCurveGeneratorFamilies(state, surface, 24).any { it.size >= 2 }) null
-        else "Vybraná křivka a dvě přímky nemají dostatek konečných společných příček."
+        else tr("Vybraná křivka a dvě přímky nemají dostatek konečných společných příček.")
     }
     if (ruledSurfaceIsThreeLines(surface)) {
         return if (lineTransversalReguli(state, surface, 8).any { it.size >= 2 }) null
-        else "Vybrané tři přímky neurčují podporovaný jednodílný hyperboloid " +
-            "se spodní podstavou v půdorysně (musí být navzájem mimoběžné a hrdlo nesmí ležet v z = 0)."
+        else tr("Vybrané tři přímky neurčují podporovaný jednodílný hyperboloid ") +
+            tr("se spodní podstavou v půdorysně (musí být navzájem mimoběžné a hrdlo nesmí ležet v z = 0).")
     }
     return if (resolveGeneralDirectrixLayouts(state, surface).isEmpty()) {
-        "Vybrané tři křivky neurčují podporovanou souvislou přímkovou plochu. " +
-            "Nelze najít jednu společnou orientaci a parametrizaci, při které by všechny " +
-            "tvořicí procházely prostřední řídicí křivkou."
+        tr("Vybrané tři křivky neurčují podporovanou souvislou přímkovou plochu. ") +
+            tr("Nelze najít jednu společnou orientaci a parametrizaci, při které by všechny ") +
+            tr("tvořicí procházely prostřední řídicí křivkou.")
     } else null
 }
 

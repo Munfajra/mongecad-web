@@ -3,6 +3,7 @@ package monge.input.tools
 import androidx.compose.ui.geometry.Offset
 import serialization.commitSnapshot
 import model.classes.AidPointLogical
+import model.Mongeobjects
 import model.XAxisDirection
 import model.YAxisDirectionPlane
 import state.MongeState
@@ -18,6 +19,7 @@ fun handleClickAidMidpoint(
     canvasOffset: Offset,
     scale: Float,
     state: MongeState) {
+
     val logical = getLogicalCursor(
         snappedPointLogical,
         cursor,

@@ -102,6 +102,7 @@ data class MongeSnapshot(
     val labelOffsetsSegmentsPudorys: Map<String, Offset> = emptyMap(),
     val labelOffsetsSegmentsNarys: Map<String, Offset> = emptyMap(),
     val labelOffsetsSegmentsBokorys: Map<String, Offset> = emptyMap(),
+    val labelOffsetsConics: Map<String, Offset> = emptyMap(),
     val labelOffsetsSegmentsAxo: Map<String, Offset> = emptyMap(),
     val labelOffsetsHelpSegmentsPudorys: Map<String, Offset> = emptyMap(),
     val labelOffsetsHelpSegmentsNarys: Map<String, Offset> = emptyMap(),

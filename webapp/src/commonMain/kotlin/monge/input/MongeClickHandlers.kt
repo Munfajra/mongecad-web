@@ -52,7 +52,7 @@ fun handleClick(
     // (výběr vzoru směru + okamžité umístění) v jednom kliknutí.
     state.lineDirectionPatternJustPicked = false
 
-    if (handleCustomLineTrimClick(state)) {
+    if (handleCustomLineTrimClick(state, snappedPointLogical)) {
         change.consume()
         return
     }
@@ -161,7 +161,7 @@ fun handleClick(
          )
      }
      if (state.projectionMode == ProjectionMode.KOTO && state.drawobjects == Mongeobjects.SEGMENTS && state.projekcnityp == ProjectionType.ASSOCIATED){
-         val p = state.snappedPointPudorys?: return
+         val p = kotoPickableParentedPoint(state, cursor) ?: return
          handleKotoSegmentThroughTwoParentedPointsClick(state,p)
      }
      //úsečky na přímce
@@ -212,13 +212,13 @@ fun handleClick(
              state = state
          )}
      if(state.projectionMode== ProjectionMode.KOTO &&state.drawobjects== Mongeobjects.PLANE && state.projekcnityp == ProjectionType.ASSOCIATED){
-         val p = state.snappedPointPudorys ?: return
+         val p = kotoPickableParentedPoint(state, cursor) ?: return
          handlePlaneFrom3PointsPickByClick(state, p)
          change.consume()
          return
      }
      if (state.projectionPhase=="picking_line_points"){
-         val p = state.snappedPointPudorys ?: return
+         val p = kotoPickableParentedPoint(state, cursor) ?: return
          val line = state.linefrom2points?:return
          handleKotoLiftExistingPudorysLineByTwoParentedPointsClick(state,line,p)
      }
@@ -260,7 +260,7 @@ fun handleClick(
          state.projectionPhase == "pudorys_start"&&
          state.projekcnityp== ProjectionType.ASSOCIATED
      ) {
-         val p = state.snappedPointPudorys ?: return
+         val p = kotoPickableParentedPoint(state, cursor) ?: return
          handleKotoLineThroughTwoParentedPointsClick(state, p)
          change.consume()
          return
@@ -701,4 +701,31 @@ fun handleClick(
      // sem přidáš další větve – nárys, přímky, roviny, atd.
      state.skipNextClick = false
 
+}
+
+/**
+ * Kótované promítání: okótovaný bod (průmět s prostorovým rodičem) pro výběr bodů sdružené úsečky, přímky, roviny…
+ * Přichycení může vyhrát jiný objekt ve stejném místě (typicky pomocný bod nad bodem) – pak by se klik zahodil.
+ * Proto se vezme přichycený bod, je-li vhodný, jinak nejbližší vhodný bod v dosahu přichycení kolem kurzoru
+ * (skryté koncové body úseček až jako poslední možnost).
+ */
+private fun kotoPickableParentedPoint(state: MongeState, cursor: Offset): model.classes.Point3DPudorys? {
+    state.snappedPointPudorys?.takeIf { it.parent != null }?.let { return it }
+    val logical = getLogicalCursor(
+        null,
+        cursor,
+        state.canvasOffset,
+        state.scale,
+        state.canvasWidth,
+        state.canvasHeight,
+        state.xAxisDirection == XAxisDirection.POSITIVE_LEFT,
+        state.yAxisDirectionPlane == YAxisDirectionPlane.POSITIVE_UP
+    )
+    val radius = state.snapThreshold / state.scale
+    val near = state.pointsPudorys
+        .filter { it.parent != null }
+        .map { it to (Offset(it.x, it.y) - logical).getDistance() }
+        .filter { it.second <= radius }
+    return (near.filter { !it.first.isSegmentEndpoint }.minByOrNull { it.second }
+        ?: near.minByOrNull { it.second })?.first
 }

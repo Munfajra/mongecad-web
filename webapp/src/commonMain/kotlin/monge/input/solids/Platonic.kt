@@ -1,5 +1,6 @@
 package monge.input.solids
 
+import i18n.tr
 import serialization.commitSnapshot
 import model.Mongeobjects
 import model.Offset3D
@@ -98,7 +99,7 @@ fun handlePlatonicToolClick(state: MongeState, axoConstruction: Boolean = false)
 
     val label = if (polygon.n == 4) "Krychle" else "Čtyřstěn"
     resetPlatonicPending(state)
-    state.consInfo.value = "$label vytvořen."
+    state.consInfo.value = tr("{0} vytvořen.", tr(label))
     println("✅ $label vytvořeno: podstava=${polygon.name}")
 
     commitSnapshot(state)

@@ -101,7 +101,7 @@ fun handleCircleInPlaneConstructionPudorys(logical: Offset, state: MongeState) {
                 u = v1,
                 v = v2,
                 matrix = mat,
-                rawName = state.inputName.ifBlank { "ε" },
+                rawName = "",
                 color = state.currentLineStyleSettings.color,
                 strokeWidth = state.currentLineStyleSettings.strokeWidth,
                 lineStyle = state.currentLineStyleSettings.style, creationIndex = allocIndex(state)
@@ -246,7 +246,7 @@ fun handleCircleInPlaneConstructionNarys(logical: Offset, state: MongeState) {
                 u = v1,
                 v = v2,
                 matrix = mat,
-                rawName = state.inputName.ifBlank { "ε" },
+                rawName = "",
                 color = state.currentLineStyleSettings.color,
                 strokeWidth = state.currentLineStyleSettings.strokeWidth,
                 lineStyle = state.currentLineStyleSettings.style, creationIndex = allocIndex(state)

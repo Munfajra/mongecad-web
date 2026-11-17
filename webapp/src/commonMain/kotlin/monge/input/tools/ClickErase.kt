@@ -534,6 +534,7 @@ fun eraseObjectAtNarys(
 
             is HelpSegmentNarys -> {
                 // pomocná úsečka: smaž ji a její koncové body v NÁRYSU
+                removePlanePolygonsContainingSegments(state, setOf(seg.id))
                 state.helpSegmentsNarys.remove(seg)
                 val endPtsN = state.pointsNarys.filter { it.isSegmentEndpoint && it.parentSegment == seg }
                 endPtsN.forEach { pt ->

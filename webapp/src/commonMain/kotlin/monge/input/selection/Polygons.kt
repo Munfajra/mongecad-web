@@ -5,6 +5,7 @@ import model.classes.Segment2DPudorys
 import model.classes.Segment2DNarys
 import model.classes.Segment2DBokorys
 import model.classes.Segment2DAxo
+import monge.input.segments.ensurePlanePolygonVertexAidPoints
 import state.MongeState
 
 fun togglePolygonSelection(
@@ -70,7 +71,9 @@ fun togglePlanePolygonSelection(
     polygonId: String,
     clearOthers: Boolean = false
 ) {
-    val polygon = state.planePolygons2D.firstOrNull { it.id == polygonId } ?: return
+    val found = state.planePolygons2D.firstOrNull { it.id == polygonId } ?: return
+    // Starší mnohoúhelníky bez vlastních vrcholů (pomocných bodů) je doplní.
+    val polygon = ensurePlanePolygonVertexAidPoints(state, found)
     if (clearOthers) clearSelection(state)
 
     val isSelected = state.selectedPlanePolygons2D.any { it.id == polygon.id }

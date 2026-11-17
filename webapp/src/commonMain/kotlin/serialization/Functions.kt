@@ -28,6 +28,7 @@ import kotlin.math.abs
 /** Commit snapshot se volá vždy PO změně stavu */
 fun commitSnapshot(state: MongeState) {
     if (state.isRestoringFromHistory) return
+    utils.applyNewLineClipDefaults(state)
     pushSnapshot(state.history, state.exportSnapshot())
     state.history.debug("save")
     state.historyVersion++
@@ -171,6 +172,7 @@ fun createSnapshot(state: MongeState): MongeSnapshot {
         labelOffsetsSegmentsPudorys = state.labelOffsetsSegmentsPudorys.toMap(),
         labelOffsetsSegmentsNarys = state.labelOffsetsSegmentsNarys.toMap(),
         labelOffsetsSegmentsBokorys = state.labelOffsetsSegmentsBokorys.toMap(),
+        labelOffsetsConics = state.labelOffsetsConics.toMap(),
         labelOffsetsSegmentsAxo = state.labelOffsetsSegmentsAxo.toMap(),
         labelOffsetsHelpSegmentsPudorys = state.labelOffsetsHelpSegmentsPudorys.toMap(),
         labelOffsetsHelpSegmentsNarys = state.labelOffsetsHelpSegmentsNarys.toMap(),
@@ -427,6 +429,7 @@ fun restoreSnapshot(state: MongeState, snapshot: MongeSnapshot) {
     state.labelOffsetsSegmentsPudorys.clear()
     state.labelOffsetsSegmentsNarys.clear()
     state.labelOffsetsSegmentsBokorys.clear()
+    state.labelOffsetsConics.clear()
     state.labelOffsetsSegmentsAxo.clear()
     state.labelOffsetsHelpSegmentsPudorys.clear()
     state.labelOffsetsHelpSegmentsNarys.clear()
@@ -447,6 +450,7 @@ fun restoreSnapshot(state: MongeState, snapshot: MongeSnapshot) {
     state.labelOffsetsSegmentsPudorys.putAll(snapshot.labelOffsetsSegmentsPudorys)
     state.labelOffsetsSegmentsNarys.putAll(snapshot.labelOffsetsSegmentsNarys)
     state.labelOffsetsSegmentsBokorys.putAll(snapshot.labelOffsetsSegmentsBokorys)
+    state.labelOffsetsConics.putAll(snapshot.labelOffsetsConics)
     state.labelOffsetsSegmentsAxo.putAll(snapshot.labelOffsetsSegmentsAxo)
     state.labelOffsetsHelpSegmentsPudorys.putAll(snapshot.labelOffsetsHelpSegmentsPudorys)
     state.labelOffsetsHelpSegmentsNarys.putAll(snapshot.labelOffsetsHelpSegmentsNarys)

@@ -350,9 +350,11 @@ fun handleOrthogonalLineConstructionNarys(logical: Offset, state: MongeState) {
                     parentAny = null, creationIndex = allocIndex(state)
                 )
 
+                // pojmenování jako u pomocné přímky dvěma body: dialog přímku přidá a uloží krok (se skipnaming ho přeskočí)
                 state.inputName = ""
-                state.isNameConfirmed = true
-                state.helpLineNarys.add(newLine)
+                state.rename.helplineBeingRenamedNarys = newLine
+                state.isNameConfirmed = false
+                setProjectionPhase("rename_helpline_narys", state)
                 state.deferSelectionUntil = System.currentTimeMillis() + 100
 
                 val sourceName = state.selectedLineForParallelNarys?.name ?: state.selectedSegmentForParallelNarys?.name ?: "?"
@@ -362,7 +364,6 @@ fun handleOrthogonalLineConstructionNarys(logical: Offset, state: MongeState) {
                 state.selectedSegmentForParallelNarys = null
                 state.selectedLinesNarys.clear()
                 state.selectedSegmentsNarys.clear()
-                commitSnapshot(state)
             }
 
         }

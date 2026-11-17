@@ -1,11 +1,12 @@
 package dialogs.nameInput
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -29,6 +30,7 @@ import model.classes.SegmentsPudorys
 import serialization.SettingsManager
 import serialization.commitSnapshot
 import state.MongeState
+import ui.components.NameParenthesesButton
 import ui.mongeui.toolbar.SkikoButton
 import ui.mongeui.toolbar.repeatCons
 import ui.mongeui.toolbar.setProjectionPhase
@@ -355,8 +357,15 @@ private fun ColumnScope.SegmentNameField(
         onValueChange = { state.inputName = it },
         label = "Název",
         onDone = onSubmit,
+        showSymbolPicker = true,
         modifier = Modifier.align(Alignment.CenterHorizontally)
     )
+    Box(Modifier.align(Alignment.CenterHorizontally).padding(top = 6.dp)) {
+        NameParenthesesButton(
+            name = state.inputName,
+            onNameChange = { state.inputName = it }
+        )
+    }
 }
 
 @Composable

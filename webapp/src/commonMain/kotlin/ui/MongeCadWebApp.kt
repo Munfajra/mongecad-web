@@ -3,7 +3,10 @@ package ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.Text
+import i18n.Text
+import i18n.currentLanguage
+import i18n.loadTranslations
+import i18n.rememberSiteLanguage
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,6 +35,9 @@ fun MongeCadWebApp() {
 
     LaunchedEffect(Unit) {
         SettingsManager.load()
+        // Slovník se musí dočíst před prvním vykreslením, jinak by UI krátce
+        // problesklo česky.
+        loadTranslations(currentLanguage)
         preloadCoreResources()
         booted = true
 
@@ -41,6 +47,13 @@ fun MongeCadWebApp() {
         withFrameNanos { }
         withFrameNanos { }
         notifyWebAppReady()
+    }
+
+    // Změna jazyka v Nastavení: dočte slovník a stejnou volbu převezmou i stránky webu.
+    val language = currentLanguage
+    LaunchedEffect(language) {
+        loadTranslations(language)
+        rememberSiteLanguage(language.code)
     }
 
     MongeTheme(

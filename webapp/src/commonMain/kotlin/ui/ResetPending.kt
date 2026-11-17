@@ -141,6 +141,8 @@ fun resetStavu(state: MongeState, resetConstructionModifier: Boolean = true) {
     state.reusingExistingProjection = false
     state.completionPending = null
     state.inputName = ""
+    state.inputSuperscript = ""
+    state.inputLowerSuperscript = ""
     state.inputKota = ""
     state.pendingMongeModeChange = null
     state.selectedAidPointIds.clear()
@@ -162,6 +164,8 @@ fun resetStavu(state: MongeState, resetConstructionModifier: Boolean = true) {
     state.pendingPlaneTracePudorys = null
     state.kotoSegPickAId = null
     state.kotoSegPickBId = null
+    state.axoAssocFirstPointId = null
+    state.axoAssocCarrierId = null
     state.kotoLinePickAId = null
     state.kotoLinePickBId = null
     state.planePickAId = null

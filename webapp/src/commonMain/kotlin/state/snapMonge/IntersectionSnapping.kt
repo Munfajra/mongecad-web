@@ -177,8 +177,9 @@ internal fun trySnapToNarysIntersections(
 ): Offset? {
     if (state.projectionMode == ProjectionMode.KOTO) return null
 
+    // logická poloha nárysného bodu na plátně je (x, −z) – stejně jako při snapu na body nárysu
     val nearPointN = state.pointsNarys.any { point ->
-        val screen = Offset(point.x, point.z).toScreen(
+        val screen = Offset(point.x, -point.z).toScreen(
             state.scale,
             state.canvasOffset,
             state.canvasHeight,

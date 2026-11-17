@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Architecture
@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.FullscreenExit
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.ViewInAr
@@ -695,6 +696,12 @@ private fun DesktopCapabilitiesCard(modifier: Modifier = Modifier) {
             icon = Icons.Outlined.PictureAsPdf,
             title = "PDF export a tisk",
             text = "Webová aplikace exportuje pouze bitmapu",
+            accent = DESKTOP_COLOR
+        )
+        CapabilityRow(
+            icon = Icons.Outlined.School,
+            title = "Návody a samostatné úlohy",
+            text = "Interaktivní návody a úlohy s automatickou kontrolou řešení.",
             accent = DESKTOP_COLOR
         )
     }

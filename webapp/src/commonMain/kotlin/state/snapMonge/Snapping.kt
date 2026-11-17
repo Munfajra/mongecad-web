@@ -119,7 +119,7 @@ fun computeSnappedPoint(state: state.MongeState, cursorPosition: Offset): Offset
     val worldCursorN = Offset(logicalCursor.x,-logicalCursor.y)
     if (state.isCtrlPressed) return null
 
-    customLineTrimSnapPoint(state)?.let { return it }
+    customLineTrimSnapPoint(state) { computeSnappedPoint(state, cursorPosition) }?.let { return it }
 
     when (val arcSnap = tryConstructionArcSnapPudorys(state, logicalCursor)) {
         is SnapDecision.Handled -> return arcSnap.point
@@ -129,8 +129,13 @@ fun computeSnappedPoint(state: state.MongeState, cursorPosition: Offset): Offset
         is SnapDecision.Handled -> return arcSnap.point
         SnapDecision.NotHandled -> Unit
     }
+    // Bez kolmosti se výsledný bod přichytává ke kružnici s nabraným poloměrem (průsečíky s objekty).
+    // S kolmostí ⟂ se výsledek otáčí o 90° a rozhoduje jen SMĚR od středu ke kurzoru – průsečíky s kružnicí
+    // tu nemají význam. Použije se proto běžný snapping (body, pomocné body, přímky, úsečky), aby šlo směr
+    // určit i bodem kratší úsečky, který leží uvnitř kružnice (např. A₁ → B₁ při nanášení kolmo na A₁B₁).
     if (state.drawobjects == Mongeobjects.GETDISTANCE &&
-        state.projectionPhase == "distance_target_place"
+        state.projectionPhase == "distance_target_place" &&
+        state.constructionModifier != ConstructionModifier.ORTHOGONAL
     ) {
         return snapToCircleWithFallback(logicalCursor, state)
     }
@@ -186,8 +191,9 @@ fun computeSnappedPoint(state: state.MongeState, cursorPosition: Offset): Offset
             snapCandidates += snap.snapped to 0f
 
         }
+        }
 
-// Body
+// Body – bez ohledu na zobrazení konstrukce, se stejnou prioritou jako v půdorysu
             state.snappedPointNarys = null
             state.pointsNarys.forEach { p ->
                 val point = Offset(p.x, p.z)
@@ -206,7 +212,6 @@ fun computeSnappedPoint(state: state.MongeState, cursorPosition: Offset): Offset
 
                 }
             }
-        }
 
 
 
@@ -242,7 +247,7 @@ fun computeSnappedPoint(state: state.MongeState, cursorPosition: Offset): Offset
 
             val dist = (screen - screenCursor).getDistance()
             if (dist <= state.snapThreshold) {
-                snapCandidates += Offset(projXZ.x, -projXZ.y) to (dist - state.snapThreshold * 0.5f)
+                snapCandidates += Offset(projXZ.x, -projXZ.y) to dist
                 state.snappedLineNarys = line
             }
         }
@@ -272,7 +277,7 @@ fun computeSnappedPoint(state: state.MongeState, cursorPosition: Offset): Offset
                 val dist = (screen - screenCursor).getDistance()
 
                 if (dist <= state.snapThreshold) {
-                    snapCandidates += Offset(proj.x, -proj.y) to (dist - state.snapThreshold * 0.5f)
+                    snapCandidates += Offset(proj.x, -proj.y) to dist
                     state.snappedSegmentNarys = segment
                 }
             }

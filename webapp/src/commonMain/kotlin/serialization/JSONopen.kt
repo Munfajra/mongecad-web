@@ -531,6 +531,7 @@ fun SerializedMongeState.toMongeState(): MongeState {
     state.labelOffsetsSegmentsPudorys.clear()
     state.labelOffsetsSegmentsNarys.clear()
     state.labelOffsetsSegmentsBokorys.clear()
+    state.labelOffsetsConics.clear()
     state.labelOffsetsSegmentsAxo.clear()
     state.labelOffsetsHelpSegmentsPudorys.clear()
     state.labelOffsetsHelpSegmentsNarys.clear()
@@ -568,6 +569,7 @@ fun SerializedMongeState.toMongeState(): MongeState {
     state.labelOffsetsSegmentsPudorys.putAll(this.labelOffsetsSegmentsPudorys.mapValues { it.value.toOffset() })
     state.labelOffsetsSegmentsNarys.putAll(this.labelOffsetsSegmentsNarys.mapValues { it.value.toOffset() })
     state.labelOffsetsSegmentsBokorys.putAll(this.labelOffsetsSegmentsBokorys.mapValues { it.value.toOffset() })
+    state.labelOffsetsConics.putAll(this.labelOffsetsConics.mapValues { it.value.toOffset() })
     state.labelOffsetsSegmentsAxo.putAll(this.labelOffsetsSegmentsAxo.mapValues { it.value.toOffset() })
     state.labelOffsetsHelpSegmentsPudorys.putAll(this.labelOffsetsHelpSegmentsPudorys.mapValues { it.value.toOffset() })
     state.labelOffsetsHelpSegmentsNarys.putAll(this.labelOffsetsHelpSegmentsNarys.mapValues { it.value.toOffset() })
@@ -609,8 +611,11 @@ fun SerializedMongeState.toMongeState(): MongeState {
         }.maxOrNull() ?: 0L
 
     state.nextCreationIndex = maxIndex + 1
+    // Přímky ze souboru si nechávají uložený ořez – výchozí stav nových přímek se na ně nevztahuje.
+    state.lineClipDefaultsWatermark = maxIndex
     repairConicalSurfaceSilhouettes(state)
     sanitizePlaneTraceGeometry(state)
+
 
 
     return state

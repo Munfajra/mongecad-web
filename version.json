@@ -1,47 +1,229 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "downloadUrl": "https://mongecad.cz/stazeni.html",
   "releaseUrl": "https://mongecad.cz/stazeni.html",
   "releaseNotesUrl": "https://mongecad.cz/changelog.html",
   "changelog": [
     {
-      "title": "Vestavěné 3D okno",
+      "title": "Lokalizace",
       "items": [
-        "OpenGL 3D okno se nyní ve výchozím nastavení otevírá uvnitř hlavního okna aplikace.",
-        "Při trhání obrazu, nesprávném vykreslení nebo jiných artefaktech lze vestavěné okno vypnout v nastavení a používat původní externí okno.",
-        "Objekty ve 3D výkresu nyní reagují na tmavý a světlý režim, aby zůstaly správně viditelné.",
-        "Vedle voleb pohledů přibylo tlačítko Reset, které vrátí kameru náhledu do výchozí polohy."
+        "MongeCAD je nyní možné používat v angličtině nebo slovenštině."
       ]
     },
     {
-      "title": "MongeCAD Web",
+      "title": "Usnadnění",
       "items": [
-        "Přibyla verze aplikace s Mongeovým promítáním a rýsováním v rovině, kterou lze spustit přímo v prohlížeči.",
-        "Soubory z webové a desktopové aplikace jsou vzájemně kompatibilní.",
-        "3D náhled je vykreslován pomocí WebGL."
+        "Nastavení aplikace je nyní přehlednější.",
+        "Ořezávání přímek po vytvoření v axonometrii nebo Mongeově promítání lze nyní globálně vypnout v nastavení.",
+        "Nově lze vložit rovinu i pomocí osových úseků (souřadnicové zadání roviny).",
+        "V axonometrii přibyl sdružený mód pro body, přímky a úsečky. Funkčnost je shodná s kótovaným promítáním.",
+        "Veškeré kuželosečky mají teď ve výkresu interaktivní popisek stejně jako ostatní objekty.",
+        "Nabídka speciálních znaků pro pojmenování objektů byla rozšířena.",
+        "Přidána podpora uzávorkování názvů pomocných konstrukcí a indexy se nyní vepisují dovnitř závorek."
       ]
     },
     {
-      "title": "Hlášení chyb",
+      "title": "Aktualizace",
       "items": [
-        "Po zachycené chybě se zobrazí dialog s celým textem hlášení a možností odeslat jej autorovi.",
-        "Odeslání je dobrovolné; bez výslovného souhlasu hlášení neopustí počítač a nikdy neobsahuje obsah výkresu.",
-        "K hlášení lze připojit popis situace a kontakt pro doplňující dotaz."
+        "Aplikace se nově umí aktualizovat sama: při nové verzi stačí v dialogu kliknout na „Aktualizovat a restartovat“ (platí pro instalaci z instalátoru ve Windows a z balíčku .deb v Linuxu)."
       ]
     },
     {
-      "title": "Licence",
+      "title": "Návody",
       "items": [
-        "S aplikací se nyní dodává úplný přehled komponent třetích stran (THIRD-PARTY-NOTICES.md) a znění jejich licencí.",
-        "Licenční ujednání upřesňuje bezplatné použití i šíření, komponenty třetích stran a kontrolu aktualizací."
+        "Přidána základní sada návodů pro Mongeovo promítání, kótované promítání, kosoúhlé promítání a kolmou axonometrii.",
+        "Návody slouží k nauce základních konstrukcí a osvojení si používání programu.",
+        "Počet návodů bude v budoucnu rozšiřován."
       ]
     },
     {
-      "title": "Jádro",
+      "title": "Samostatné úlohy",
       "items": [
-        "Aplikace byla povýšena na Kotlin 2.2.21 a Compose 1.9.3."
+        "Pro každý režim byla přidána sada úloh (celkem přes 120), na jejichž vypracování jsou dovoleny pouze základní nástroje.",
+        "Program sám rozpozná, zda byl zadaný úkol v úloze splněn. Uživatel má možnost si řešení zobrazit, úlohu však v takovém pokusu nebude dále možno označit za splněnou.",
+        "Zadání jsou generována náhodně v rámci předem daných pravidel, takže je každá polohová úloha unikátní.",
+        "Odměnou za každou vyřešenou úlohu jsou body, kterými si uživatel buduje svůj titul v aplikaci.",
+        "Počet úloh bude v budoucnu rozšiřován."
+      ]
+    },
+    {
+      "title": "Opravy",
+      "items": [
+        "Opraven pád aplikace při nešťastném načasování výběru rovnoběžné/kolmé úsečky a resetování konstrukce.",
+        "Přímky sloužící jako vzor pro rovnoběžné nebo kolmé směry již indikují výběr podobně jako úsečky.",
+        "Přepracována logika speciálního kurzoru, který se na některých strojích nevykresloval správně.",
+        "Aktualizovány popisky nástrojů, které zobrazovaly špatnou klávesovou zkratku.",
+        "V kótovaném promítání sdružené konstrukce pro přímky, roviny a úsečky již akceptují výběr bodů ze seznamu objektů (dříve jen kliknutí na výkresu).",
+        "U nástroje \"Přenést vzdálenost\" se již kurzor přichytává k průsečíkům, které leží v horizontálním či vertikálním směru od prvního bodu.",
+        "Detekce vytvořených mnohoúhelníků přepracována, aby rozpoznala i rozšíření na mnohoúhelník o více vrcholech než byl původní.",
+        "Pojmenování mnohoúhelníků, jehlanů a kvádrů bylo přepracováno, aby přejmenování vrcholů bylo přehlednější.",
+        "Sdílené popisky objektů, překrývají-li se, nově zahrnují i pomocné body a přímky.",
+        "Opravena chyba, kdy se horní indexy v názvu bodů v kótovaném promítání zobrazovaly za kótou.",
+        "Popisky konstrukcí v PDF exportu jsou nyní konzistentnější s náhledem.",
+        "Barvy průměten ve 3D náhledu se po zavření a opětovném otevření již neresetují.",
+        "Horní indexy by již neměly zůstávat v nabídce pojmenování objektů z předchozích konstrukcí.",
+        "Hlavní menu aplikace si nyní drží rozpracovaný stav při přepínání mezi kartami výkresů a domovskou obrazovkou.",
+        "Spuštění vestavěného 3D okna nyní správně centruje výkres (zejména v Axonometrii).",
+        "Při převodu výkresu mezi režimy Mongeovo a Kótované promítání se nyní resetují veškeré pomocné konstrukce.",
+        "Okno aplikace nyní respektuje světlý/tmavý režim.",
+        "Doplnění průmětů přímek v axonometrii již akceptuje jako vzor pro rovnoběžný a kolmý směr i axonometrický průmět jiné přímky.",
+        "Dokončení přímek se zapnutou kolmostí nebo rovnoběžností nyní nepřeskakuje pojmenování (pokud bylo zapnuto).",
+        "U hyperbol v nárysu je opraveno přichytávání kurzoru a nastavování viditelnosti.",
+        "Doplnění průmětu úsečky v Mongeově promítání už nebude duplikovat původní průmět při zapnuté kolmosti nebo rovnoběžnosti."
       ]
     }
   ],
-  "publishedAt": "2026-07-30"
+  "changelogTranslations": {
+    "en": [
+      {
+        "title": "Localization",
+        "items": [
+          "MongeCAD can now be used in English or Slovak."
+        ]
+      },
+      {
+        "title": "Usability",
+        "items": [
+          "The application settings are now clearer.",
+          "Clipping of newly created lines in axonometry or Monge projection can now be turned off globally in the settings.",
+          "A plane can now also be entered by its axis intercepts (coordinate input of a plane).",
+          "Axonometry has a new associated mode for points, lines and segments. It works the same way as in dimensioned projection.",
+          "All conics now have an interactive label in the drawing, just like other objects.",
+          "The selection of special characters for naming objects has been extended.",
+          "Names of auxiliary constructions can now be put in brackets, and indices are now written inside the brackets."
+        ]
+      },
+      {
+        "title": "Updates",
+        "items": [
+          "The application can now update itself: when a new version is available, just click “Update and restart” in the dialog (applies to installations from the Windows installer and from the .deb package on Linux)."
+        ]
+      },
+      {
+        "title": "Tutorials",
+        "items": [
+          "Added a basic set of tutorials for Monge projection, dimensioned projection, oblique projection and orthogonal axonometry.",
+          "The tutorials teach the basic constructions and how to use the program.",
+          "More tutorials will be added in the future."
+        ]
+      },
+      {
+        "title": "Standalone tasks",
+        "items": [
+          "Each mode now has a set of tasks (over 120 in total) that may be solved with the basic tools only.",
+          "The program recognizes by itself whether the task has been completed. You can display the solution, but the task can then no longer be marked as completed in that attempt.",
+          "Assignments are generated randomly within predefined rules, so every positional task is unique.",
+          "Every solved task earns points with which you build up your title in the application.",
+          "More tasks will be added in the future."
+        ]
+      },
+      {
+        "title": "Fixes",
+        "items": [
+          "Fixed a crash caused by unlucky timing between selecting a parallel/perpendicular segment and resetting the construction.",
+          "Lines used as a reference for parallel or perpendicular directions now indicate the selection, just like segments.",
+          "Reworked the logic of the special cursor, which was not drawn correctly on some machines.",
+          "Updated tooltips of tools that showed a wrong keyboard shortcut.",
+          "In dimensioned projection, associated constructions of lines, planes and segments now accept selecting points from the object list (previously only by clicking in the drawing).",
+          "With the “Transfer distance” tool, the cursor now snaps to intersections lying horizontally or vertically from the first point.",
+          "Detection of created polygons has been reworked so that it also recognizes an extension to a polygon with more vertices than the original one.",
+          "Naming of polygons, pyramids and cuboids has been reworked to make renaming of vertices clearer.",
+          "Shared labels of overlapping objects now include auxiliary points and lines as well.",
+          "Fixed a bug where superscripts in point names in dimensioned projection were displayed after the elevation.",
+          "Construction labels in the PDF export are now more consistent with the preview.",
+          "Colours of the projection planes in the 3D preview no longer reset after closing and reopening.",
+          "Superscripts should no longer stay in the naming menu from previous constructions.",
+          "The main menu now keeps its state when switching between drawing tabs and the home screen.",
+          "Opening the embedded 3D window now centres the drawing correctly (especially in axonometry).",
+          "Converting a drawing between Monge projection and dimensioned projection now resets all auxiliary constructions.",
+          "The application window now respects the light/dark mode.",
+          "Completing line projections in axonometry now also accepts the axonometric projection of another line as a reference for the parallel and perpendicular direction.",
+          "Completing lines with perpendicularity or parallelism turned on no longer skips naming (if naming is enabled).",
+          "Fixed cursor snapping and visibility settings of hyperbolas in the elevation.",
+          "Completing a segment projection in Monge projection no longer duplicates the original projection when perpendicularity or parallelism is turned on."
+        ]
+      }
+    ],
+    "sk": [
+      {
+        "title": "Lokalizácia",
+        "items": [
+          "MongeCAD je teraz možné používať v angličtine alebo slovenčine."
+        ]
+      },
+      {
+        "title": "Uľahčenie práce",
+        "items": [
+          "Nastavenia aplikácie sú teraz prehľadnejšie.",
+          "Orezávanie priamok po vytvorení v axonometrii alebo Mongeovom premietaní je teraz možné globálne vypnúť v nastaveniach.",
+          "Novo je možné zadať rovinu aj pomocou osových úsekov (súradnicové zadanie roviny).",
+          "V axonometrii pribudol združený mód pre body, priamky a úsečky. Funguje rovnako ako v kótovanom premietaní.",
+          "Všetky kužeľosečky majú teraz vo výkrese interaktívny popis rovnako ako ostatné objekty.",
+          "Ponuka špeciálnych znakov na pomenovanie objektov bola rozšírená.",
+          "Pridaná podpora zátvoriek v názvoch pomocných konštrukcií a indexy sa teraz vpisujú dovnútra zátvoriek."
+        ]
+      },
+      {
+        "title": "Aktualizácie",
+        "items": [
+          "Aplikácia sa teraz vie aktualizovať sama: pri novej verzii stačí v dialógu kliknúť na „Aktualizovať a reštartovať“ (platí pre inštaláciu z inštalátora vo Windows a z balíčka .deb v Linuxe)."
+        ]
+      },
+      {
+        "title": "Návody",
+        "items": [
+          "Pridaná základná sada návodov pre Mongeovo premietanie, kótované premietanie, kosouhlé premietanie a kolmú axonometriu.",
+          "Návody slúžia na naučenie základných konštrukcií a osvojenie si používania programu.",
+          "Počet návodov sa bude v budúcnosti rozširovať."
+        ]
+      },
+      {
+        "title": "Samostatné úlohy",
+        "items": [
+          "Pre každý režim bola pridaná sada úloh (celkovo viac ako 120), na ktorých vypracovanie sú dovolené iba základné nástroje.",
+          "Program sám rozpozná, či bola zadaná úloha splnená. Používateľ si môže riešenie zobraziť, úlohu však v takom pokuse už nebude možné označiť za splnenú.",
+          "Zadania sa generujú náhodne v rámci vopred daných pravidiel, takže každá polohová úloha je jedinečná.",
+          "Odmenou za každú vyriešenú úlohu sú body, ktorými si používateľ buduje svoj titul v aplikácii.",
+          "Počet úloh sa bude v budúcnosti rozširovať."
+        ]
+      },
+      {
+        "title": "Opravy",
+        "items": [
+          "Opravený pád aplikácie pri nešťastnom načasovaní výberu rovnobežnej/kolmej úsečky a resetovania konštrukcie.",
+          "Priamky slúžiace ako vzor pre rovnobežné alebo kolmé smery už indikujú výber podobne ako úsečky.",
+          "Prepracovaná logika špeciálneho kurzora, ktorý sa na niektorých počítačoch nevykresľoval správne.",
+          "Aktualizované popisy nástrojov, ktoré zobrazovali nesprávnu klávesovú skratku.",
+          "V kótovanom premietaní združené konštrukcie pre priamky, roviny a úsečky už akceptujú výber bodov zo zoznamu objektov (predtým len kliknutím do výkresu).",
+          "Pri nástroji „Preniesť vzdialenosť“ sa kurzor už prichytáva k priesečníkom, ktoré ležia vo vodorovnom či zvislom smere od prvého bodu.",
+          "Detekcia vytvorených mnohouholníkov bola prepracovaná, aby rozpoznala aj rozšírenie na mnohouholník s viacerými vrcholmi, než mal pôvodný.",
+          "Pomenovanie mnohouholníkov, ihlanov a kvádrov bolo prepracované, aby bolo premenovanie vrcholov prehľadnejšie.",
+          "Zdieľané popisy prekrývajúcich sa objektov teraz zahŕňajú aj pomocné body a priamky.",
+          "Opravená chyba, keď sa horné indexy v názve bodov v kótovanom premietaní zobrazovali za kótou.",
+          "Popisy konštrukcií v PDF exporte sú teraz konzistentnejšie s náhľadom.",
+          "Farby priemetní v 3D náhľade sa po zatvorení a opätovnom otvorení už neresetujú.",
+          "Horné indexy by už nemali zostávať v ponuke pomenovania objektov z predchádzajúcich konštrukcií.",
+          "Hlavné menu aplikácie si teraz drží rozpracovaný stav pri prepínaní medzi kartami výkresov a domovskou obrazovkou.",
+          "Spustenie vstavaného 3D okna teraz správne centruje výkres (najmä v axonometrii).",
+          "Pri prevode výkresu medzi Mongeovým a kótovaným premietaním sa teraz resetujú všetky pomocné konštrukcie.",
+          "Okno aplikácie teraz rešpektuje svetlý/tmavý režim.",
+          "Doplnenie priemetov priamok v axonometrii už akceptuje ako vzor pre rovnobežný a kolmý smer aj axonometrický priemet inej priamky.",
+          "Dokončenie priamok so zapnutou kolmosťou alebo rovnobežnosťou už nepreskakuje pomenovanie (ak je zapnuté).",
+          "Pri hyperbolách v náryse je opravené prichytávanie kurzora a nastavovanie viditeľnosti.",
+          "Doplnenie priemetu úsečky v Mongeovom premietaní už neduplikuje pôvodný priemet pri zapnutej kolmosti alebo rovnobežnosti."
+        ]
+      }
+    ]
+  },
+  "installers": {
+    "windows-inno": {
+      "url": "https://github.com/Munfajra/MongeCAD-releases/releases/download/v1.4.0/MongeCAD-1.4.0-setup.exe",
+      "sha256": "c2977f15c3169f6de4d342f764d755084bd089ca240e34273077a582b9dde648"
+    },
+    "linux-deb": {
+      "url": "https://github.com/Munfajra/MongeCAD-releases/releases/download/v1.4.0/mongecad_1.4.0_amd64.deb",
+      "sha256": "2ee6b8732ec57969b0a850e95b69caf15b3c9bb50acd198d64f3b2bd4bd68017"
+    }
+  },
+  "publishedAt": "2026-11-17"
 }

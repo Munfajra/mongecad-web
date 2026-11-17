@@ -18,7 +18,8 @@ data class SerializableAOLine (
     val lineWidth: Float? = null,
     val lower: String? = null,
     val upper: String? = null,
-    val creationIndex: Long
+    val creationIndex: Long,
+    val customTrimRange: SerializableLineTrimRange? = null
 )
 fun AxoOverlayLine.toSerializable(): SerializableAOLine =
     SerializableAOLine(
@@ -31,8 +32,8 @@ fun AxoOverlayLine.toSerializable(): SerializableAOLine =
         lineWidth   = this.lineWidth,
         lower         = this.lower,
         upper = this.upper,
-        creationIndex = this.creationIndex
-
+        creationIndex = this.creationIndex,
+        customTrimRange = this.customTrimRange?.toSerializable()
     )
 fun SerializableAOLine.toRuntime(): AxoOverlayLine {
     return AxoOverlayLine(
@@ -45,6 +46,7 @@ fun SerializableAOLine.toRuntime(): AxoOverlayLine {
         id               = this.id,
         lower = this.lower,
         upper = this.upper,
-        creationIndex = this.creationIndex
+        creationIndex = this.creationIndex,
+        customTrimRange = this.customTrimRange?.toRuntime()
     )
 }

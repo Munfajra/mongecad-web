@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.*
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -185,6 +186,8 @@ fun PlaneNameDialog(state: MongeState) {
             if (state.lineTracesBokorys.none { it.id == trace.id }) state.lineTracesBokorys.add(trace)
         }
         dismiss()
+        // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+        return
     }
 
     val (title, onConfirm) = when (mode) {
@@ -324,24 +327,33 @@ fun PlaneNameDialog(state: MongeState) {
                     onValueChange = { state.planeNameInput = it },
                     placeholder = "Název",
                     numericOnly = false,
+                    showSymbolPicker = true,
                     requestInitialFocus = true,
-                    modifier = Modifier.width(140f*ui.dp),
+                    width = 140f * ui.dp,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
                     forceSetToken = state.planeNameForceToken,
                     keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { handleConfirm() })
                 )
 
-                Row(horizontalArrangement = Arrangement.spacedBy(4f*ui.dp)) {
-                    listOf("α", "β", "γ", "δ", "ρ").forEach { symbol ->
-                        SkikoButton(
-                            onClick = {
-                                state.planeNameInput = symbol
-                                state.planeNameForceToken++
-                            },
-                            width = 32f*ui.dp, height = 32f*ui.dp
-                        ) { Text(symbol) }
+                Column(verticalArrangement = Arrangement.spacedBy(4f * ui.dp)) {
+                    listOf("ρ", "α", "β", "γ", "δ", "ε", "θ", "λ", "π", "σ")
+                        .chunked(5)
+                        .forEach { row ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(4f * ui.dp)) {
+                                row.forEach { symbol ->
+                                    SkikoButton(
+                                        onClick = {
+                                            state.planeNameInput = symbol
+                                            state.planeNameForceToken++
+                                        },
+                                        width = 32f * ui.dp,
+                                        height = 32f * ui.dp
+                                    ) { Text(symbol) }
+                                }
+                            }
+                        }
                     }
-                }
             }
         },
 
@@ -453,27 +465,36 @@ fun PlaneRenameDialog(state: MongeState) {
                     onValueChange = { state.planeNameInput = it },
                     placeholder = "Název",
                     numericOnly = false,
+                    showSymbolPicker = true,
                     requestInitialFocus = true,
-                    modifier = Modifier.width(140f*ui.dp),
+                    width = 140f * ui.dp,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
                     forceSetToken = state.planeNameForceToken,
                     keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { handleConfirm() })
                 )
 
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4f*ui.dp),
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(4f * ui.dp),
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 ) {
-                    listOf("α", "β", "γ", "δ", "ρ").forEach { symbol ->
-                        SkikoButton(
-                            onClick = {
-                                state.planeNameInput = symbol
-                                state.planeNameForceToken++
-                            },
-                            width = 32f*ui.dp, height = 32f*ui.dp
-                        ) { Text(symbol) }
+                    listOf("ρ", "α", "β", "γ", "δ", "ε", "θ", "λ", "π", "σ")
+                        .chunked(5)
+                        .forEach { row ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(4f * ui.dp)) {
+                                row.forEach { symbol ->
+                                    SkikoButton(
+                                        onClick = {
+                                            state.planeNameInput = symbol
+                                            state.planeNameForceToken++
+                                        },
+                                        width = 32f * ui.dp,
+                                        height = 32f * ui.dp
+                                    ) { Text(symbol) }
+                                }
+                            }
+                        }
                     }
-                }
             }
         },
 

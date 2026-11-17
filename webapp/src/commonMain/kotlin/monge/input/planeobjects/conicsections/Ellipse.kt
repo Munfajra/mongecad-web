@@ -214,7 +214,7 @@ fun handleEllipseInPlaneConstructionPudorys(logical: Offset, state: MongeState) 
                 u = geometry.axis1,
                 v = geometry.axis2,
                 matrix = geometry.matrix,
-                rawName = state.inputName.ifBlank { "ε" },
+                rawName = "",
                 color = state.currentLineStyleSettings.color,
                 strokeWidth = state.currentLineStyleSettings.strokeWidth,
                 lineStyle = state.currentLineStyleSettings.style, creationIndex = allocIndex(state)
@@ -370,7 +370,7 @@ fun handleEllipseInPlaneConstructionNarys(logical: Offset, state: MongeState) {
                 u = geometry.axis1,
                 v = geometry.axis2,
                 matrix = geometry.matrix,
-                rawName = state.inputName.ifBlank { "ε" },
+                rawName = "",
                 color = state.currentLineStyleSettings.color,
                 strokeWidth = state.currentLineStyleSettings.strokeWidth,
                 lineStyle = state.currentLineStyleSettings.style, creationIndex = allocIndex(state)
@@ -519,7 +519,7 @@ fun finalizeLiftConicToPlane(
         u = geometry.axis1,
         v = geometry.axis2,
         matrix = geometry.matrix,
-        rawName = conic.rawName.ifBlank { "ε" },
+        rawName = conic.rawName,
         color = conic.localColor ?: Color.Black,
         strokeWidth = conic.strokeWidth,
         lineStyle = conic.lineStyle, creationIndex = allocIndex(state)
@@ -694,7 +694,7 @@ fun finalizeLiftConicToPlaneFromNarys(
         u = geometry.axis1,
         v = geometry.axis2,
         matrix = geometry.matrix,
-        rawName = conic.rawName.ifBlank { "ε" },
+        rawName = conic.rawName,
         color = conic.localColor ?: Color.Black,
         strokeWidth = conic.strokeWidth,
         lineStyle = conic.lineStyle, creationIndex = allocIndex(state),
@@ -850,7 +850,7 @@ fun finalizeLiftConicToPlaneFromBokorys(
         u = geometry.axis1,
         v = geometry.axis2,
         matrix = geometry.matrix,
-        rawName = conic.rawName.ifBlank { "ε" },
+        rawName = conic.rawName,
         color = conic.localColor ?: Color.Black,
         strokeWidth = conic.strokeWidth,
         lineStyle = conic.lineStyle, creationIndex = allocIndex(state),
@@ -988,7 +988,7 @@ fun finalizeLiftConicToPlaneFromAxo(
         u = geometry.axis1,
         v = geometry.axis2,
         matrix = geometry.matrix,
-        rawName = conic.rawName.ifBlank { "ε" },
+        rawName = conic.rawName,
         color = conic.localColor ?: Color.Black,
         strokeWidth = conic.strokeWidth,
         lineStyle = conic.lineStyle, creationIndex = allocIndex(state)

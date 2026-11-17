@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +25,7 @@ import ui.mongeui.toolbar.setProjectionPhase
 
 @Composable
 fun DistanceInputDialog(
+    state: MongeState,
     show: Boolean,
     onDistanceEntered: (Float) -> Unit,
     onDismiss: () -> Unit
@@ -50,38 +51,43 @@ fun DistanceInputDialog(
 
         /* TĚLO */
         text = {
-            MongeTextField(
-                value = text,
-                onValueChange = { text = it.filterValidFloatInput() },
-                placeholder = "Vzdálenost",
-                numericOnly  = true,
-                modifier     = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .width(120*ui.dp),
-                onDone = {
-                    val v = text.toFloatOrNull()
-                    if (v != null && v > 0f) {
-                        onDistanceEntered(v * 10f)
-                        onDismiss()
+                MongeTextField(
+                    value = text,
+                    onValueChange = { text = it.filterValidFloatInput() },
+                    placeholder = "Vzdálenost",
+                    numericOnly  = true,
+                    modifier = Modifier.width(120*ui.dp),
+                    enabled = true,
+                    onDone = {
+                        val v = text.toFloatOrNull()
+                        if (v != null && v > 0f
+                        ) {
+                            onDistanceEntered(v * 10f)
+                            onDismiss()
+                        }
                     }
-                }
-            )
+                )
+            
         },
 
         /* TLAČÍTKA */
         confirmButton = {
-            SkikoButton(onClick = {
-                val v = text.toFloatOrNull()
-                if (v != null && v > 0f) {
-                    onDistanceEntered(v * 10f)
-                    onDismiss()
-                } else {
-                    println("⚠️ Neplatná vzdálenost")
+                SkikoButton(
+                    onClick = {
+                        val v = text.toFloatOrNull()
+                        if (v != null && v > 0f) {
+                            onDistanceEntered(v * 10f)
+                            onDismiss()
+                        } else {
+                            println("⚠️ Neplatná vzdálenost")
+                        }
+                    },
+                    enabled = text.toFloatOrNull()?.let { it > 0f } == true
+                ) {
+                    Icon(painterResource("icons/check.svg"), null, Modifier.size(24*ui.dp))
+                    Text("OK", Modifier.padding(horizontal = 8*ui.dp))
                 }
-            }) {
-                Icon(painterResource("icons/check.svg"), null, Modifier.size(24*ui.dp))
-                Text("OK", Modifier.padding(horizontal = 8*ui.dp))
-            }
+            
         },
 
         dismissButton = {
@@ -100,6 +106,7 @@ private fun String.filterValidFloatInput(): String =
 fun TypeDistanceDialogHandler(state: MongeState) {
     if (state.drawobjects == Mongeobjects.TYPEDISTANCE && state.showTypeDistanceDialog) {
         DistanceInputDialog(
+            state = state,
             show = true,                             // ← přidat
             onDistanceEntered = { distance ->
                 state.pendingDistance  = distance

@@ -203,7 +203,7 @@ fun handleParabolaInPlaneConstructionNarys(logical: Offset, state: MongeState) {
             }
 
             val activeNarysConic = computeParabolaProjectionFromVertexAndFocusNarys(vertex2D, focus2D)
-            val rawName = state.inputName.ifBlank { "π" }
+            val rawName = ""
             val sourceNarys = ConicSectionNarys(
                 a = activeNarysConic.a, b = activeNarysConic.b, c = activeNarysConic.c,
                 d = activeNarysConic.d, e = activeNarysConic.e, f = activeNarysConic.f,
@@ -404,7 +404,7 @@ fun handleParabolaInPlaneConstructionPudorys(
             }
 
             val activePudorysConic = computeParabolaProjectionFromVertexAndFocus(vertex2D, focus2D)
-            val rawName = state.inputName.ifBlank { "π" }
+            val rawName = ""
             val sourcePudorys = ConicSectionPudorys(
                 a = activePudorysConic.a, b = activePudorysConic.b, c = activePudorysConic.c,
                 d = activePudorysConic.d, e = activePudorysConic.e, f = activePudorysConic.f,

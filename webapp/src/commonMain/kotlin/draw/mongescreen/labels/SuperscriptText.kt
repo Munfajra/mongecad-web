@@ -11,8 +11,101 @@ internal fun String?.emptyIfNullText(): String {
 
 data class RichLabelPart(
     val base: String,
-    val superscript: String = ""
+    val superscript: String = "",
+    /** Dolní index (např. 0 u sklopených objektů); píše se vedle horního indexu pod základ. */
+    val subscript: String = "",
+    /** Text na základní řádce vykreslený až za indexy (například kóta bodu). */
+    val afterIndices: String = ""
 )
+
+/**
+ * Popisek pomocné konstrukce. Je-li celý název uzavřený v (), [], {} nebo | |, vykreslí se koncová
+ * závorka až za horním a dolním indexem. Uložený název objektu se tím nemění.
+ */
+internal fun helperLabelPart(
+    name: String?,
+    superscript: String?,
+    subscript: String?
+): RichLabelPart {
+    val base = name?.trim().orEmpty()
+    val sup = superscript?.takeIf { it.isNotBlank() }.orEmpty()
+    val sub = subscript?.takeIf { it.isNotBlank() }.orEmpty()
+
+    if (sup.isBlank() && sub.isBlank()) {
+        return RichLabelPart(base = base)
+    }
+
+    val expectedClosing = when (base.firstOrNull()) {
+        '(' -> ')'
+        '[' -> ']'
+        '{' -> '}'
+        '|' -> '|'
+        else -> null
+    }
+    val wrapsWholeName = base.length >= 2 && expectedClosing != null && base.last() == expectedClosing
+
+    return if (wrapsWholeName) {
+        RichLabelPart(
+            base = base.dropLast(1),
+            superscript = sup,
+            subscript = sub,
+            afterIndices = expectedClosing.toString()
+        )
+    } else {
+        RichLabelPart(base = base, superscript = sup, subscript = sub)
+    }
+}
+
+private const val UPRIGHT_TYPEFACE = "regular"
+
+private fun isLabelBracket(ch: Char): Boolean = ch in "()[]{}|"
+
+/** Rozdělí text na úseky (text, jsou-li to jen závorky); závorky se kreslí vzpřímeně, ne kurzívou. */
+internal fun splitBracketRuns(text: String): List<Pair<String, Boolean>> {
+    if (text.isEmpty()) return emptyList()
+    val runs = mutableListOf<Pair<String, Boolean>>()
+    val sb = StringBuilder()
+    var current = isLabelBracket(text[0])
+    text.forEach { ch ->
+        val b = isLabelBracket(ch)
+        if (b != current) {
+            runs += sb.toString() to current
+            sb.clear()
+            current = b
+        }
+        sb.append(ch)
+    }
+    runs += sb.toString() to current
+    return runs
+}
+
+private fun measureBracketAwareWidth(text: String, fontPx: Float, typeface: String): Float =
+    splitBracketRuns(text).sumOf { (t, isBracket) ->
+        measureSkiaParagraph(t, fontPx, if (isBracket) UPRIGHT_TYPEFACE else typeface).width.toDouble()
+    }.toFloat()
+
+private fun DrawScope.drawBracketAwareText(
+    text: String,
+    anchor: Offset,
+    color: Color,
+    fontPx: Float,
+    typeface: String
+): Float {
+    var x = anchor.x
+    splitBracketRuns(text).forEach { (t, isBracket) ->
+        x += drawSkiaText(
+            text = t,
+            anchor = Offset(x, anchor.y),
+            color = color,
+            fontPx = fontPx,
+            typefaceFamily = if (isBracket) UPRIGHT_TYPEFACE else typeface
+        )
+    }
+    return x - anchor.x
+}
+
+/** Spodní index se ve sloučených popiscích kreslí o něco níž než horní nahoře. */
+private const val SUB_DY_FACTOR = 0.25f
 
 internal data class RichLabelMetrics(
     val width: Float,
@@ -27,6 +120,7 @@ internal fun measureRichLabelMetrics(
     supTypeface: String = "greek",
     supScale: Float = 0.70f,
     supDyFactor: Float = 0.35f,
+    subDyFactor: Float = SUB_DY_FACTOR,
     supGapPx: Float = 2f,
     separator: String = "="
 ): RichLabelMetrics {
@@ -48,32 +142,34 @@ internal fun measureRichLabelMetrics(
         val baseShiftY = baselineToTopShiftPx(baseSize.height)
         val baseTop = -baseShiftY
         val baseBottom = baseSize.height - baseShiftY
-        var partWidth = baseSize.width
+        var partTop = baseTop
+        var partBottom = baseBottom
+        var indexWidth = 0f
 
         val sup = p.superscript
         if (sup.isNotBlank()) {
             val supSize = measureSkiaParagraph(sup, supFontPx, supTypeface)
             val supShiftY = baselineToTopShiftPx(supSize.height)
-            val supTop = -supDy - supShiftY
-            val supBottom = -supDy + (supSize.height - supShiftY)
-            partWidth += supGapPx + supSize.width
-
-            if (first) {
-                top = minOf(baseTop, supTop)
-                bottom = maxOf(baseBottom, supBottom)
-            } else {
-                top = minOf(top, baseTop, supTop)
-                bottom = maxOf(bottom, baseBottom, supBottom)
-            }
-        } else if (first) {
-            top = baseTop
-            bottom = baseBottom
-        } else {
-            top = minOf(top, baseTop)
-            bottom = maxOf(bottom, baseBottom)
+            partTop = minOf(partTop, -supDy - supShiftY)
+            partBottom = maxOf(partBottom, -supDy + (supSize.height - supShiftY))
+            indexWidth = maxOf(indexWidth, supSize.width)
+        }
+        val sub = p.subscript
+        if (sub.isNotBlank()) {
+            val subSize = measureSkiaParagraph(sub, supFontPx, supTypeface)
+            val subShiftY = baselineToTopShiftPx(subSize.height)
+            val subDy = baseFontPx * subDyFactor
+            partTop = minOf(partTop, subDy - subShiftY)
+            partBottom = maxOf(partBottom, subDy + (subSize.height - subShiftY))
+            indexWidth = maxOf(indexWidth, subSize.width)
         }
 
-        width += partWidth
+        top = if (first) partTop else minOf(top, partTop)
+        bottom = if (first) partBottom else maxOf(bottom, partBottom)
+        val baseWidth = measureBracketAwareWidth(p.base, baseFontPx, baseTypeface)
+        val afterWidth = measureBracketAwareWidth(p.afterIndices, baseFontPx, baseTypeface)
+        width += baseWidth + if (indexWidth > 0f) supGapPx + indexWidth else 0f
+        width += afterWidth
         first = false
     }
 
@@ -89,6 +185,7 @@ internal fun DrawScope.drawRichLabel(
     supTypeface: String = "greek",
     supScale: Float = 0.70f,
     supDyFactor: Float = 0.35f,
+    subDyFactor: Float = SUB_DY_FACTOR,
     supGapPx: Float = 2f,
     separator: String = "="
 ): Float {
@@ -111,13 +208,7 @@ internal fun DrawScope.drawRichLabel(
             x += separatorWidth
         }
 
-        val baseWidth = drawSkiaText(
-            text = p.base,
-            anchor = Offset(x, anchor.y),
-            color = color,
-            fontPx = baseFontPx,
-            typefaceFamily = baseTypeface
-        )
+        val baseWidth = drawBracketAwareText(p.base, Offset(x, anchor.y), color, baseFontPx, baseTypeface)
 
         if (p.superscript.isNotBlank()) {
             drawSkiaText(
@@ -128,9 +219,23 @@ internal fun DrawScope.drawRichLabel(
                 typefaceFamily = supTypeface
             )
         }
+        if (p.subscript.isNotBlank()) {
+            drawSkiaText(
+                text = p.subscript,
+                anchor = Offset(x + baseWidth + supGapPx, anchor.y + baseFontPx * subDyFactor),
+                color = color,
+                fontPx = supFontPx,
+                typefaceFamily = supTypeface
+            )
+        }
 
-        val supWidth = if (p.superscript.isBlank()) 0f else measureSkiaParagraph(p.superscript, supFontPx, supTypeface).width + supGapPx
+        val indexWidth = maxOf(
+            if (p.superscript.isBlank()) 0f else measureSkiaParagraph(p.superscript, supFontPx, supTypeface).width,
+            if (p.subscript.isBlank()) 0f else measureSkiaParagraph(p.subscript, supFontPx, supTypeface).width
+        )
+        val supWidth = if (indexWidth > 0f) indexWidth + supGapPx else 0f
         x += baseWidth + supWidth
+        x += drawBracketAwareText(p.afterIndices, Offset(x, anchor.y), color, baseFontPx, baseTypeface)
     }
 
     return x - anchor.x

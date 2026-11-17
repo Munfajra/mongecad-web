@@ -24,8 +24,25 @@ data class PendingLineTrimPick(
     val targetId: String,
     val parentLineId: String?,
     val view: LineTrimPickView,
-    val firstParam: Float? = null
+    val firstParam: Float? = null,
+    /** Polopřímka: první bod je počátek, druhý jen určuje směr (ořez sahá „do nekonečna“). */
+    val ray: Boolean = false
 )
+
+/**
+ * Délka (v logických jednotkách daného pohledu), na kterou se polopřímka protáhne za počátek. Ořez zůstává
+ * konečný – nekonečno by rozbilo přepočty parametrů (0 · ∞) i 3D vykreslení – ale je mnohem delší než výkres.
+ */
+const val RAY_TRIM_EXTENT = 1.0e5f
+
+/** Ořez polopřímky s počátkem v parametru [origin] a směrem k parametru [towards] na přímce se směrem [lineDir]. */
+fun rayTrimRange(origin: Float, towards: Float, lineDir: Offset): LineTrimRange? {
+    val len = lineDir.getDistance()
+    if (len < 1e-9f || kotlin.math.abs(towards - origin) * len < 1e-4f) return null
+    val far = origin + kotlin.math.sign(towards - origin) * (RAY_TRIM_EXTENT / len)
+    return LineTrimRange(origin, far).normalized()
+}
+
 fun Offset.lineParamAt(
     linePoint: Offset,
     lineDir: Offset

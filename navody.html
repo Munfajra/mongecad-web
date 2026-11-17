@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Návody — MongeCAD</title>
-<meta name="description" content="Návody a tutoriály k aplikaci MongeCAD.">
+<title>Návody a úlohy — MongeCAD</title>
+<meta name="description" content="Interaktivní návody a více než 130 samostatných úloh s automatickou kontrolou řešení v aplikaci MongeCAD.">
 <link rel="icon" type="image/svg+xml" href="img/icon-mc.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,9 +20,9 @@
     <nav class="tabs">
       <a href="index.html">Domů</a>
       <a href="stazeni.html">Stažení</a>
+      <a class="active" href="navody.html">Návody a úlohy</a>
       <a href="o-programu.html">O programu</a>
-      <a class="active" href="navody.html">Návody</a>
-      <a href="aplikace.html">MongeCAD Web<span class="tab-badge">BETA</span></a>
+      <a href="aplikace.html">MongeCAD Web</a>
     </nav>
   </div>
 </header>
@@ -31,8 +31,181 @@
   <div class="wrap">
 
     <section>
-      <h1>Návody</h1>
-      <p class="lede">Návody se připravují.</p>
+      <h1>Návody a samostatné úlohy</h1>
+      <p class="lede">Od verze 1.4.0 se v&nbsp;MongeCADu dá nejen rýsovat, ale také učit. Interaktivní <strong>návody</strong> vás krok za krokem provedou ovládáním aplikace a&nbsp;základními konstrukcemi, <strong>samostatné úlohy</strong> pak prověří, jestli je zvládnete sami. Obojí najdete na úvodní obrazovce u&nbsp;každého režimu promítání.</p>
+      <div class="learn-stats">
+        <div><strong>40+</strong><span>návodů</span></div>
+        <div><strong>130+</strong><span>samostatných úloh</span></div>
+        <div><strong>4</strong><span>režimy promítání</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Návody</h2>
+      <p class="lede">Návod je řízená úloha přímo ve výkresu. Karta v&nbsp;rohu plátna říká, co udělat dál, zvýrazní tlačítko nebo pole, které je na řadě, a&nbsp;program sám pozná, kdy je krok splněný. Nástroje, které v&nbsp;daném kroku nepotřebujete, jsou dočasně zamčené, takže se v&nbsp;aplikaci nedá ztratit.</p>
+
+      <div class="grid grid-4" style="margin-top: 22px;">
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h6"/><path d="M17 15l2 2 3-4"/></svg>Krok za krokem</h3>
+          <p>Každá konstrukce je rozdělená na krátké kroky s&nbsp;vysvětlením, proč se dělá právě takhle — od zadání bodu souřadnicemi až po otočení roviny.</p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z"/><path d="M4 7.5 L12 12 L20 7.5 M12 12 V21"/></svg>Průběžná kontrola</h3>
+          <p>V případě chybného kroku vás aplikace sama navede a vysvětlí, co spravit. </p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Vlastní zadání</h3>
+          <p>U většiny návodů si vyberete vygenerované zadání, nebo zadáte vlastní hodnoty — třeba příklad ze sešitu.</p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>Postupné odemykání</h3>
+          <p>Návody na sebe navazují a další se odemkne po dokončení předchozího. Hotové návody jsou v nabídce označené a můžete je kdykoliv zopakovat.</p>
+        </div>
+      </div>
+
+      <h3 class="learn-subtitle">Přehled návodů</h3>
+      <div class="grid">
+        <div class="card">
+          <h3>Mongeovo promítání</h3>
+          <ul class="learn-list">
+            <li>Zadání bodu, přímky a&nbsp;roviny ručně i&nbsp;nástrojem</li>
+            <li>Doplnění přímky a&nbsp;bodu do roviny</li>
+            <li>Základní polohové i metrické úlohy (hlavní přímky, otáčení a sklápění rovin, krycí přímka)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Kótované promítání</h3>
+          <ul class="learn-list">
+            <li>Bod s&nbsp;kótou a&nbsp;přímka okótovanými body</li>
+            <li>Stopník přímky sklápěním</li>
+            <li>Průsečík přímky a&nbsp;roviny, průsečnice dvou rovin</li>
+            <li>Otočení roviny do průmětny a&nbsp;obrazec v&nbsp;rovině</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Axonometrie</h3>
+          <ul class="learn-list">
+            <li>Zvlášť návody pro kosoúhlé a zvlášť pro kolmé promítání</li>
+            <li>Vynášení bodu konstrukcí i&nbsp;nástrojem</li>
+            <li>Zadávání přímek a rovin</li>
+            <li>Základní metrické a polohové úlohy</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Samostatné úlohy</h2>
+      <p class="lede">V&nbsp;úloze už vás nikdo nevede. Dostanete jen zadání a&nbsp;konstrukci provedete sami. Aby šlo opravdu o&nbsp;procvičení, máte k&nbsp;dispozici jen základní nástroje — ty, které by úlohu vyřešily za vás (například Průnik objektů u&nbsp;řezů těles), jsou zakázané.</p>
+
+      <div class="grid grid-4" style="margin-top: 22px;">
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="16" cy="16" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Pokaždé jiné zadání</h3>
+          <p>Zadání se generuje náhodně v&nbsp;rámci předem daných pravidel, takže je každá polohová úloha jedinečná a&nbsp;můžete ji řešit opakovaně.</p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Automatická kontrola</h3>
+          <p>Program průběžně sleduje výkres a&nbsp;sám pozná, když se v&nbsp;něm objeví správné řešení. U&nbsp;úloh s&nbsp;více řešeními ukazuje, kolik jich už máte.</p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Vzorové řešení</h3>
+          <p>Když si nevíte rady, nechte si ukázat řešení. Úlohu pak ale v&nbsp;tomto pokusu už nelze označit jako vyřešenou.</p>
+        </div>
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Body a&nbsp;tituly</h3>
+          <p>Za každou poprvé vyřešenou úlohu získáte body a&nbsp;postupně si budujete titul — od Nováčka přes Konstruktéra po Geometra a ještě dál.</p>
+        </div>
+      </div>
+
+      <h3 class="learn-subtitle">Obtížnost a&nbsp;body</h3>
+      <p class="lede">Každá úloha má úroveň vyjádřenou barvou a&nbsp;pracnost od jednoho do pěti koleček. Body za úlohu jsou počet koleček plus bonus za úroveň.</p>
+      <ul class="tier-legend">
+        <li class="tier-easy"><span class="tier-swatch"></span><strong>Základní</strong><span>stačí trocha teorie</span><em>+0</em></li>
+        <li class="tier-medium"><span class="tier-swatch"></span><strong>Pokročilá</strong><span>vyšší znalost, spíš pracná než složitá</span><em>+6</em></li>
+        <li class="tier-hard"><span class="tier-swatch"></span><strong>Náročná</strong><span>pracná a&nbsp;zároveň náročná na znalosti</span><em>+12</em></li>
+      </ul>
+
+      <h3 class="learn-subtitle">Přehled úloh</h3>
+      <div class="grid grid-4">
+        <div class="card">
+          <h3>Rýsování v&nbsp;rovině <span class="learn-count">59</span></h3>
+          <p>Základní konstrukce, mnohoúhelníky, Thaletova věta, souměrnosti, stejnolehlost, afinita, kolineace, elipsa, parabola, hyperbola a&nbsp;Apolloniovy úlohy.</p>
+        </div>
+        <div class="card">
+          <h3>Mongeovo promítání <span class="learn-count">36</span></h3>
+          <p>Zadání objektů, rovnoběžnost a&nbsp;kolmost, průsečíky přímky s&nbsp;rovinou i&nbsp;tělesy, řezy hranolů, jehlanů, kuželů, válců a&nbsp;kulové plochy, konstrukce těles, sklápění a&nbsp;otáčení rovin.</p>
+        </div>
+        <div class="card">
+          <h3>Axonometrie <span class="learn-count">27</span></h3>
+          <p>Vynášení bodů a&nbsp;rovin, průsečíky, rovnoběžnost, řezy a konstrukce těles (hranoly, jehlany, kužele, válce).</p>
+        </div>
+        <div class="card">
+          <h3>Kótované promítání <span class="learn-count">10</span></h3>
+          <p>Sklopení přímky a&nbsp;skutečná délka úsečky, průsečík přímky a&nbsp;roviny, otočení roviny, tělesa s&nbsp;podstavou v&nbsp;obecné rovině.</p>
+        </div>
+      </div>
+
+      <h3 class="learn-subtitle">Příklady zadání</h3>
+      <div class="grid grid-4 task-grid">
+        <div class="task-card tier-easy">
+          <div class="task-meta"><span>Rýsování v&nbsp;rovině</span><span class="task-dots" title="1 / 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Střed úsečky</h3>
+          <p>Je dána úsečka AB. Sestrojte její střed M.</p>
+          <p class="task-points">1 bod</p>
+        </div>
+        <div class="task-card tier-medium">
+          <div class="task-meta"><span>Rýsování v&nbsp;rovině</span><span class="task-dots" title="3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <h3>Rytzova konstrukce</h3>
+          <p>Jsou dány sdružené průměry KL a&nbsp;MN elipsy se středem S. Rytzovou konstrukcí sestrojte osový kříž elipsy – její vrcholy A, B, C, D.</p>
+          <p class="task-points">9 bodů</p>
+        </div>
+        <div class="task-card tier-hard">
+          <div class="task-meta"><span>Rýsování v&nbsp;rovině</span><span class="task-dots" title="5 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <h3>Kružnice dotýkající se tří kružnic</h3>
+          <p>Jsou dány tři kružnice k, l a&nbsp;m. Sestrojte všechny kružnice, které se dotýkají všech tří zadaných kružnic.</p>
+          <p class="task-points">17 bodů</p>
+        </div>
+        <div class="task-card tier-easy">
+          <div class="task-meta"><span>Mongeovo promítání</span><span class="task-dots" title="4 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+          <h3>Průsečík přímky a&nbsp;roviny</h3>
+          <p>Je dána rovina σ a&nbsp;přímka l, která ji protíná. Sestrojte průsečík přímky l s&nbsp;rovinou σ a&nbsp;pojmenujte jej R.</p>
+          <p class="task-points">4 body</p>
+        </div>
+        <div class="task-card tier-medium">
+          <div class="task-meta"><span>Mongeovo promítání</span><span class="task-dots" title="2 / 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+          <h3>Eliptický řez kužele</h3>
+          <p>Je dán rotační kužel s&nbsp;podstavou v&nbsp;půdorysně a&nbsp;rovina ρ, která protíná všechny povrchové přímky kužele. Sestrojte eliptický řez jako kuželosečku v&nbsp;rovině ρ. Nástroj Průnik objektů je zakázaný.</p>
+          <p class="task-points">8 bodů</p>
+        </div>
+        <div class="task-card tier-medium">
+          <div class="task-meta"><span>Axonometrie</span><span class="task-dots" title="3 / 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <h3>Krychle</h3>
+          <p>Je dán střed S a&nbsp;vrchol A podstavy ABCD v&nbsp;půdorysně. Sestrojte krychli ABCDEFGH, která leží nad půdorysnou. Body vyneste konstrukcí, souřadnicové zadání je zakázané.</p>
+          <p class="task-points">9 bodů</p>
+        </div>
+        <div class="task-card tier-hard">
+          <div class="task-meta"><span>Axonometrie</span><span class="task-dots" title="2 / 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+          <h3>Parabolický řez kužele</h3>
+          <p>Je dán rotační kužel s&nbsp;podstavou v&nbsp;půdorysně a&nbsp;rovina ρ rovnoběžná s&nbsp;jednou povrchovou přímkou kužele. Sestrojte parabolický řez jako kuželosečku v&nbsp;rovině ρ.</p>
+          <p class="task-points">14 bodů</p>
+        </div>
+        <div class="task-card tier-easy">
+          <div class="task-meta"><span>Kótované promítání</span><span class="task-dots" title="2 / 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+          <h3>Určení délky úsečky</h3>
+          <p>Je dána úsečka AB okótovanými body. Sklopením do průmětny určete její skutečnou délku: sestrojte sklopené body (A), (B) a&nbsp;pomocnou úsečku (A)(B) pojmenujte |AB|.</p>
+          <p class="task-points">2 body</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="warn learn-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <div>Návody i&nbsp;samostatné úlohy jsou součástí desktopové verze MongeCAD od verze 1.4.0. MongeCAD Web je zatím neobsahuje. Počet návodů i&nbsp;úloh budeme dál rozšiřovat.</div>
+      </div>
+      <div class="hero-actions" style="margin-top: 20px;">
+        <a class="btn-primary" href="stazeni.html">Stáhnout MongeCAD</a>
+      </div>
     </section>
 
   </div>
@@ -46,6 +219,7 @@
   </div>
 </footer>
 
+<script src="site-i18n.js"></script>
 <script src="lightbox.js" defer></script>
 </body>
 </html>

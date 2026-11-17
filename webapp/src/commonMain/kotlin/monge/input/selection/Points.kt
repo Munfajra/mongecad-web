@@ -333,12 +333,10 @@ fun handleSelectionAxoPoint(state: MongeState, isShiftPressed: Boolean = false) 
     }
     val snapped = state.snappedAxoPoint?: return
 
-    val snappedX = snapped.x
-    val snappedY = snapped.y
-
-    val existing = state.pointsAxo.find {
-        abs(it.x - snappedX) < 0.01f && abs(it.y - snappedY) < 0.01f
-    }
+    // Přichycený bod je přímo objekt ze seznamu. Porovnání uložených x, y nestačí: průmět s rodičem
+    // (např. zadání úlohy) má x = y = 0 a polohu dopočítává z prostorového bodu, takže by se vždy vybral první.
+    val existing = state.pointsAxo.find { it === snapped }
+        ?: state.pointsAxo.find { it.parent == null && abs(it.x - snapped.x) < 0.01f && abs(it.y - snapped.y) < 0.01f }
     val allowed = state.drawobjects == Mongeobjects.NONE|| state.drawobjects== Mongeobjects.PLANE_LIFT || (state.drawobjects == Mongeobjects.CONE || state.drawobjects == Mongeobjects.SPHERE)
     if (!allowed) return
     if (existing != null) {

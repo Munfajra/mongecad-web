@@ -10,7 +10,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.LocalContentColor
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerIcon
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -43,7 +44,8 @@ fun MongeRibbonButton(
 ) {
     val colors = LocalMongeColors.current
     val dimens = LocalMongeDimens.current
-    val interactionSource = remember { MutableInteractionSource() }
+    // Nový zdroj interakcí při změně enabled: zakázaný prvek by jinak držel starý hover/pressed stav.
+    val interactionSource = remember(enabled) { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
     val shape = RoundedCornerShape(dimens.radiusMd)
@@ -117,6 +119,7 @@ fun MongeToolbarGroup(
     title: String? = null,
     modifier: Modifier = Modifier,
     showSeparator: Boolean = true,
+    enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit
 ) {
     val colors = LocalMongeColors.current
@@ -130,6 +133,7 @@ fun MongeToolbarGroup(
     Row(
         modifier = modifier
             .height(dimens.toolbarHeight)
+            .alpha(if (enabled) 1f else 0.42f)
             .padding(vertical = dimens.xs),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -158,6 +162,19 @@ fun MongeToolbarGroup(
                     horizontalArrangement = Arrangement.spacedBy(dimens.xs),
                     content = content
                 )
+                if (!enabled) {
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .pointerInput(Unit) {
+                                awaitPointerEventScope {
+                                    while (true) {
+                                        awaitPointerEvent().changes.forEach { it.consume() }
+                                    }
+                                }
+                            }
+                    )
+                }
             }
 
             if (title != null) {
@@ -180,6 +197,30 @@ fun MongeToolbarGroup(
     }
 }
 
+/**
+ * Jedno tlačítko skupiny, které je zamčené, i když je skupina povolená (např. v samostatné úloze je ze skupiny
+ * Celé objekty dovolený jen jeden nástroj). Vypadá i chová se stejně jako zakázaná skupina.
+ */
+@Composable
+fun LockedToolBox(locked: Boolean, content: @Composable () -> Unit) {
+    Box(Modifier.alpha(if (locked) 0.42f else 1f)) {
+        content()
+        if (locked) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                awaitPointerEvent().changes.forEach { it.consume() }
+                            }
+                        }
+                    }
+            )
+        }
+    }
+}
+
 @Composable
 fun MongeVerticalToolButton(
     selected: Boolean,
@@ -190,7 +231,8 @@ fun MongeVerticalToolButton(
 ) {
     val colors = LocalMongeColors.current
     val dimens = LocalMongeDimens.current
-    val interactionSource = remember { MutableInteractionSource() }
+    // Nový zdroj interakcí při změně enabled: zakázaný prvek by jinak držel starý hover/pressed stav.
+    val interactionSource = remember(enabled) { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
     val shape = RoundedCornerShape(dimens.radiusMd)
@@ -269,7 +311,8 @@ fun MongeNavItem(
 ) {
     val colors = LocalMongeColors.current
     val dimens = LocalMongeDimens.current
-    val interactionSource = remember { MutableInteractionSource() }
+    // Nový zdroj interakcí při změně enabled: zakázaný prvek by jinak držel starý hover/pressed stav.
+    val interactionSource = remember(enabled) { MutableInteractionSource() }
     val hovered by interactionSource.collectIsHoveredAsState()
     val pressed by interactionSource.collectIsPressedAsState()
     val shape = if (connectedToEnd) {

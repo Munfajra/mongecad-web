@@ -10,7 +10,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.*
@@ -26,6 +26,7 @@ import androidx.compose.ui.input.key.*
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -50,6 +51,7 @@ import ui.colorpicker.ColorPickerDropdown
 import ui.components.MongeDivider
 import ui.components.MongeInspectorPropertyRow
 import ui.components.MongeInspectorSection
+import ui.components.NameParenthesesButton
 import ui.mongeui.toolbar.SkikoButton
 import kotlin.math.roundToInt
 
@@ -584,14 +586,15 @@ fun EditableParentPointInfo(
                 label = "Zobrazení:",
                 contentAlign = Alignment.End
             ) {
-                ProjectionVisibilityToggleStrip(
-                    ui = ui,
-                    ProjectionVisibilityToggleItem("A", showAxoProjection, onShowAxoProjectionChange),
-                    ProjectionVisibilityToggleItem("P", showPudorysProjection, onShowPudorysProjectionChange),
-                    ProjectionVisibilityToggleItem("N", showNarysProjection, onShowNarysProjectionChange),
-                    ProjectionVisibilityToggleItem("B", showBokorysProjection, onShowBokorysProjectionChange),
-                    modifier = Modifier.fillMaxWidth()
-                )
+                    ProjectionVisibilityToggleStrip(
+                        ui = ui,
+                        ProjectionVisibilityToggleItem("A", showAxoProjection, onShowAxoProjectionChange),
+                        ProjectionVisibilityToggleItem("P", showPudorysProjection, onShowPudorysProjectionChange),
+                        ProjectionVisibilityToggleItem("N", showNarysProjection, onShowNarysProjectionChange),
+                        ProjectionVisibilityToggleItem("B", showBokorysProjection, onShowBokorysProjectionChange),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                
             }
         }
         Spacer(Modifier.height(ui.dp(4f)))
@@ -982,8 +985,18 @@ fun EditableAidPointInfo(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Start
+                    horizontalArrangement = Arrangement.spacedBy(6 * uiScale.dp)
                 ) {
+                    NameParenthesesButton(
+                        name = pendingName.text,
+                        onNameChange = { wrapped ->
+                            pendingName = TextFieldValue(wrapped, TextRange(wrapped.length))
+                        },
+                        enabled = enabled,
+                        ui = uiScale,
+                        width = 105 * uiScale.dp,
+                        height = 32 * uiScale.dp
+                    )
                     SkikoButton(
                         width = 110*uiScale.dp,
                         height = 32*uiScale.dp,
@@ -1208,8 +1221,18 @@ fun EditableAOPointInfo(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Start
+                    horizontalArrangement = Arrangement.spacedBy(6 * uiScale.dp)
                 ) {
+                    NameParenthesesButton(
+                        name = pendingName.text,
+                        onNameChange = { wrapped ->
+                            pendingName = TextFieldValue(wrapped, TextRange(wrapped.length))
+                        },
+                        enabled = enabled,
+                        ui = uiScale,
+                        width = 105 * uiScale.dp,
+                        height = 32 * uiScale.dp
+                    )
                     SkikoButton(
                         width = 110*uiScale.dp,
                         height = 32*uiScale.dp,

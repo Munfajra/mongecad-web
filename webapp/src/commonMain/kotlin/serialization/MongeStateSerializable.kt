@@ -4,6 +4,7 @@ import utils.System
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import model.ProjectionMode
 import model.XAxisDirection
 import model.YAxisDirectionPlane
@@ -113,6 +114,7 @@ data class SerializedMongeState(
     val labelOffsetsSegmentsPudorys: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsSegmentsNarys: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsSegmentsBokorys: Map<String, SerializableOffset> = emptyMap(),
+    val labelOffsetsConics: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsSegmentsAxo: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsHelpSegmentsPudorys: Map<String, SerializableOffset> = emptyMap(),
     val labelOffsetsHelpSegmentsNarys: Map<String, SerializableOffset> = emptyMap(),

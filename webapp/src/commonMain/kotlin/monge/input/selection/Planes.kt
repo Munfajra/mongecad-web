@@ -103,16 +103,14 @@ fun toggleSelectionPlane(plane: Plane3D, state: MongeState) {
          }
             if (state.drawobjects== Mongeobjects.PLANE_LIFT)
             {
-                val eq = plane.equation
-                if (eq == null) {
-                    println("❌ Vybraná rovina nemá rovnici – nelze zkontrolovat orientaci.")
+                if (plane.equation == null) {
+                    println("❌ Vybraná rovina nemá rovnici – nelze do ní doplnit objekt.")
                     return
                 }
-
-                if (isPlaneDegenerateForView(eq, state.mongeMode)) {
-                    println("⚠️ Rovina ${plane.name} je v aktuálním pohledu kolmá (degenerace) – výběr zamítnut.")
-                    return
-                }
+                // Zdrojový průmět ještě není známý. Kolmost proto nelze posuzovat podle
+                // aktuálního mongeMode: uživatel může rovinu vybrat v půdorysu a následně
+                // doplňovat objekt z nárysu. Řešitelnost se ověří až v decideObjectForLift
+                // podle skutečně vybraného průmětu.
                 setProjectionPhase("ready_planelift", state)
                 state.selectedPlaneForCircle = plane
                 state.triggerRedraw++

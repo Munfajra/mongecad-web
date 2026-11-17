@@ -248,6 +248,10 @@ class MongeState(
      // v MongeState
      var kotoSegPickAId: String? by mutableStateOf(null)
      var kotoSegPickBId: String? by mutableStateOf(null)
+     /** Axonometrie, sdružený mód přímky / úsečky: id prvního vybraného prostorového bodu (`sharedPoints3D`). */
+     var axoAssocFirstPointId: String? by mutableStateOf(null)
+     /** Axonometrie, sdružený mód bodu: id prostorové přímky / úsečky, na kterou se bod umístí. */
+     var axoAssocCarrierId: String? by mutableStateOf(null)
      val circleArcEnds = mutableStateMapOf<String, Pair<Offset, Offset>>()
      val circleArcMode = mutableStateMapOf<String, ArcMode>()
      val circleArcsPudorys = mutableStateListOf<CircleArcPudorys>()
@@ -395,6 +399,8 @@ class MongeState(
      var defaultClipBelowX12Pudorys by mutableStateOf(true)
      var defaultClipLeftOfYAxisPudorys by mutableStateOf(true)
      var defaultClipAxoLineToOctant by mutableStateOf(true)
+     /** Prostorové přímky s creationIndex ≤ této hodnoty už prošly [utils.applyNewLineClipDefaults] (nebo jsou ze souboru). */
+     var lineClipDefaultsWatermark: Long = -1L
      var showRightSidebar: Boolean = true
      var deferSelectionUntil: Long = 0L
      var stopSnap by mutableStateOf(0L)
@@ -601,6 +607,7 @@ class MongeState(
      val labelOffsetsSegmentsPudorys = mutableStateMapOf<String, Offset>()
      val labelOffsetsSegmentsNarys = mutableStateMapOf<String, Offset>()
      val labelOffsetsSegmentsBokorys = mutableStateMapOf<String, Offset>()
+     val labelOffsetsConics = mutableStateMapOf<String, Offset>()
      val labelOffsetsSegmentsAxo = mutableStateMapOf<String, Offset>()
      val labelOffsetsHelpSegmentsPudorys = mutableStateMapOf<String, Offset>()
      val labelOffsetsHelpSegmentsNarys = mutableStateMapOf<String, Offset>()

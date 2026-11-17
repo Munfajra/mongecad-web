@@ -3,7 +3,7 @@ import utils.replaceAll
 import state.relinkPlaneToTraces
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.CheckboxDefaults
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.TriStateCheckbox
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -74,7 +74,7 @@ fun EditablePlaneInfo(
             onApply = { applyName() },
             state = state,
             onGreekSymbol = { symbol ->
-                pendingName = TextFieldValue(symbol)
+                pendingName = pendingName.withInsertedSymbol(symbol)
             }
         )
         MongeDivider()
@@ -428,7 +428,7 @@ fun EditableTraceProjectionInfo(
             onApply = { applyName() },
             state = state,
             onGreekSymbol = { symbol ->
-                pendingName = TextFieldValue(symbol)
+                pendingName = pendingName.withInsertedSymbol(symbol)
             }
         )
         MongeDivider()

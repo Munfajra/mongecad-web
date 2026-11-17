@@ -6,7 +6,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -31,6 +31,7 @@ import state.MongeState
 import ui.components.MongeRibbonButton
 import ui.mongeui.toolbar.*
 import ui.resetStavu
+import ui.mongeui.toolbar.clearStaleSnapAndHover
 import ui.theme.LocalMongeDimens
 
 
@@ -120,6 +121,7 @@ fun PlaneObjectSelectionRow(
                         isDark = isDark
                     ) {
                         resetStavu(state, resetConstructionModifier = false)
+                        clearStaleSnapAndHover(state)
                         state.drawobjects = Mongeobjects.CIRCLE
                         onSelect(Mongeobjects.CIRCLE)
                         updateConstructionInfo(state)
@@ -137,6 +139,7 @@ fun PlaneObjectSelectionRow(
                         isDark = isDark
                     ) {
                         resetStavu(state, resetConstructionModifier = false)
+                        clearStaleSnapAndHover(state)
                         state.drawobjects = Mongeobjects.ELLIPSE
                         if (state.projekcnityp == ProjectionType.AUXILIARY) state.projekcnityp = ProjectionType.SINGLE
                         onSelect(Mongeobjects.ELLIPSE)
@@ -155,6 +158,7 @@ fun PlaneObjectSelectionRow(
                         isDark = isDark
                     ) {
                         resetStavu(state, resetConstructionModifier = false)
+                        clearStaleSnapAndHover(state)
                         state.drawobjects = Mongeobjects.PARABOLA
                         if (state.projekcnityp == ProjectionType.AUXILIARY) state.projekcnityp = ProjectionType.SINGLE
                         onSelect(Mongeobjects.PARABOLA)
@@ -173,6 +177,7 @@ fun PlaneObjectSelectionRow(
                         isDark = isDark
                     ) {
                         resetStavu(state, resetConstructionModifier = false)
+                        clearStaleSnapAndHover(state)
                         state.drawobjects = Mongeobjects.HYPERBOLA
                         if (state.projekcnityp == ProjectionType.AUXILIARY) state.projekcnityp = ProjectionType.SINGLE
                         onSelect(Mongeobjects.HYPERBOLA)
@@ -192,6 +197,7 @@ fun PlaneObjectSelectionRow(
                         isDark = isDark
                     ) {
                         resetStavu(state, resetConstructionModifier = false)
+                        clearStaleSnapAndHover(state)
                         state.drawobjects = Mongeobjects.CONICARC
                         onSelect(Mongeobjects.CONICARC)
                         updateConstructionInfo(state)
@@ -260,6 +266,7 @@ val planeObjectToolOrder = listOf(
 /** Výběr nástroje v PLANE – sdíleno klikem v toolbaru i klávesovou zkratkou. */
 fun selectPlaneObjectTool(state: MongeState, value: Mongeobjects) {
     resetStavu(state, resetConstructionModifier = false)
+                        clearStaleSnapAndHover(state)
     when (value) {
         Mongeobjects.LINES    -> state.drawobjects = Mongeobjects.LINES
         Mongeobjects.SEGMENTS -> state.drawobjects = Mongeobjects.SEGMENTS
@@ -302,7 +309,7 @@ fun AxisOrientationControls(state: MongeState, buttonsize: Dp) {
                         .background(Color(0xFF2B2B2B), RoundedCornerShape(8.dp))
                         .padding(horizontal = 10.dp, vertical = 6.dp)
                 ) {
-                    Text("Zobrazit osy (O)", color = Color.White)
+                    Text("Zobrazit osy (A)", color = Color.White)
                 }
             },
             delayMillis = 450
@@ -687,12 +694,43 @@ fun cloneMongeStateViaJson(state: MongeState): MongeState {
 
     return st
 }
+/**
+ * Smaže pomocné konstrukce (pomocné body, pomocné přímky a úsečky, oblouky, pomocné kružnice a pomocné
+ * mnohoúhelníky) – používá se při převodu KOTO ↔ Monge, kde konstrukce z jednoho promítání v druhém nedává smysl.
+ */
+fun clearAidConstructions(state: MongeState) {
+    // oblouky jsou v MP/KP vždy pomocné (kreslí se stylem pomocných čar)
+    state.arcsPudorys.clear()
+    state.arcsNarys.clear()
+    state.selectedArcsPudorys.clear()
+    state.selectedArcsNarys.clear()
+    // pomocné kružnice (nástroj Kružnice ve stylu Pomocné); běžné kružnice zůstávají
+    state.circlesPudorys.removeAll { it.isHelpCircle }
+    state.circlesNarys.removeAll { it.isHelpCircle }
+    state.selectedCirclesPudorys.removeAll { it.isHelpCircle }
+    state.selectedCirclesNarys.removeAll { it.isHelpCircle }
+    // pomocné mnohoúhelníky stojí na pomocných úsečkách a pomocných bodech, které se mažou níže
+    state.planePolygons2D.clear()
+    state.selectedPlanePolygons2D.clear()
+    state.aidPointsLogical.clear()
+    state.helpLinePudorys.clear()
+    state.helpLineNarys.clear()
+    state.helpSegmentsPudorys.clear()
+    state.helpSegmentsNarys.clear()
+    state.labelOffsetsAidPoints.clear()
+    state.labelOffsetsHelpPudorys.clear()
+    state.labelOffsetsHelpNarys.clear()
+    state.labelOffsetsHelpSegmentsPudorys.clear()
+    state.labelOffsetsHelpSegmentsNarys.clear()
+}
+
 fun makeMongeTabState(statePlane: MongeState): MongeState {
     // 1) klon původního (původní tab se nezmění)
     val st = cloneMongeStateViaJson(statePlane)
 
     // 2) udělej to samé, co teď děláš přímo na state (ale jen na kopii)
     resetStavu(st)
+    if (statePlane.projectionMode == ProjectionMode.KOTO) clearAidConstructions(st)
     st.projectionMode = ProjectionMode.MONGE
     normalizeStateForMongeConversion(st)
     updateConstructionInfo(st)
@@ -741,7 +779,7 @@ fun PokrocileMenuButtonPlane(state: MongeState,buttonsize: Dp) {
         TooltipArea(
             tooltip = {
                 Box(Modifier.background(Color.DarkGray).padding(6.dp)) {
-                    Text("Obrazce v rovině", color = colors.text)
+                    Text("Obrazce v rovině", color = Color.White)
                 }
             },
             delayMillis = 500,

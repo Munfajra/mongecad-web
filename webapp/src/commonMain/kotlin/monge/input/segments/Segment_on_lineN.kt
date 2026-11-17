@@ -123,7 +123,7 @@ fun handleSegmentOnLineN(
                 localStrokeWidth = style.strokeWidth,
                 localColor = style.color, creationIndex = allocIndex(state)
             )
-            state.helpSegmentsNarys.add(segment)
+            monge.input.segments.addHelpSegmentNarysAndDetectPlanePolygon(state, segment)
             commitSnapshot(state)
             updateConstructionInfo(state)
             repeatCons(state)

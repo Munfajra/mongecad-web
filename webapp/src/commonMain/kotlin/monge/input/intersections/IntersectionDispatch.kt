@@ -1,5 +1,6 @@
 package monge.input.intersections
 
+import i18n.tr
 import model.classes.IntersectionGroup
 import model.classes.IntersectionPartKind
 import model.classes.IntersectionPartRef
@@ -107,7 +108,7 @@ fun dispatchIntersection(x: IntersectionOperand, y: IntersectionOperand, state: 
             intersectRuledSurfaceRuledSurface(a.surface, b.surface, state)
 
         else -> {
-            state.consInfo.value = "Průnik ${a.kind}–${b.kind} zatím není podporován"
+            state.consInfo.value = tr("Průnik {0}–{1} zatím není podporován", a.kind, b.kind)
             println("⚠️ Nepodporovaná kombinace průniku: ${a.kind} × ${b.kind}")
         }
     }

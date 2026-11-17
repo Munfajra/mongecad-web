@@ -237,7 +237,7 @@ fun DrawScope.drawLinesNarys(state: MongeState,showHelpLine:Boolean,pxPerPt: Flo
         // Fix směru: pokud směr jde nahoru (y < 0), otočíme směr i výchozí bod
         val dir = if (rawDir.y < 0f) -rawDir else rawDir
         val start = if (rawDir.y < 0f) rawStart + rawDir else rawStart
-        val isPending = when (line) {
+        val isPendingBase = when (line) {
             is PlaneTraceNarys ->
                 isHyperbolaAsymptoteNarys(state, line) ||
                         isPlaneTraceConstructionInput(state, line.parentId ?: line.parent?.id)
@@ -250,6 +250,9 @@ fun DrawScope.drawLinesNarys(state: MongeState,showHelpLine:Boolean,pxPerPt: Flo
                                 || state.selectedRevolutionAxis3D?.id == line.parent?.id} else false
             else -> false
         }
+        val isPending = isPendingBase ||
+                state.selectedLineForParallelNarys === line ||
+                state.selectedLineForParallelNarysSecond === line
         val isHovered =  state.hoveredLineNarys == line
         val isSelected = state.selectedLinesNarys.any { it.id == line.id } ||
                 (line is PlaneTraceNarys && isPlaneTraceSelectedForDisplay(state, line.parentId ?: line.parent?.id))
@@ -345,7 +348,7 @@ fun DrawScope.drawLinesPudorys(state: MongeState,showHelpLine: Boolean, pxPerPt:
         val isSelected =
             state.selectedLinesPudorys.any { it.id == line.id } ||
                     (line is PlaneTracePudorys && isPlaneTraceSelectedForDisplay(state, line.parentId ?: line.parent?.id))
-        val isPending = when (line) {
+        val isPendingBase = when (line) {
             is PlaneTracePudorys ->
                 isHyperbolaAsymptotePudorys(state, line) ||
                         isPlaneTraceConstructionInput(state, line.parentId ?: line.parent?.id)
@@ -361,6 +364,9 @@ fun DrawScope.drawLinesPudorys(state: MongeState,showHelpLine: Boolean, pxPerPt:
 
             else -> false
         }
+        val isPending = isPendingBase ||
+                state.selectedLineForParallelPudorys === line ||
+                state.selectedLineForParallelPudorysSecond === line
         val isHovered = state.hoveredLinePudorys == line
 
         val color = when {

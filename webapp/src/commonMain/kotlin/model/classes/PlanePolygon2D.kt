@@ -20,7 +20,12 @@ data class PlanePolygon2D(
     val width: Float = 1f,
     val style: LineStyle = LineStyle.Solid,
     val creationIndex: Long = UNASSIGNED_INDEX,
-    var show: Boolean = true
+    var show: Boolean = true,
+    /**
+     * Pomocný mnohoúhelník z nárysných pomocných úseček (MP). Pak [segmentIdsPudorys] / [vertexPointIdsPudorys]
+     * obsahují id z helpSegmentsNarys a jejich koncových bodů (název polí zůstává kvůli kompatibilitě).
+     */
+    val narys: Boolean = false
 ) {
     val n: Int
         get() = vertexAidPointIds.ifEmpty { vertexPointIdsPudorys }.size

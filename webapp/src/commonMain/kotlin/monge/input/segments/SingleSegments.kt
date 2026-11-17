@@ -91,7 +91,7 @@ fun handleSingleSegmentNarysClick (
                 localStrokeWidth = style.strokeWidth,
                 localColor = style.color, creationIndex = allocIndex(state)
             )
-            state.helpSegmentsNarys.add(segment)
+            monge.input.segments.addHelpSegmentNarysAndDetectPlanePolygon(state, segment)
             commitSnapshot(state)
 
         }

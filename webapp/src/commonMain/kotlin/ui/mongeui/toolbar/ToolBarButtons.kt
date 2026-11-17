@@ -1,7 +1,8 @@
 package ui.mongeui.toolbar
 
 import ui.colorpicker.HueSaturationPicker
-import ui.planeUI.toolbar.AxisOrientationControls
+import i18n.currentLanguage
+import i18n.AppLanguage
 import utils.format
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -16,7 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.LocalContentColor
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.runtime.*
@@ -110,6 +111,9 @@ fun SkikoButton(
         hoverState.value -> if (colors.isDark) colors.buttonColor.lighter(0.8f) else colors.buttonColor.darker(0.68f)
         else -> colors.buttonColor
     }
+
+    // Zakázané tlačítko nesmí držet starý hover (Exit se při vypnutí nemusí doručit).
+    LaunchedEffect(enabled) { if (!enabled) hoverState.value = false }
 
     LaunchedEffect(interactionSource) {
         interactionSource.interactions.collect { interaction ->
@@ -230,7 +234,7 @@ fun ModeToggleButtonPudorys(state: MongeState,buttonsize: Dp) {
 
         ) {
         Icon(
-            painter = painterResource("icons/pudorys.png"),
+            painter = painterResource(when (currentLanguage) { AppLanguage.EN -> "icons/pudorys_en.png"; AppLanguage.SK -> "icons/pudorys_sk.png"; else -> "icons/pudorys.png" }),
             contentDescription = "PŮDORYS",
             modifier = Modifier.size(80.dp)
         )
@@ -256,7 +260,7 @@ fun ModeToggleButtonNarys(state: MongeState, buttonsize: Dp) {
 
     ) {
         Icon(
-            painter = painterResource("icons/NÁRYS.png"),
+            painter = painterResource(when (currentLanguage) { AppLanguage.EN -> "icons/narys_en.png"; AppLanguage.SK -> "icons/narys_sk.png"; else -> "icons/NÁRYS.png" }),
             contentDescription = "NÁRYS",
             modifier = Modifier.size(buttonsize)
         )
@@ -286,6 +290,10 @@ fun ParallelToggleButton(state: MongeState,buttonsize: Dp) {
                     state.pendingLinePointPudorys = null
                     state.pendingDirectionNarys = null
                     state.pendingDirection = null
+                    // Úsečky: revert fáze řeší jen LINES, takže bez tohoto zůstane fáze
+                    // "segment_parallel_*" bez pending dat a další klik spadne na NPE.
+                    if (state.drawobjects == Mongeobjects.SEGMENTS) resetStavu(state, resetConstructionModifier = false)
+                    clearStaleSnapAndHover(state)
                 }
                 println("🚫 Rovnoběžnost zrušena.")
             } else {
@@ -330,6 +338,11 @@ fun OrthogonalToggleButton(state: MongeState,buttonsize: Dp) {
                 revertLineSelectionPhaseOnModifierOff(state)
                 state.selectedLineForParallelPudorys = null
                 state.selectedLineForParallelPlanePudorys = null
+                // Úsečky: revert fáze řeší jen LINES – bez resetu zůstane "segment_orthogonal_*" fáze.
+                if (state.drawobjects == Mongeobjects.SEGMENTS) {
+                    resetStavu(state, resetConstructionModifier = false)
+                    clearStaleSnapAndHover(state)
+                }
 
                 println("🚫 Kolmost zrušena.")
             } else {
@@ -598,6 +611,7 @@ fun ConicMenuItem(
     subtitle: String,
     painter: String,
     isDark: Boolean,
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     val colors = LocalMongeColors.current
@@ -606,7 +620,7 @@ fun ConicMenuItem(
     val hovered by interaction.collectIsHoveredAsState()
 
     val bg =
-        if (hovered) {
+        if (hovered && enabled) {
             if (colors.isDark) colors.selected else colors.selected.lighter(0.8f)
         } else {
             colors.background
@@ -618,13 +632,15 @@ fun ConicMenuItem(
             .heightIn(min = 84f * ui.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(bg)
-            .hoverable(interactionSource = interaction)
+            .hoverable(interactionSource = interaction, enabled = enabled)
             .clickable(
                 interactionSource = interaction,
-                indication = null
+                indication = null,
+                enabled = enabled
             ) {
                 onClick()
             }
+            .alpha(if (enabled) 1f else 0.42f)
             .padding(12f * ui.dp),
         horizontalArrangement = Arrangement.spacedBy(12f * ui.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -705,6 +721,7 @@ val mongeObjectToolOrder = listOf(
 /** Výběr nástroje v Monge/AXO/KOTO – sdíleno klikem v toolbaru i klávesovou zkratkou. */
 fun selectMongeObjectTool(state: MongeState, value: Mongeobjects) {
     resetStavu(state, resetConstructionModifier = false)
+    clearStaleSnapAndHover(state)
     when (value) {
         Mongeobjects.LINES    -> state.drawobjects = Mongeobjects.LINES
         Mongeobjects.PLANE    -> {
@@ -1673,8 +1690,6 @@ fun ToolSet(state: MongeState, buttonsize: Dp) {
                 }
             }
         }
-
-        AxisOrientationControls(state, buttonsize)
     }
 }
 

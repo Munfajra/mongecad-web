@@ -46,6 +46,15 @@ fun handleSelectionCompositeObjectParts(state: MongeState): Boolean {
         return true
     }
 
+    // Pomocný mnohoúhelník z pomocných úseček (v režimu Rovina se vybírají jednotlivé úsečky jako dosud).
+    if (state.drawobjects == model.Mongeobjects.NONE && state.projectionMode != model.ProjectionMode.PLANE) {
+        snappedAuxPolygon(state)?.let { polygonId ->
+            togglePlanePolygonSelection(state, polygonId, clearOthers = !state.isShiftPressed)
+            state.deferSelectionUntil = System.currentTimeMillis() + 100
+            return true
+        }
+    }
+
     snappedPoint3DId(state)?.let { pointId ->
         state.segmentSolids3D
             .firstOrNull { pointId in it.vertexPointIds }
@@ -134,6 +143,17 @@ private fun snappedPoint3DId(state: MongeState): String? {
     state.snappedPointNarys?.parent?.id?.let { return it }
     state.snappedPointBokorys?.parent?.id?.let { return it }
     state.snappedAxoPoint?.parent?.id?.let { return it }
+    return null
+}
+
+/** Pomocný mnohoúhelník, jehož stranou je snapnutá pomocná úsečka (půdorys / nárys). */
+private fun snappedAuxPolygon(state: MongeState): String? {
+    (state.snappedSegmentPudorys as? model.classes.HelpSegmentPudorys)?.id?.let { id ->
+        state.planePolygons2D.lastOrNull { !it.narys && id in it.segmentIdsPudorys }?.let { return it.id }
+    }
+    (state.snappedSegmentNarys as? model.classes.HelpSegmentNarys)?.id?.let { id ->
+        state.planePolygons2D.lastOrNull { it.narys && id in it.segmentIdsPudorys }?.let { return it.id }
+    }
     return null
 }
 

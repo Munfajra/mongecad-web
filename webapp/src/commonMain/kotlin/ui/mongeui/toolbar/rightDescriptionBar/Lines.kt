@@ -12,6 +12,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
+import i18n.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.*
@@ -26,6 +27,7 @@ import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.input.key.*
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import utils.withSuffixOnce
@@ -51,6 +53,7 @@ import ui.colorpicker.ColorPickerDropdown
 import ui.components.MongeDivider
 import ui.components.MongePropertyRow
 import ui.components.MongeSectionTitle
+import ui.components.NameParenthesesButton
 import ui.mongeui.toolbar.SkikoButton
 import ui.mongeui.toolbar.setProjectionPhase
 
@@ -1086,7 +1089,7 @@ fun TriStateClipSettingRow(
 
 @Composable
 
-private fun CustomLineTrimControls(
+internal fun CustomLineTrimControls(
 
     state: MongeState,
 
@@ -1101,58 +1104,45 @@ private fun CustomLineTrimControls(
 ) {
 
     MongeSectionTitle("Vlastní ořez")
-
     Row(
-
         modifier = Modifier.fillMaxWidth(),
-
         horizontalArrangement = Arrangement.End
-
     ) {
-
-        if (hasCustomTrim) {
-
-            SkikoButton(
-
-                width = ui.dp(92f),
-
-                height = ui.dp(38f),
-
-                onClick = { clearCustomLineTrim(state, target) },
-
-                enabled = enabled
-
-            ) {
-
-                Text("Zrušit", fontSize = ui.sp(13f))
-
-            }
-
-            Spacer(Modifier.width(ui.dp(8f)))
-
-        }
-
         SkikoButton(
-
-            width = ui.dp(132f),
-
+            width = ui.dp(112f),
             height = ui.dp(38f),
-
-            onClick = { beginCustomLineTrim(state, target) },
-
+            onClick = { beginCustomLineTrim(state, target, ray = true) },
             enabled = enabled
-
         ) {
-
-            Text("Vlastní ořez", fontSize = ui.sp(13f))
-
+            Text("Polopřímka", fontSize = ui.sp(13f))
         }
-
+        Spacer(Modifier.width(ui.dp(8f)))
+        SkikoButton(
+            width = ui.dp(112f),
+            height = ui.dp(38f),
+            onClick = { beginCustomLineTrim(state, target) },
+            enabled = enabled
+        ) {
+            Text("Vlastní ořez", fontSize = ui.sp(13f))
+        }
     }
-
+    if (hasCustomTrim) {
+        Spacer(Modifier.height(ui.dp(6f)))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            SkikoButton(
+                width = ui.dp(112f),
+                height = ui.dp(38f),
+                onClick = { clearCustomLineTrim(state, target) },
+                enabled = enabled
+            ) {
+                Text("Zrušit ořez", fontSize = ui.sp(13f))
+            }
+        }
+    }
 }
-
-
 
 @Composable
 
@@ -2082,6 +2072,32 @@ fun EditableHelpLineNarysInfo(
 
 
 
+                NameParenthesesButton(
+
+                    name = pendingName.text,
+
+                    onNameChange = { wrapped ->
+
+                        pendingName = TextFieldValue(wrapped, TextRange(wrapped.length))
+
+                    },
+
+                    enabled = enabled,
+
+                    ui = uiScale,
+
+                    width = ui.dp(105f),
+
+                    height = ui.dp(32f)
+
+                )
+
+
+
+                Spacer(Modifier.height(ui.dp(6f)))
+
+
+
                 SkikoButton(
 
                     width = ui.dp(110f),
@@ -2468,7 +2484,6 @@ fun EditableHelpLinePudorysInfo(
 
 
 
-    val isPlane = state.projectionMode == ProjectionMode.PLANE
 
 
 
@@ -2924,6 +2939,32 @@ fun EditableHelpLinePudorysInfo(
 
 
 
+                NameParenthesesButton(
+
+                    name = pendingName.text,
+
+                    onNameChange = { wrapped ->
+
+                        pendingName = TextFieldValue(wrapped, TextRange(wrapped.length))
+
+                    },
+
+                    enabled = enabled,
+
+                    ui = uiScale,
+
+                    width = ui.dp(105f),
+
+                    height = ui.dp(32f)
+
+                )
+
+
+
+                Spacer(Modifier.height(ui.dp(6f)))
+
+
+
                 SkikoButton(
 
                     width = ui.dp(110f),
@@ -3078,7 +3119,7 @@ fun EditableHelpLinePudorysInfo(
 
 
 
-            if (!isPlane) {
+            if (shouldShowHelpLineX12Clip(state.projectionMode)) {
 
 
 
@@ -3216,25 +3257,23 @@ fun EditableHelpLinePudorysInfo(
 
 
 
-            if (!isPlane) {
+            // vlastní ořez a polopřímka i v rýsování v rovině (kreslení, klik i export ořez podporují)
 
-                MongeDivider()
+            MongeDivider()
 
-                CustomLineTrimControls(
+            CustomLineTrimControls(
 
-                    state = state,
+                state = state,
 
-                    target = line,
+                target = line,
 
-                    hasCustomTrim = line.customTrimRange != null,
+                hasCustomTrim = line.customTrimRange != null,
 
-                    ui = ui,
+                ui = ui,
 
-                    enabled = enabled
+                enabled = enabled
 
-                )
-
-            }
+            )
 
 
 
@@ -3277,6 +3316,9 @@ fun EditableHelpLinePudorysInfo(
     }
 
 }
+
+internal fun shouldShowHelpLineX12Clip(mode: ProjectionMode): Boolean =
+    mode != ProjectionMode.PLANE && mode != ProjectionMode.KOTO
 
 
 

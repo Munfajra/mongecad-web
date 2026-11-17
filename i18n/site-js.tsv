@@ -1,0 +1,9 @@
+# Texty, které stránky skládají v JavaScriptu přes mcT("…"). Formát: <cs> TAB <en> TAB <sk>
+Prohlížeč přerušil vykreslování	The browser interrupted rendering	Prehliadač prerušil vykresľovanie
+Zkus zavřít náročné video na jiné kartě a obnovit aplikaci.	Try closing a demanding video in another tab and reload the application.	Skús zavrieť náročné video na inej karte a obnoviť aplikáciu.
+Obnovit aplikaci	Reload the application	Obnoviť aplikáciu
+Načítání trvá déle než obvykle. Zkuste stránku obnovit.	Loading is taking longer than usual. Try reloading the page.	Načítavanie trvá dlhšie ako zvyčajne. Skúste stránku obnoviť.
+Stahuji aplikaci… {0} z {1}	Downloading the application… {0} of {1}	Sťahujem aplikáciu… {0} z {1}
+Stahuji aplikaci… {0}	Downloading the application… {0}	Sťahujem aplikáciu… {0}
+Spouštím aplikaci…	Starting the application…	Spúšťam aplikáciu…
+Hotovo	Done	Hotovo

@@ -1,0 +1,64 @@
+# Slovenský preklad textov, ktoré existujú len v MongeCAD Web (desktopový slovník sk.tsv sa zdieľa 1:1 s desktopovou aplikáciou).
+# Formát: <český kľúč><TAB><preklad>. \n, \t a \\ sú escapované.
+# ===== Aplikácia, menu =====
+Načítám MongeCAD…	Načítavam MongeCAD…
+Menu	Menu
+Soubor a aplikace	Súbor a aplikácia
+Soubor a nastavení aplikace	Súbor a nastavenia aplikácie
+SOUBOR	SÚBOR
+APLIKACE	APLIKÁCIA
+Otevřít výkres	Otvoriť výkres
+Načíst kompatibilní soubor .monge	Načítať kompatibilný súbor .monge
+Uložit výkres	Uložiť výkres
+Stáhnout výkres jako soubor .monge	Stiahnuť výkres ako súbor .monge
+Exportovat obrázek	Exportovať obrázok
+Bitmapový export aktuálního výkresu	Bitmapový export aktuálneho výkresu
+Celá obrazovka	Celá obrazovka
+Zpět do stránky	Späť na stránku
+Přepnout zobrazení aplikace	Prepnúť zobrazenie aplikácie
+Světlý motiv	Svetlý motív
+Tmavý motiv	Tmavý motív
+Přepnout motiv	Prepnúť motív
+Rychle změnit barevný režim	Rýchlo zmeniť farebný režim
+Vzhled, rýsování a chování aplikace	Vzhľad, rysovanie a správanie aplikácie
+Vzhled a chování nákresny	Vzhľad a správanie nákresne
+Uložit změny ve výkresu „{0}“ před zavřením?	Uložiť zmeny vo výkrese „{0}“ pred zatvorením?
+2D konstrukce v jedné rovině	2D konštrukcie v jednej rovine
+# ===== 3D náhľad =====
+Zobrazit 3D náhled	Zobraziť 3D náhľad
+Skrýt 3D náhled	Skryť 3D náhľad
+Uložit PNG	Uložiť PNG
+Prohlížeč nepodporuje WebGL2, 3D náhled proto není k dispozici.	Prehliadač nepodporuje WebGL2, 3D náhľad preto nie je k dispozícii.
+# ===== Nepodporovaný obsah =====
+Výkres není plně podporovaný	Výkres nie je plne podporovaný
+axonometrické promítání	axonometrické premietanie
+kótované promítání	kótované premietanie
+konstrukce v axonometrii	konštrukcia v axonometrii
+{0} konstrukcí v axonometrii	{0} konštrukcií v axonometrii
+Výkres obsahuje části, které webová verze neumí zobrazit:{0}Výkres se otevře, ale tyhle části se nevykreslí a nepůjdou upravovat. Pokud ho tady uložíte, můžete o ně přijít – pro plnou podporu použijte desktopovou verzi MongeCAD.	Výkres obsahuje časti, ktoré webová verzia nevie zobraziť:{0}Výkres sa otvorí, ale tieto časti sa nevykreslia a nebude ich možné upravovať. Ak ho tu uložíte, môžete o ne prísť – pre plnú podporu použite desktopovú verziu MongeCAD.
+# ===== Úvodná obrazovka =====
+Půdorys a nárys	Pôdorys a nárys
+Jedna nákresna	Jedna nákresňa
+Deskriptivní geometrie přímo v prohlížeči	Deskriptívna geometria priamo v prehliadači
+Dotykové ovládání	Dotykové ovládanie
+Webová i desktopová verze MongeCADu podporují dotykové ovládání a stylus. Protože plná aplikace pro Android ani iPadOS není k dispozici, je MongeCAD Web vhodnou alternativou pro tablety.	Webová aj desktopová verzia MongeCADu podporujú dotykové ovládanie a stylus. Keďže plná aplikácia pre Android ani iPadOS nie je k dispozícii, je MongeCAD Web vhodnou alternatívou pre tablety.
+Pro více prostoru přepněte prohlížeč na celou obrazovku — na počítači klávesou F11, na tabletu v nabídce prohlížeče v nastavení stránky. 	Pre viac priestoru prepnite prehliadač na celú obrazovku — na počítači klávesom F11, na tablete v ponuke prehliadača v nastaveniach stránky.
+.monge propojuje web a desktop	.monge prepája web a desktop
+Výkresy jsou kompatibilní oběma směry. Výkresy z jiného typu promítání web automaticky převede do Mongeova promítání.	Výkresy sú kompatibilné oboma smermi. Výkresy z iného typu premietania web automaticky prevedie do Mongeovho premietania.
+Otevřít .monge	Otvoriť .monge
+Jaký je rozdíl mezi Web a desktop verzí?	Aký je rozdiel medzi webovou a desktopovou verziou?
+Kliknutím srovnání zavřete.	Kliknutím porovnanie zatvoríte.
+Kliknutím zobrazíte dostupné funkce a omezení.	Kliknutím zobrazíte dostupné funkcie a obmedzenia.
+Web:	Web:
+Plné rýsování	Plné rysovanie
+Body, přímky, roviny a kuželosečky, ale i kužely, válce, kulové plochy, hranoly, jehlany, rotační a přímkové plochy, průniky a výplně.	Body, priamky, roviny a kužeľosečky, ale aj kužele, valce, guľové plochy, hranoly, ihlany, rotačné a priamkové plochy, prieniky a výplne.
+Prostorová kontrola konstrukce, stejně jako na desktopu.	Priestorová kontrola konštrukcie, rovnako ako na desktope.
+Soubory a export	Súbory a export
+Otevření i uložení formátu .monge, výkres jako PNG nebo JPG.	Otvorenie aj uloženie formátu .monge, výkres ako PNG alebo JPG.
+Desktop obsahuje navíc:	Desktop obsahuje navyše:
+Všechny typy axonometrických promítání.	Všetky typy axonometrických premietaní.
+PDF export a tisk	PDF export a tlač
+Webová aplikace exportuje pouze bitmapu	Webová aplikácia exportuje iba bitmapu
+Promítání na jednu průmětnu.	Premietanie na jednu priemetňu.
+Návody a samostatné úlohy	Návody a samostatné úlohy
+Interaktivní návody a úlohy s automatickou kontrolou řešení.	Interaktívne návody a úlohy s automatickou kontrolou riešenia.

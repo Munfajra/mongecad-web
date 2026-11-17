@@ -11,7 +11,8 @@ data class Point3D(
     var color: Color = Color.Black,
     var width: Float = 1f,
     val id: String = UUID.randomUUID().toString(),
-    val superscript: String? = "",
+    // var: společný index vrcholů mnohoúhelníku / tělesa se mění na místě (jako název), viz VertexNaming.kt
+    var superscript: String? = "",
     val creationIndex: Long = UNASSIGNED_INDEX,
     var show: Boolean = true
 

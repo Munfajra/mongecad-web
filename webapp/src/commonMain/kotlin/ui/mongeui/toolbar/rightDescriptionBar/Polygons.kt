@@ -2,13 +2,13 @@ package ui.mongeui.toolbar.rightDescriptionBar
 import utils.replaceAll
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Text
+import i18n.Text
+import i18n.tr
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.input.TextFieldValue
 import draw.mongescreen.labels.clearSelection
 import serialization.commitSnapshot
 import model.Point3D
@@ -33,7 +33,7 @@ enum class PolygonProjectionKind { AXO, PUDORYS, NARYS, BOKORYS }
 fun EditablePolygonInfo(
     polyId: String,
     state: MongeState,
-    onApplyName: (String) -> Unit,
+    onApplyLabels: (List<String>) -> Unit,
     onColorChange: (Color) -> Unit,
     onDelete: () -> Unit,
     onWidthChange: (Float) -> Unit,
@@ -51,31 +51,21 @@ fun EditablePolygonInfo(
         mutableStateOf(poly.width)
     }
 
-    val nameNow = poly.name.trim()
-
-    var pendingName by remember(poly.id) {
-        mutableStateOf(TextFieldValue(nameNow))
+    val vertexItems = poly.vertexPointIds.mapIndexedNotNull { index, pointId ->
+        state.sharedPoints3D.firstOrNull { it.id == pointId }?.let { point ->
+            VertexLabelEditorItem(
+                id = point.id,
+                title = tr("Vrchol {0}", index + 1),
+                coordinates = "[${(point.x / 10f).pretty()}; ${(point.y / 10f).pretty()}; ${(point.z / 10f).pretty()}]",
+                currentLabel = point.name,
+                suggestedLabel = suggestedVertexLabel(index),
+            )
+        }
     }
-
-    var lastAppliedName by remember(poly.id) {
-        mutableStateOf(nameNow)
-    }
-
-    LaunchedEffect(poly.id, poly.name) {
-        val n = poly.name.trim()
-        lastAppliedName = n
-        pendingName = TextFieldValue(n)
-    }
-
-    val canApply = pendingName.text.trim() != lastAppliedName
-
-    fun applyName() {
-        if (!canApply) return
-
-        val newName = pendingName.text.trim()
-        onApplyName(newName)
-
-        lastAppliedName = newName
+    val polygonType = when (poly.n) {
+        3 -> tr("Trojúhelník")
+        4 -> tr("Čtyřúhelník")
+        else -> tr("{0}-úhelník", poly.n)
     }
 
     Column(
@@ -84,18 +74,22 @@ fun EditablePolygonInfo(
             .padding(ui.dp(10f)),
         verticalArrangement = Arrangement.spacedBy(ui.dp(8f))
     ) {
-        MongeInspectorSection("Mnohoúhelník") {}
+        MongeInspectorSection(polygonType) {}
 
         MongeDivider()
 
-        SimpleNameEditor(
-            label = "Název:",
+        VertexLabelsEditor(
+            ownerId = poly.id,
+            items = vertexItems,
+            state = state,
             ui = ui,
-            value = pendingName,
-            onValueChange = { pendingName = it },
-            canApply = canApply,
-            onApply = { applyName() },
-            state = state
+            helperText = tr("Každý řádek odpovídá jednomu vrcholu v pořadí po obvodu; souřadnice určují jeho polohu."),
+            onApply = onApplyLabels,
+            indices = VertexIndicesEditorState(
+                upper = commonVertexIndex(poly.vertexPointIds.map { id -> state.sharedPoints3D.firstOrNull { it.id == id }?.superscript }),
+                lower = null,
+                onApply = { upper, _ -> setPoint3DVerticesSuperscript(state, poly.vertexPointIds, upper) },
+            ),
         )
 
         MongeDivider()
@@ -180,8 +174,8 @@ fun polygonEdit(state: MongeState) {
             EditablePolygonInfo(
                 polyId = poly.id,
                 state = state,
-                onApplyName = { newName ->
-                    renamePolygon(state, poly.id, newName)
+                onApplyLabels = { labels ->
+                    renamePolygonVertices(state, poly.id, labels)
                 },
 
                 onColorChange = { newColor ->

@@ -33,7 +33,7 @@ data class ConicSectionPudorys(
 ) : ConicSection2D {
     override var showInAxo by mutableStateOf(showInAxoInitial)
     override val name: String
-        get() = rawName.removeAllSubscripts() + "₁"
+        get() = if (rawName.isBlank()) "" else rawName.removeAllSubscripts() + "₁"
     override val color: Color
         get() = parent?.color ?: localColor ?: Color.Black
     val effectiveCreationIndex: Long

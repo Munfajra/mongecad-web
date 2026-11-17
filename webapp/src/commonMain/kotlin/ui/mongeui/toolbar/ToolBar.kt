@@ -4,7 +4,7 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.rememberCoroutineScope
@@ -20,6 +20,7 @@ import model.MongeColorsState
 import state.MongeState
 import dialogs.batchinput.BatchInputLauncherToolbar
 import ui.components.MongeToolbarGroup
+import ui.planeUI.toolbar.AxisOrientationControls
 import ui.components.TooltipArea
 import ui.theme.LocalMongeDimens
 
@@ -82,6 +83,9 @@ fun MongeToolbar(
             MongeToolbarGroup(title = "Nástroje") {
                 ToolSet(state, buttonsize)
             }
+            MongeToolbarGroup(title = "Osy") {
+                AxisOrientationControls(state, buttonsize)
+            }
             MongeToolbarGroup(title = "Náhled") {
                 Preview3DButton(state = state, buttonsize = buttonsize)
             }
@@ -115,7 +119,7 @@ fun MongeToolbar(
                 }
             }
 
-            MongeToolbarGroup(title = "Průměty / styl") {
+            MongeToolbarGroup(title = "Průměty") {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(dimens.xs),
                     horizontalAlignment = Alignment.Start
@@ -123,6 +127,8 @@ fun MongeToolbar(
                     ModeToggleButtonNarys(state, buttonsize)
                     ModeToggleButtonPudorys(state, buttonsize)
                 }
+            }
+            MongeToolbarGroup(title = "Styl") {
                 ProjectionModeSelector(
                     state = state,
                     selected = state.projekcnityp,

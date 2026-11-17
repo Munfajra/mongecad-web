@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.*
 import androidx.compose.material.icons.Icons
+import i18n.AppLanguage
+import i18n.Text
+import i18n.tr
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -122,6 +125,18 @@ fun SettingsDialog(onClose: () -> Unit) {
                                 verticalArrangement = Arrangement.spacedBy(10 * ui.dp)
                             ) {
                             SettingsCard(colors, title = "Program") {
+                                FormRow(
+                                    label = "Jazyk",
+                                    description = "Jazyk rozhraní aplikace.",
+                                    colors = colors,
+                                    ui = ui
+                                ) {
+                                    LanguageSelector(
+                                        selected = working.language,
+                                        colors = colors,
+                                        ui = ui
+                                    ) { working = working.copy(language = it) }
+                                }
                                 LabeledSliderRow(
                                     label = "UI scale",
                                     description = "Měřítko ovládacích prvků aplikace.",
@@ -217,6 +232,22 @@ fun SettingsDialog(onClose: () -> Unit) {
                                     ui = ui
                                 ) { working = working.copy(scaleLabelsWithCanvas = it) }
                             }
+
+                            SettingsCard(colors, title = "Ořez nových přímek") {
+                                FormRow(
+                                    label = "Mongeovo promítání",
+                                    description = "Průměty nově vytvořené prostorové přímky i nové pomocné přímky se oříznou o osu x₁₂. Platí při vytvoření – u konkrétní přímky lze ořez změnit v pravém panelu.",
+                                    colors = colors,
+                                    ui = ui,
+                                    controlMinWidth = 120*ui.dp
+                                ) {
+                                    SettingsCheckbox(
+                                        checked = working.clipNewMongeLines,
+                                        colors = colors,
+                                        ui = ui
+                                    ) { working = working.copy(clipNewMongeLines = it) }
+                                }
+                            }
                         }
 
                             if (scrollState.maxValue > 0) {
@@ -242,7 +273,7 @@ fun SettingsDialog(onClose: () -> Unit) {
 
                         BottomBar(
                             colors = colors,
-                            onReset = { working = defaults },
+                            onReset = { working = defaults.copy(language = working.language) },
                             onCancel = onClose,
                             onSave = {
                                 SettingsManager.save(working)
@@ -417,7 +448,7 @@ private fun SettingsCard(
     ) {
         if (title != null) {
             Text(
-                title.uppercase(),
+                tr(title).uppercase(),
                 color = colors.text.copy(alpha = 0.58f),
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 11*ui.sp
@@ -464,6 +495,57 @@ private fun FormRow(
             verticalAlignment = Alignment.CenterVertically,
             content = content
         )
+    }
+}
+
+@Composable
+private fun LanguageSelector(
+    selected: String,
+    colors: MongeColorsState,
+    ui: Float,
+    onSelect: (String) -> Unit
+) {
+    val shape = RoundedCornerShape(999.dp)
+    val codes = listOf(AppLanguage.AUTO) + AppLanguage.entries.map { it.code }
+    Row(
+        modifier = Modifier
+            .clip(shape)
+            .background(settingsSurfaceColor("panelAlt", colors), shape)
+            .border(1*ui.dp, colors.text.copy(alpha = if (colors.isDark) 0.18f else 0.14f), shape)
+            .padding(3*ui.dp),
+        horizontalArrangement = Arrangement.spacedBy(2*ui.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        codes.forEach { code ->
+            val isSelected = code == selected
+            val interaction = remember { MutableInteractionSource() }
+            val hovered by interaction.collectIsHoveredAsState()
+            val bg = when {
+                isSelected -> colors.selected.copy(alpha = if (colors.isDark) 0.30f else 0.16f)
+                hovered -> colors.text.copy(alpha = 0.08f)
+                else -> Color.Transparent
+            }
+            Box(
+                modifier = Modifier
+                    .clip(shape)
+                    .background(bg, shape)
+                    .pointerHoverIcon(PointerIcon.Hand)
+                    .hoverable(interaction)
+                    .clickable(interactionSource = interaction, indication = null) { onSelect(code) }
+                    .padding(horizontal = 11*ui.dp, vertical = 5*ui.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                // nativeName není klíč překladu – název jazyka se vždy ukazuje v něm samém
+                val label = AppLanguage.fromCode(code)?.nativeName ?: tr("Auto")
+                androidx.compose.material.Text(
+                    label,
+                    fontSize = 12*ui.sp,
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                    color = colors.text.copy(alpha = if (isSelected) 1f else 0.72f),
+                    maxLines = 1
+                )
+            }
+        }
     }
 }
 
@@ -640,6 +722,20 @@ private fun ThemeModeSwitch(
             }
         }
     }
+}
+
+@Composable
+private fun SettingsCheckbox(checked: Boolean, colors: MongeColorsState, ui: Float, onChange: (Boolean) -> Unit) {
+    Checkbox(
+        checked = checked,
+        onCheckedChange = { onChange(it) },
+        modifier = Modifier.width(92*ui.dp).height(32*ui.dp),
+        colors = CheckboxDefaults.colors(
+            checkedColor = colors.selected,
+            uncheckedColor = colors.base.copy(alpha = 0.55f),
+            checkmarkColor = Color.White
+        )
+    )
 }
 
 @Composable

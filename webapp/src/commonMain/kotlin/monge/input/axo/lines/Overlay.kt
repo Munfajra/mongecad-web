@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Offset
 import model.ConstructionModifier
 import model.classes.AxoOverlayLine
 import monge.input.axo.AxoRenderBasis
+import monge.input.axo.currentAxoLineLocal
 import monge.input.axo.points.screenToAxoOverlayLocal
 import state.MongeState
 import ui.mongeui.toolbar.setProjectionPhase
@@ -93,7 +94,8 @@ fun resolveOverlayReferenceDirectionAxo(state: MongeState): Offset? {
             }
             state.selectedLineForParallelAxo!= null ->{
                 val line = state.selectedLineForParallelAxo!!
-             line.dir
+                // Axo průmět prostorové přímky má dir = 0 (dopočítává se z rodiče a báze).
+                line.currentAxoLineLocal(basis).second
             }
             state.selectedLineForParallelAO!= null ->{
                 val line = state.selectedLineForParallelAO!!

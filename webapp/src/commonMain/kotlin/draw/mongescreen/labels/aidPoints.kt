@@ -6,9 +6,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import model.Mongeobjects
-import monge.input.selection.toggleSelectionAidPoint
 import serialization.SettingsManager
 import serialization.SettingsManager.activeLabelSizePx
+import monge.input.selection.toggleSelectionAidPoint
 import state.MongeState
 import ui.mongeui.toolbar.setProjectionPhase
 import utils.toScreen
@@ -16,135 +16,103 @@ import utils.toScreen
 @Composable
 fun LabelsAidPoints(state: MongeState) {
     val scale = rememberLabelScale(state)
-    val baseScreenOffsetPx = pointLabelBaseScreenOffsetPx(scale)
 
-    state.aidPointsLogical.forEach { point ->
-        val name = point.name?.trim().orEmpty()
+    val baseScreenOffsetPx =
+        pointLabelBaseScreenOffsetPx(scale)
+
+    val plan = aidLabelPlan(state)
+
+    state.aidPointsLogical.forEach { pt ->
+        val name = pt.name?.trim().orEmpty()
         if (name.isBlank()) return@forEach
 
-        val canvasLabelScale =
-            if (SettingsManager.current.scaleLabelsWithCanvas) scale else 1f
-        val baseFontPx =
-            SettingsManager.current.activeLabelSizePx * 0.7f * canvasLabelScale
-        val superscriptFontPx = baseFontPx * 0.7f
-        val subscriptFontPx = baseFontPx * 0.7f
-
-        val superscriptDx = 0.62f * baseFontPx
-        val superscriptDy = 0.30f * baseFontPx
-        val subscriptDx = 0.62f * baseFontPx
-        val subscriptDy = 0.60f * baseFontPx
-
-        val superscript = point.upperSuperscript?.takeIf { it.isNotBlank() }
-        val subscript = point.lowerSuperscript?.takeIf { it.isNotBlank() }
-
-        val baseSize = remember(name, baseFontPx) {
-            measureSkiaParagraph(name, baseFontPx, "italic")
-        }
-        val superscriptSize = remember(superscript, superscriptFontPx) {
-            if (superscript == null) {
-                Size.Zero
-            } else {
-                measureSkiaParagraph(superscript, superscriptFontPx, "greek")
-            }
-        }
-        val subscriptSize = remember(subscript, subscriptFontPx) {
-            if (subscript == null) {
-                Size.Zero
-            } else {
-                measureSkiaParagraph(subscript, subscriptFontPx, "greek")
-            }
+        // Sloučené popisky: body na stejném místě („A=B“) nebo na místě průmětu bodu (popisek převzal ten bod).
+        if (pt.id in plan.skipIds) return@forEach
+        val mergedParts = plan.mergedParts[pt.id]
+        if (mergedParts != null) {
+            val memberIds = plan.membersOf[pt.id].orEmpty()
+            MergedLabelHitbox(
+                state = state,
+                key = "aid-merged:${pt.id}",
+                parts = mergedParts,
+                logicalBase = Offset(pt.x, pt.y),
+                baseScreenOffsetPx = baseScreenOffsetPx,
+                scale = scale,
+                getUserLogical = { state.labelOffsetsAidPoints[pt.id] ?: Offset.Zero },
+                setUserLogical = { state.labelOffsetsAidPoints[pt.id] = it },
+                onTap = {
+                    if (state.drawobjects == Mongeobjects.NONE) {
+                        if (!state.isShiftPressed) state.selectedAidPointIds.clear()
+                        state.selectedAidPointIds.addAll(memberIds)
+                    }
+                },
+                entries = aidPickEntries(state, memberIds)
+            )
+            return@forEach
         }
 
-        val baseShiftY = baselineToTopShiftPx(baseSize.height)
-        val baseTop = -baseShiftY
-        val baseBottom = baseSize.height - baseShiftY
+        val s = if (SettingsManager.current.scaleLabelsWithCanvas) scale else 1f
+        val baseFontPx = SettingsManager.current.activeLabelSizePx * 0.7f * s
+        val part = pt.labelPart()
+        val labelKey = "${part.base}^${part.superscript}|${part.subscript}|${part.afterIndices}"
+        val metrics = remember(labelKey, baseFontPx, s) {
+            measureRichLabelMetrics(
+                parts = listOf(part),
+                baseFontPx = baseFontPx,
+                supDyFactor = 0.30f,
+                subDyFactor = 0.60f,
+                supGapPx = 2f * s
+            )
+        }
 
-        val superscriptTop =
-            if (superscript == null) {
-                baseTop
-            } else {
-                -superscriptDy - baselineToTopShiftPx(superscriptSize.height)
-            }
-        val superscriptBottom =
-            if (superscript == null) {
-                baseBottom
-            } else {
-                -superscriptDy +
-                    (superscriptSize.height - baselineToTopShiftPx(superscriptSize.height))
-            }
-        val superscriptRight =
-            if (superscript == null) baseSize.width
-            else superscriptDx + superscriptSize.width
+        val pad = 4f * s
+        val hitSize = Size(metrics.width + 2 * pad, (metrics.bottom - metrics.top) + 2 * pad)
 
-        val subscriptTop =
-            if (subscript == null) {
-                baseTop
-            } else {
-                subscriptDy - baselineToTopShiftPx(subscriptSize.height)
-            }
-        val subscriptBottom =
-            if (subscript == null) {
-                baseBottom
-            } else {
-                subscriptDy +
-                    (subscriptSize.height - baselineToTopShiftPx(subscriptSize.height))
-            }
-        val subscriptRight =
-            if (subscript == null) baseSize.width
-            else subscriptDx + subscriptSize.width
+        val logicalBase = Offset(pt.x, pt.y)
+        val userLogical = state.labelOffsetsAidPoints[pt.id] ?: Offset.Zero
 
-        val top = minOf(baseTop, superscriptTop, subscriptTop)
-        val right = maxOf(baseSize.width, superscriptRight, subscriptRight)
-        val bottom = maxOf(baseBottom, superscriptBottom, subscriptBottom)
-        val padding = 4f * canvasLabelScale
-        val hitboxSize = Size(
-            width = right + 2f * padding,
-            height = bottom - top + 2f * padding,
-        )
-
-        val logicalBase = Offset(point.x, point.y)
-        val userLogical = state.labelOffsetsAidPoints[point.id] ?: Offset.Zero
+        // baseline-left anchor pro BASE text
         val baselineAnchor =
             (logicalBase + userLogical).toScreen(
                 scale = state.scale,
                 offset = state.canvasOffset,
                 canvasHeight = state.canvasHeight,
                 state = state,
-                canvasWidth = state.canvasWidth,
+                canvasWidth = state.canvasWidth
             ) + baseScreenOffsetPx
-        val hitboxTopLeft =
-            baselineAnchor + Offset(0f, top) - Offset(padding, padding)
+// ✅ bbox je relativně k baselineAnchor (0,0 = baseline-left)
+        val hitTopLeft = baselineAnchor + Offset(0f, metrics.top) - Offset(pad, pad)
+
+// ✅ shift do DraggableLabelHitbox = kde leží BASE baseline vůči hitbox top-left
+        val textShiftFromHitboxPx = baselineAnchor - hitTopLeft
 
         DraggableLabelHitbox(
-            key = point.id,
-            finalScreen = hitboxTopLeft,
-            textShiftFromHitboxPx = baselineAnchor - hitboxTopLeft,
+            key = pt.id,
+            finalScreen = hitTopLeft,
+            textShiftFromHitboxPx = textShiftFromHitboxPx,
             baseScreenOffsetPx = baseScreenOffsetPx,
             logicalBase = logicalBase,
-            getUserLogical = {
-                state.labelOffsetsAidPoints[point.id] ?: Offset.Zero
-            },
-            setUserLogical = { state.labelOffsetsAidPoints[point.id] = it },
+            getUserLogical = { state.labelOffsetsAidPoints[pt.id] ?: Offset.Zero },
+            setUserLogical = { state.labelOffsetsAidPoints[pt.id] = it },
             state = state,
-            hitboxSizePx = hitboxSize,
+            hitboxSizePx = hitSize,
+
             onTap = {
                 if (state.drawobjects == Mongeobjects.NONE) {
-                    if (state.isShiftPressed) {
-                        toggleSelectionAidPoint(point, state)
-                    } else {
+                    if (state.isShiftPressed) toggleSelectionAidPoint(pt, state)
+                    else {
                         state.selectedAidPointIds.clear()
-                        state.selectedAidPointIds.add(point.id)
+                        state.selectedAidPointIds.add(pt.id)
                     }
                 }
             },
+
             onDoubleTap = {
                 if (state.drawobjects == Mongeobjects.NONE) {
-                    val live =
-                        state.aidPointsLogical.firstOrNull { it.id == point.id }
-                            ?: return@DraggableLabelHitbox
-                    val liveName = live.name ?: return@DraggableLabelHitbox
+                    val live = state.aidPointsLogical.firstOrNull { it.id == pt.id } ?: return@DraggableLabelHitbox
+                    val n = live.name ?: return@DraggableLabelHitbox
 
-                    state.inputName = liveName
+                    state.inputName = n
                     state.rename.pointBeingRenamed = null
                     state.pendingAidPoint = live
                     state.isNameConfirmed = false
@@ -152,75 +120,67 @@ fun LabelsAidPoints(state: MongeState) {
                     state.inputSuperscript = live.upperSuperscript.emptyIfNullText()
                     state.inputLowerSuperscript = live.lowerSuperscript.emptyIfNullText()
                 }
-            },
+            }
         )
     }
 }
-
 fun DrawScope.drawAidPointLabelsExport(
     state: MongeState,
     scale: Float,
     offset: Offset,
     fontPx: Float = 20f,
     pxFactor: Float = 1f,
-    show: Boolean,
+    show: Boolean
 ) {
     if (!show) return
 
     val labelScale = exportLabelScale(state, scale, pxFactor)
+
     val baseScreenOffsetPx = pointLabelBaseScreenOffsetPx(labelScale, pxFactor)
+
     val baseFont = fontPx * labelScale
-    val superscriptFont = baseFont * 0.6f
-    val subscriptFont = baseFont * 0.6f
-    val superscriptDy = 0.6f * baseFont
-    val subscriptDy = 0.5f * baseFont
+    val canvasHeight = size.height
+    val canvasWidth  = size.width
+    val plan = aidLabelPlan(state)
 
-    state.aidPointsLogical.forEach { point ->
-        val name = point.name?.trim().orEmpty()
-        if (name.isBlank()) return@forEach
-
-        val logicalBase = Offset(point.x, point.y)
-        val userLogical = state.labelOffsetsAidPoints[point.id] ?: Offset.Zero
-        val position =
-            (logicalBase + userLogical).toScreen(
+    for (pt in state.aidPointsLogical) {
+        val name = pt.name?.trim().orEmpty()
+        if (name.isBlank()) continue
+        if (pt.id in plan.skipIds) continue
+        val mergedParts = plan.mergedParts[pt.id]
+        if (mergedParts != null) {
+            val mergedPos = (Offset(pt.x, pt.y) + (state.labelOffsetsAidPoints[pt.id] ?: Offset.Zero)).toScreen(
                 scale = scale,
                 offset = offset,
-                canvasHeight = size.height,
+                canvasHeight = canvasHeight,
                 state = state,
-                canvasWidth = size.width,
+                canvasWidth = canvasWidth
             ) + baseScreenOffsetPx
+            drawRichLabel(parts = mergedParts, anchor = mergedPos, color = pt.color, baseFontPx = baseFont)
+            continue
+        }
 
-        val nameWidth = drawSkiaText(
-            text = name,
-            anchor = position,
-            color = point.color,
-            fontPx = baseFont,
+        val logicalBase = Offset(pt.x, pt.y)
+        val userLogical = state.labelOffsetsAidPoints[pt.id] ?: Offset.Zero
+        val logical = logicalBase + userLogical
+
+        val pos = logical.toScreen(
+            scale = scale,
+            offset = offset,
+            canvasHeight = canvasHeight,
+            state = state,
+            canvasWidth = canvasWidth
+        ) + baseScreenOffsetPx
+
+        drawRichLabel(
+            parts = listOf(pt.labelPart()),
+            anchor = pos,
+            color = pt.color,
+            baseFontPx = baseFont,
+            supScale = 0.60f,
+            supDyFactor = 0.60f,
+            subDyFactor = 0.50f,
+            supGapPx = 2f * labelScale
         )
-
-        val indexGap = 2f * labelScale
-        point.lowerSuperscript?.takeIf { it.isNotBlank() }?.let { text ->
-            drawSkiaText(
-                text = text,
-                anchor = position + Offset(
-                    nameWidth + indexGap - 3f * pxFactor,
-                    subscriptDy,
-                ),
-                color = point.color,
-                fontPx = subscriptFont,
-                typefaceFamily = "greek",
-            )
-        }
-        point.upperSuperscript?.takeIf { it.isNotBlank() }?.let { text ->
-            drawSkiaText(
-                text = text,
-                anchor = position + Offset(
-                    nameWidth + indexGap + 2f * pxFactor,
-                    -superscriptDy,
-                ),
-                color = point.color,
-                fontPx = superscriptFont,
-                typefaceFamily = "greek",
-            )
-        }
     }
 }

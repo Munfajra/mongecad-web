@@ -1,0 +1,64 @@
+# English translation of texts that exist only in MongeCAD Web (the desktop dictionary en.tsv is shared 1:1 with the desktop app).
+# Format: <Czech key><TAB><translation>. \n, \t and \\ are escaped.
+# ===== Application, menu =====
+Načítám MongeCAD…	Loading MongeCAD…
+Menu	Menu
+Soubor a aplikace	File and application
+Soubor a nastavení aplikace	File and application settings
+SOUBOR	FILE
+APLIKACE	APPLICATION
+Otevřít výkres	Open drawing
+Načíst kompatibilní soubor .monge	Load a compatible .monge file
+Uložit výkres	Save drawing
+Stáhnout výkres jako soubor .monge	Download the drawing as a .monge file
+Exportovat obrázek	Export image
+Bitmapový export aktuálního výkresu	Bitmap export of the current drawing
+Celá obrazovka	Full screen
+Zpět do stránky	Back to the page
+Přepnout zobrazení aplikace	Toggle the application view
+Světlý motiv	Light theme
+Tmavý motiv	Dark theme
+Přepnout motiv	Toggle theme
+Rychle změnit barevný režim	Quickly change the colour mode
+Vzhled, rýsování a chování aplikace	Appearance, drawing and behaviour of the application
+Vzhled a chování nákresny	Appearance and behaviour of the drawing plane
+Uložit změny ve výkresu „{0}“ před zavřením?	Save changes to the drawing “{0}” before closing?
+2D konstrukce v jedné rovině	2D constructions in a single plane
+# ===== 3D preview =====
+Zobrazit 3D náhled	Show 3D preview
+Skrýt 3D náhled	Hide 3D preview
+Uložit PNG	Save PNG
+Prohlížeč nepodporuje WebGL2, 3D náhled proto není k dispozici.	Your browser does not support WebGL2, so the 3D preview is not available.
+# ===== Unsupported content =====
+Výkres není plně podporovaný	The drawing is not fully supported
+axonometrické promítání	axonometric projection
+kótované promítání	dimensioned projection
+konstrukce v axonometrii	a construction in axonometry
+{0} konstrukcí v axonometrii	{0} constructions in axonometry
+Výkres obsahuje části, které webová verze neumí zobrazit:{0}Výkres se otevře, ale tyhle části se nevykreslí a nepůjdou upravovat. Pokud ho tady uložíte, můžete o ně přijít – pro plnou podporu použijte desktopovou verzi MongeCAD.	The drawing contains parts the web version cannot display:{0}The drawing will open, but these parts will not be drawn and cannot be edited. If you save it here, you may lose them – for full support, use the desktop version of MongeCAD.
+# ===== Start screen =====
+Půdorys a nárys	Plan view and elevation
+Jedna nákresna	A single drawing plane
+Deskriptivní geometrie přímo v prohlížeči	Descriptive geometry right in your browser
+Dotykové ovládání	Touch controls
+Webová i desktopová verze MongeCADu podporují dotykové ovládání a stylus. Protože plná aplikace pro Android ani iPadOS není k dispozici, je MongeCAD Web vhodnou alternativou pro tablety.	Both the web and the desktop version of MongeCAD support touch controls and a stylus. Since there is no full app for Android or iPadOS, MongeCAD Web is a good alternative for tablets.
+Pro více prostoru přepněte prohlížeč na celou obrazovku — na počítači klávesou F11, na tabletu v nabídce prohlížeče v nastavení stránky. 	For more space, switch your browser to full screen — on a computer with the F11 key, on a tablet in the browser menu under page settings.
+.monge propojuje web a desktop	.monge connects the web and the desktop
+Výkresy jsou kompatibilní oběma směry. Výkresy z jiného typu promítání web automaticky převede do Mongeova promítání.	Drawings are compatible in both directions. The web automatically converts drawings from other projection types into Monge projection.
+Otevřít .monge	Open .monge
+Jaký je rozdíl mezi Web a desktop verzí?	What is the difference between the web and the desktop version?
+Kliknutím srovnání zavřete.	Click to close the comparison.
+Kliknutím zobrazíte dostupné funkce a omezení.	Click to show the available features and limitations.
+Web:	Web:
+Plné rýsování	Full drawing
+Body, přímky, roviny a kuželosečky, ale i kužely, válce, kulové plochy, hranoly, jehlany, rotační a přímkové plochy, průniky a výplně.	Points, lines, planes and conics, but also cones, cylinders, spheres, prisms, pyramids, surfaces of revolution and ruled surfaces, intersections and fills.
+Prostorová kontrola konstrukce, stejně jako na desktopu.	Check the construction in space, just like on the desktop.
+Soubory a export	Files and export
+Otevření i uložení formátu .monge, výkres jako PNG nebo JPG.	Opening and saving the .monge format, the drawing as PNG or JPG.
+Desktop obsahuje navíc:	The desktop version also includes:
+Všechny typy axonometrických promítání.	All types of axonometric projection.
+PDF export a tisk	PDF export and printing
+Webová aplikace exportuje pouze bitmapu	The web application exports bitmaps only
+Promítání na jednu průmětnu.	Projection onto one projection plane.
+Návody a samostatné úlohy	Tutorials and standalone tasks
+Interaktivní návody a úlohy s automatickou kontrolou řešení.	Interactive tutorials and tasks with automatic solution checking.

@@ -1,5 +1,6 @@
 package model
 
+import i18n.tr
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -26,10 +27,10 @@ fun LineStyle.dashIntervals(scale: Float = 1f, density: Float = SettingsManager.
     return FloatArray(base.size) { base[it] * factor }
 }
 fun LineStyle.toCzech(): String = when (this) {
-    LineStyle.Solid   -> "Plná"
-    LineStyle.Dashed  -> "Čárkovaná"
-    LineStyle.Dotted  -> "Tečkovaná"
-    LineStyle.DashDot -> "Čerchovaná"
+    LineStyle.Solid   -> tr("Plná")
+    LineStyle.Dashed  -> tr("Čárkovaná")
+    LineStyle.Dotted  -> tr("Tečkovaná")
+    LineStyle.DashDot -> tr("Čerchovaná")
 }
 data class DashStyle(
     val intervals: FloatArray?, // null = solid

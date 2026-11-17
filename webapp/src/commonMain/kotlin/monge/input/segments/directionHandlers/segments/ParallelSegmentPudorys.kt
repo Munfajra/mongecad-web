@@ -52,8 +52,8 @@ fun handleParallelSegmentPudorys(
         }
 
     if (state.projectionPhase=="segment_parallel_first_point_pudorys"){
-            val A = state.pendingLinePointPudorys!!
-            val dir = state.pendingDirection!!
+            val A = state.pendingLinePointPudorys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirection ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             if (length < 1e-6f) {
                 println("❌ Neplatný směr přímky – nulová délka.")
@@ -75,8 +75,8 @@ fun handleParallelSegmentPudorys(
         }
 
     if (state.projectionPhase== "segment_parallel_second_point_pudorys") {
-            val A = state.pendingLinePointPudorys!!
-            val dir = state.pendingDirection!!
+            val A = state.pendingLinePointPudorys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirection ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             val unitDir = Offset(dir.x / length, dir.y / length)
             val rawClick = Offset(logical.x, logical.y)
@@ -85,7 +85,7 @@ fun handleParallelSegmentPudorys(
 
             val end =
                 Point3DPudorys(proj.x, proj.y, name = "", isSegmentEndpoint = true, creationIndex = allocIndex(state))
-            val start = state.segmentStartPudorys!!
+            val start = state.segmentStartPudorys ?: run { resetStavu(state); return }
             // ✅ Vytvoření úsečky
             if (state.projekcnityp== ProjectionType.SINGLE) {
                 val style = state.currentLineStyleSettings

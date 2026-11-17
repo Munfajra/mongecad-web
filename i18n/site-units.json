@@ -1,0 +1,2972 @@
+[
+ {
+  "kind": "html",
+  "key": "MongeCAD — CAD pro deskriptivní geometrii",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "MongeCAD je CAD aplikace pro deskriptivní geometrii: Mongeovo promítání, axonometrie, kótované promítání a živá 3D vizualizace pro Windows a Linux. Mongeovo promítání a rýsování v rovině spustíte i rovnou v prohlížeči, včetně 3D náhledu a bez instalace.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<img src=\"img/icon-mc.svg\" alt=\"\">MongeCAD",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "GitHub",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "supportmongecad@gmail.com",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "E-mail",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Domů",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stažení",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návody a úlohy",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "O programu",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD Web",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD je aplikace pro vytváření a řešení úloh <strong>deskriptivní geometrie</strong> — Mongeovo promítání, axonometrie, kótované promítání a&nbsp;rýsování v&nbsp;rovině.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<a class=\"btn-primary\" href=\"stazeni.html\">Stáhnout MongeCAD</a>",
+  "pages": [
+   "index.html",
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Průnik válce s jednodílným rotačním hyperboloidem — živý 3D pohled MongeCAD",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Funkce plné verze",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Čtyři režimy promítání",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Mongeovo promítání (půdorys + nárys), axonometrie (kolmá, šikmá, kosoúhlá...), kótované promítání a&nbsp;čistě 2D rýsování v&nbsp;rovině.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Bohatá paleta objektů",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Aplikace nabízí konstrukce všech základních objektů (body, přímky, úsečky, oblouky, kuželosečky, křivky) a umožňuje přímo konstruovat složité objekty - kulové plochy, kužely, válce, hranoly, jehlany a <b>rotační a přímkové plochy</b>.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Návody a samostatné úlohy",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Interaktivní návody vás krok za krokem provedou základními konstrukcemi ve všech režimech. Přes 120 samostatných úloh s&nbsp;náhodně generovaným zadáním si pak vyřešíte sami — program řešení zkontroluje a&nbsp;za splněné úlohy získáváte body.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Živá 3D vizualizace",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vše nakreslené se okamžitě promítá do interaktivního 3D pohledu s&nbsp;volnou kamerou.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Ukládání a export",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vlastní formát <code>.monge</code> pro ukládání a&nbsp;sdílení konstrukcí, vektorový export výkresů do&nbsp;PDF, undo/redo a&nbsp;automatické obnovení práce při nečekaném ukončení.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Kompatibilita napříč aplikací",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Každý výkres můžete převést do jakékoli ze tří promítacích metod — například výkres v&nbsp;Mongeově promítání lze převést do kosoúhlého promítání.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ukázky z&nbsp;aplikace",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pár záběrů z&nbsp;běžné práce v&nbsp;programu.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Hlavní okno MongeCAD v tmavém režimu: konstrukce řezu kužele rovinou ve sdružených průmětnách",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Řez kužele rovinou — hlavní okno, tmavý režim.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Okno 3D náhledu MongeCAD: průnik rotačního hyperboloidu a koule",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Průnik rotačního hyperboloidu a&nbsp;koule — 3D náhled.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Hlavní okno MongeCAD: eliptický řez kužele",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Eliptický řez kužele v axonometrii.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ukázky výstupů",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Výkresy lze exportovat jak v&nbsp;rastrové podobě, tak ve vektorovém PDF. Samotné 3D prostředí pak poskytuje export fotky scény ve formátu PNG.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Vektorový výkres: axonometrické zobrazení průniku válce a jednodílného rotačního hyperboloidu",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Průnik válce a&nbsp;hyperboloidu — axonometrický výkres.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Průsečnice 2 rovin v kótovaném promítání",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Průsečnice 2 rovin v kótovaném promítání.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Průnik torusu rovinou.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Průnik torusu tečnou rovinou.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Řez koule v MP",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Řez kulové plochy v MP.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Řez válce v axonometrii",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Řez válce v kolmé axonometrii.",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Řez válce v axonometrii (3D náhled)",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Řez válce v kolmé axonometrii (3D render).",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD © 2026",
+  "pages": [
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Licence",
+  "pages": [
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Podpořit vývoj",
+  "pages": [
+   "aplikace.html",
+   "changelog.html",
+   "index.html",
+   "licence.html",
+   "navody.html",
+   "o-programu.html",
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stažení — MongeCAD",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Stáhněte si MongeCAD 1.4.0 pro Windows (instalátor) nebo Linux (balíček .deb či portable ZIP). Zdarma.",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Aktuální verze: <strong>1.4.0</strong> (listopad 2026). Všechny balíčky obsahují všechny potřebné knihovny včetně veškerých závislostí, Javu není třeba instalovat. <a href=\"https://github.com/Munfajra/MongeCAD-releases/releases\">GitHub&nbsp;→</a>",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<a href=\"changelog.html\">Co je nového ve verzi 1.4.0? Prohlédnout changelog&nbsp;→</a>",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<img src=\"img/icon-windows.svg\" alt=\"\" width=\"24\" height=\"24\">Windows",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Instalátor (EXE), 64-bit · 124&nbsp;MB · Windows 10/11",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stáhnout MongeCAD-1.4.0-setup.exe",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Instaluje se do profilu uživatele, nevyžaduje oprávnění správce.",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<strong>Upozornění při instalaci:</strong> Instalátor momentálně není opatřen digitálním podpisem, takže Windows při spuštění pravděpodobně zobrazí varování „Systém Windows ochránil váš počítač“ (SmartScreen) nebo upozornění na neznámého vydavatele. Instalaci povolíte kliknutím na <strong>„Další informace“</strong> a poté <strong>„Přesto spustit“</strong>. Podobné varování se může objevit i&nbsp;v&nbsp;prohlížeči při stahování — zvolte „Zachovat“ / „Přesto stáhnout“.",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<img src=\"img/icon-windows.svg\" alt=\"\" width=\"24\" height=\"24\">Windows — portable",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Archiv ZIP, 64-bit · 150&nbsp;MB · bez instalace",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stáhnout MongeCAD-1.4.0-portable_windows.zip",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Rozbalte archiv a spusťte <code>MongeCAD\\bin\\MongeCAD.exe</code>.",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<img src=\"img/linux.png\" alt=\"\" width=\"24\" height=\"24\">Linux — Debian / Ubuntu",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Balíček .deb, amd64 · 132&nbsp;MB",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stáhnout mongecad_1.4.0_amd64.deb",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Instalace: <code>sudo apt install ./mongecad_1.4.0_amd64.deb</code>",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<img src=\"img/linux.png\" alt=\"\" width=\"24\" height=\"24\">Linux — portable",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Archiv ZIP, x86-64 · 156&nbsp;MB · bez instalace",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stáhnout MongeCAD-1.4.0-portable_linux.zip",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Rozbalte archiv a spusťte <code>MongeCAD/bin/MongeCAD</code>.",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Systémové požadavky",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Windows 10/11 (64-bit) nebo Linux (x86-64)",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Grafická karta s&nbsp;podporou OpenGL (3D&nbsp;náhled)",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Alespoň 300&nbsp;MB volného místa na disku",
+  "pages": [
+   "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "O programu — MongeCAD",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Jak MongeCAD vznikl, proč, a kdo za ním stojí — a jak můžete podpořit jeho další vývoj.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Jak MongeCAD vznikl",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Jako čerstvě vystudovaný učitel matematiky a deskriptivní geometrie na PřF MUNI jsem se rozhodl, že zkusím doučovat online. Brzy jsem ale zjistil, že výuka deskriptivní geometrie přes obrazovku má svá úskalí.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Jedním z hlavních problémů bylo najít vhodný program: jednoduchý na pochopení, přehledný pro žáky a zároveň dostatečně svižný na to, aby se s ním pracovalo podobně rychle jako při rýsování do sešitu. Za půl roku jsem vyzkoušel několik aplikací, ale všechny jsem nakonec opustil ze stejného důvodu — pro pochopení výkresu je někdy potřeba podívat se na problém z jiného úhlu. A to doslova.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vždy jsem se chtěl naučit programovat, ale nikdy jsem se k tomu pořádně nedostal. Po několika frustrujících hodinách online deskriptivní geometrie jsem si řekl, že to zkusím změnit a vytvořím aplikaci podle vlastních představ. Vždyť je to přece z velké části jen matematika — a ta mi jde. Tedy alespoň jsem si to tehdy myslel.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Předem upozorňuji, že nejsem profesionální programátor a na aplikaci je to místy znát. MongeCAD je hobby projekt, ze kterého se postupně vyklubala použitelná aplikace schopná vytvářet přehledné a přesné výkresy.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD je napsaný v jazyce Kotlin a pro 3D zobrazení využívá OpenGL. Výhodou tohoto jazyku byla poměrně přímočará migrace na webovou verzi. Cílem aplikace není nahradit profesionální CAD systémy, ale nabídnout jednoduchý a srozumitelný nástroj pro výuku, procvičování a vysvětlování deskriptivní geometrie.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program dál postupně vylepšuji podle toho, co při výuce skutečně potřebuji — od rychlého rýsování základních konstrukcí až po 3D náhledy, export výkresů a funkce, které pomáhají lépe pochopit prostorové vztahy.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Jak můžete pomoct",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD je zdarma a&nbsp;vyvíjí ho jeden člověk ve svém volném čase. I&nbsp;tak ale můžete pomoct:",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Řekněte o něm dál",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Největší pomoc je, když se o&nbsp;programu dozvědí další studenti a&nbsp;vyučující deskriptivní geometrie. Sdílejte odkaz na tento web spolužákům, kolegům i&nbsp;kantorům.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Hlaste chyby a nápady",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Narazili jste na chybu nebo vám chybí nějaká funkce? Napište to do <a href=\"https://github.com/Munfajra/MongeCAD-releases/issues\">Issues na GitHubu</a> nebo mně na email: <a href=\"mailto:supportmongecad@gmail.com\">supportmongecad@gmail.com</a> - každé hlášení pomáhá program zlepšovat.",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Přispějte na kafe",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Líbí se vám MongeCAD a&nbsp;chcete podpořit další vývoj? Naskenujte QR platbu libovolnou částkou — díky!",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "QR platba na podporu vývoje MongeCAD (Fio banka)",
+  "pages": [
+   "o-programu.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návody a úlohy — MongeCAD",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Interaktivní návody a více než 130 samostatných úloh s automatickou kontrolou řešení v aplikaci MongeCAD.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návody a samostatné úlohy",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Od verze 1.4.0 se v&nbsp;MongeCADu dá nejen rýsovat, ale také učit. Interaktivní <strong>návody</strong> vás krok za krokem provedou ovládáním aplikace a&nbsp;základními konstrukcemi, <strong>samostatné úlohy</strong> pak prověří, jestli je zvládnete sami. Obojí najdete na úvodní obrazovce u&nbsp;každého režimu promítání.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "návodů",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "samostatných úloh",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "režimy promítání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návody",
+  "pages": [
+   "changelog.html",
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návod je řízená úloha přímo ve výkresu. Karta v&nbsp;rohu plátna říká, co udělat dál, zvýrazní tlačítko nebo pole, které je na řadě, a&nbsp;program sám pozná, kdy je krok splněný. Nástroje, které v&nbsp;daném kroku nepotřebujete, jsou dočasně zamčené, takže se v&nbsp;aplikaci nedá ztratit.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Krok za krokem",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Každá konstrukce je rozdělená na krátké kroky s&nbsp;vysvětlením, proč se dělá právě takhle — od zadání bodu souřadnicemi až po otočení roviny.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Průběžná kontrola",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "V případě chybného kroku vás aplikace sama navede a vysvětlí, co spravit.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Vlastní zadání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "U většiny návodů si vyberete vygenerované zadání, nebo zadáte vlastní hodnoty — třeba příklad ze sešitu.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Postupné odemykání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návody na sebe navazují a další se odemkne po dokončení předchozího. Hotové návody jsou v nabídce označené a můžete je kdykoliv zopakovat.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přehled návodů",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Mongeovo promítání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zadání bodu, přímky a&nbsp;roviny ručně i&nbsp;nástrojem",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Doplnění přímky a&nbsp;bodu do roviny",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Základní polohové i metrické úlohy (hlavní přímky, otáčení a sklápění rovin, krycí přímka)",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kótované promítání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bod s&nbsp;kótou a&nbsp;přímka okótovanými body",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stopník přímky sklápěním",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Průsečík přímky a&nbsp;roviny, průsečnice dvou rovin",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Otočení roviny do průmětny a&nbsp;obrazec v&nbsp;rovině",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Axonometrie",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zvlášť návody pro kosoúhlé a zvlášť pro kolmé promítání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vynášení bodu konstrukcí i&nbsp;nástrojem",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zadávání přímek a rovin",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Základní metrické a polohové úlohy",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Samostatné úlohy",
+  "pages": [
+   "changelog.html",
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "V&nbsp;úloze už vás nikdo nevede. Dostanete jen zadání a&nbsp;konstrukci provedete sami. Aby šlo opravdu o&nbsp;procvičení, máte k&nbsp;dispozici jen základní nástroje — ty, které by úlohu vyřešily za vás (například Průnik objektů u&nbsp;řezů těles), jsou zakázané.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Pokaždé jiné zadání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zadání se generuje náhodně v&nbsp;rámci předem daných pravidel, takže je každá polohová úloha jedinečná a&nbsp;můžete ji řešit opakovaně.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Automatická kontrola",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program průběžně sleduje výkres a&nbsp;sám pozná, když se v&nbsp;něm objeví správné řešení. U&nbsp;úloh s&nbsp;více řešeními ukazuje, kolik jich už máte.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Vzorové řešení",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Když si nevíte rady, nechte si ukázat řešení. Úlohu pak ale v&nbsp;tomto pokusu už nelze označit jako vyřešenou.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<svg></svg>Body a&nbsp;tituly",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Za každou poprvé vyřešenou úlohu získáte body a&nbsp;postupně si budujete titul — od Nováčka přes Konstruktéra po Geometra a ještě dál.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Obtížnost a&nbsp;body",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Každá úloha má úroveň vyjádřenou barvou a&nbsp;pracnost od jednoho do pěti koleček. Body za úlohu jsou počet koleček plus bonus za úroveň.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Základní",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "stačí trocha teorie",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pokročilá",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "vyšší znalost, spíš pracná než složitá",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Náročná",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "pracná a&nbsp;zároveň náročná na znalosti",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přehled úloh",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Rýsování v&nbsp;rovině <span class=\"learn-count\">59</span>",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Základní konstrukce, mnohoúhelníky, Thaletova věta, souměrnosti, stejnolehlost, afinita, kolineace, elipsa, parabola, hyperbola a&nbsp;Apolloniovy úlohy.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Mongeovo promítání <span class=\"learn-count\">36</span>",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zadání objektů, rovnoběžnost a&nbsp;kolmost, průsečíky přímky s&nbsp;rovinou i&nbsp;tělesy, řezy hranolů, jehlanů, kuželů, válců a&nbsp;kulové plochy, konstrukce těles, sklápění a&nbsp;otáčení rovin.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Axonometrie <span class=\"learn-count\">27</span>",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vynášení bodů a&nbsp;rovin, průsečíky, rovnoběžnost, řezy a konstrukce těles (hranoly, jehlany, kužele, válce).",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kótované promítání <span class=\"learn-count\">10</span>",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Sklopení přímky a&nbsp;skutečná délka úsečky, průsečík přímky a&nbsp;roviny, otočení roviny, tělesa s&nbsp;podstavou v&nbsp;obecné rovině.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Příklady zadání",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Rýsování v&nbsp;rovině",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Střed úsečky",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Je dána úsečka AB. Sestrojte její střed M.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "1 bod",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Rytzova konstrukce",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Jsou dány sdružené průměry KL a&nbsp;MN elipsy se středem S. Rytzovou konstrukcí sestrojte osový kříž elipsy – její vrcholy A, B, C, D.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "9 bodů",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kružnice dotýkající se tří kružnic",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Jsou dány tři kružnice k, l a&nbsp;m. Sestrojte všechny kružnice, které se dotýkají všech tří zadaných kružnic.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "17 bodů",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Průsečík přímky a&nbsp;roviny",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Je dána rovina σ a&nbsp;přímka l, která ji protíná. Sestrojte průsečík přímky l s&nbsp;rovinou σ a&nbsp;pojmenujte jej R.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "4 body",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Eliptický řez kužele",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Je dán rotační kužel s&nbsp;podstavou v&nbsp;půdorysně a&nbsp;rovina ρ, která protíná všechny povrchové přímky kužele. Sestrojte eliptický řez jako kuželosečku v&nbsp;rovině ρ. Nástroj Průnik objektů je zakázaný.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "8 bodů",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Krychle",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Je dán střed S a&nbsp;vrchol A podstavy ABCD v&nbsp;půdorysně. Sestrojte krychli ABCDEFGH, která leží nad půdorysnou. Body vyneste konstrukcí, souřadnicové zadání je zakázané.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Parabolický řez kužele",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Je dán rotační kužel s&nbsp;podstavou v&nbsp;půdorysně a&nbsp;rovina ρ rovnoběžná s&nbsp;jednou povrchovou přímkou kužele. Sestrojte parabolický řez jako kuželosečku v&nbsp;rovině ρ.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "14 bodů",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Určení délky úsečky",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Je dána úsečka AB okótovanými body. Sklopením do průmětny určete její skutečnou délku: sestrojte sklopené body (A), (B) a&nbsp;pomocnou úsečku (A)(B) pojmenujte |AB|.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "2 body",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návody i&nbsp;samostatné úlohy jsou součástí desktopové verze MongeCAD od verze 1.4.0. MongeCAD Web je zatím neobsahuje. Počet návodů i&nbsp;úloh budeme dál rozšiřovat.",
+  "pages": [
+   "navody.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD Web — MongeCAD",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "MongeCAD přímo v prohlížeči: Mongeovo promítání a rýsování v rovině bez instalace. Odlehčená verze desktopové aplikace pro deskriptivní geometrii.",
+  "pages": [
+   "aplikace-spustit.html",
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD Web — rýsujte rovnou v&nbsp;prohlížeči",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Mongeovo promítání a&nbsp;rýsování v&nbsp;rovině běží přímo v&nbsp;prohlížeči — v&nbsp;plném rozsahu, včetně těles, rotačních a&nbsp;přímkových ploch, průniků, výplní i&nbsp;3D náhledu. Nic nemusíte instalovat.",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Prostředí i&nbsp;ovládání jsou shodné s&nbsp;desktopovou verzí. Výkresy ve&nbsp;formátu <code>.monge</code> jsou kompatibilní oběma směry, takže je můžete později otevřít také v&nbsp;desktopové verzi aplikace.",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<a class=\"btn-primary\" href=\"aplikace-spustit.html\">Spustit MongeCAD Web</a>",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kompletní Mongeovo promítání a&nbsp;rýsování v&nbsp;rovině",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Průniky objektů a&nbsp;výplně těles",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Otevření i&nbsp;uložení formátu <code>.monge</code>",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "3D náhled scény (pouze ve společném okně)",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Export výkresu do&nbsp;PNG nebo JPG",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bez axonometrie",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bez kótovaného promítání",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bez tutoriálů",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bez samostatných úloh",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bez PDF exportu a&nbsp;tisku",
+  "pages": [
+   "aplikace.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "MongeCAD online",
+  "pages": [
+   "aplikace-spustit.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Spouštím MongeCAD Web",
+  "pages": [
+   "aplikace-spustit.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Načítám aplikaci…",
+  "pages": [
+   "aplikace-spustit.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Changelog — MongeCAD",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Přehled novinek, oprav a úprav v jednotlivých verzích aplikace MongeCAD.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Changelog",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přehled novinek, oprav a&nbsp;drobných úprav v&nbsp;jednotlivých verzích MongeCADu. Kliknutím na verzi zobrazíte podrobnosti.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<span class=\"release-version\"> <strong>Verze 1.4.0</strong> <time datetime=\"2026-11-17\"> - 17. listopadu 2026</time> </span>",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Lokalizace",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD je nyní možné používat v angličtině nebo slovenštině.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Usnadnění",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Nastavení aplikace je nyní přehlednější.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ořezávání přímek po vytvoření v axonometrii nebo Mongeově promítání lze nyní globálně vypnout v nastavení.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Nově lze vložit rovinu i pomocí osových úseků (souřadnicové zadání roviny).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "V axonometrii přibyl sdružený mód pro body, přímky a úsečky. Funkčnost je shodná s kótovaným promítáním.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Veškeré kuželosečky mají teď ve výkresu interaktivní popisek stejně jako ostatní objekty.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Nabídka speciálních znaků pro pojmenování objektů byla rozšířena.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přidána podpora uzávorkování názvů pomocných konstrukcí a indexy se nyní vepisují dovnitř závorek.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Aktualizace",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Aplikace se nově umí aktualizovat sama: při nové verzi stačí v dialogu kliknout na „Aktualizovat a restartovat“ (platí pro instalaci z instalátoru ve Windows a z balíčku .deb v Linuxu).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přidána základní sada návodů pro Mongeovo promítání, kótované promítání, kosoúhlé promítání a kolmou axonometrii.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návody slouží k nauce základních konstrukcí a osvojení si používání programu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Počet návodů bude v budoucnu rozšiřován.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pro každý režim byla přidána sada úloh (celkem přes 120), na jejichž vypracování jsou dovoleny pouze základní nástroje.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program sám rozpozná, zda byl zadaný úkol v úloze splněn. Uživatel má možnost si řešení zobrazit, úlohu však v takovém pokusu nebude dále možno označit za splněnou.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zadání jsou generována náhodně v rámci předem daných pravidel, takže je každá polohová úloha unikátní.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Odměnou za každou vyřešenou úlohu jsou body, kterými si uživatel buduje svůj titul v aplikaci.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Počet úloh bude v budoucnu rozšiřován.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravy",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraven pád aplikace při nešťastném načasování výběru rovnoběžné/kolmé úsečky a resetování konstrukce.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přímky sloužící jako vzor pro rovnoběžné nebo kolmé směry již indikují výběr podobně jako úsečky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přepracována logika speciálního kurzoru, který se na některých strojích nevykresloval správně.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Aktualizovány popisky nástrojů, které zobrazovaly špatnou klávesovou zkratku.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "V kótovaném promítání sdružené konstrukce pro přímky, roviny a úsečky již akceptují výběr bodů ze seznamu objektů (dříve jen kliknutí na výkresu).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "U nástroje \"Přenést vzdálenost\" se již kurzor přichytává k průsečíkům, které leží v horizontálním či vertikálním směru od prvního bodu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Detekce vytvořených mnohoúhelníků přepracována, aby rozpoznala i rozšíření na mnohoúhelník o více vrcholech než byl původní.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pojmenování mnohoúhelníků, jehlanů a kvádrů bylo přepracováno, aby přejmenování vrcholů bylo přehlednější.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Sdílené popisky objektů, překrývají-li se, nově zahrnují i pomocné body a přímky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravena chyba, kdy se horní indexy v názvu bodů v kótovaném promítání zobrazovaly za kótou.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Popisky konstrukcí v PDF exportu jsou nyní konzistentnější s náhledem.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Barvy průměten ve 3D náhledu se po zavření a opětovném otevření již neresetují.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Horní indexy by již neměly zůstávat v nabídce pojmenování objektů z předchozích konstrukcí.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Hlavní menu aplikace si nyní drží rozpracovaný stav při přepínání mezi kartami výkresů a domovskou obrazovkou.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Spuštění vestavěného 3D okna nyní správně centruje výkres (zejména v Axonometrii).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Při převodu výkresu mezi režimy Mongeovo a Kótované promítání se nyní resetují veškeré pomocné konstrukce.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Okno aplikace nyní respektuje světlý/tmavý režim.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Doplnění průmětů přímek v axonometrii již akceptuje jako vzor pro rovnoběžný a kolmý směr i axonometrický průmět jiné přímky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Dokončení přímek se zapnutou kolmostí nebo rovnoběžností nyní nepřeskakuje pojmenování (pokud bylo zapnuto).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "U hyperbol v nárysu je opraveno přichytávání kurzoru a nastavování viditelnosti.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Doplnění průmětu úsečky v Mongeově promítání už nebude duplikovat původní průmět při zapnuté kolmosti nebo rovnoběžnosti.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<span class=\"release-version\"> <strong>Verze 1.3.0</strong> <time datetime=\"2026-07-30\"> - 30. července 2026</time> </span>",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vestavěné 3D okno",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "OpenGL 3D okno se nyní ve výchozím nastavení otevírá uvnitř hlavního okna aplikace.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Při trhání obrazu, nesprávném vykreslení nebo jiných artefaktech lze vestavěné okno vypnout v nastavení a používat původní externí okno.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Objekty ve 3D výkresu nyní reagují na tmavý a světlý režim, aby zůstaly správně viditelné.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vedle voleb pohledů přibylo tlačítko Reset, které vrátí kameru náhledu do výchozí polohy.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přibyla verze aplikace s Mongeovým promítáním a rýsováním v rovině, kterou lze spustit přímo v prohlížeči.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Soubory z webové a desktopové aplikace jsou vzájemně kompatibilní.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "3D náhled je vykreslován pomocí WebGL.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Hlášení chyb",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Po zachycené chybě se zobrazí dialog s celým textem hlášení a možností odeslat jej autorovi.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Odeslání je dobrovolné; bez výslovného souhlasu hlášení neopustí počítač a nikdy neobsahuje obsah výkresu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "K hlášení lze připojit popis situace a kontakt pro doplňující dotaz.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "S aplikací se nyní dodává úplný přehled komponent třetích stran (<code>THIRD-PARTY-NOTICES.md</code>) a znění jejich licencí.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Licenční ujednání upřesňuje bezplatné použití i šíření, komponenty třetích stran a kontrolu aktualizací.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Jádro",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Aplikace byla povýšena na Kotlin 2.2.21 a Compose 1.9.3.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<span class=\"release-version\"> <strong>Verze 1.2.0</strong> <time datetime=\"2026-07-24\"> - 24. července 2026</time> </span>",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Novinky",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přidáno menu pro tisk výkresu",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pro spuštění menu použijte zkratku <kbd>Ctrl</kbd>+<kbd>P</kbd> nebo je vyberte z hlavního panelu programu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Dialog přebírá momentální nastavení velikosti papíru.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přidána funkce PŘÍMKOVÉ PLOCHY",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pro vytvoření zvolte tři řídicí prostorové křivky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Řídicí křivky mohou být přímky, kuželosečky, obecné křivky nebo rovina (jako nevlastní přímka) pro vytvoření konoidu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zvlášť je podporován i kulový konoid (přímka, kulová plocha, rovina).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Podporované typy přímkových ploch",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kuželosečkové válcové plochy.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kuželosečkové konoidy (kruhový, eliptický, parabolický, hyperbolický).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Zborcený hyperboloid.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Hyperbolický paraboloid (sedlo).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Šroubový konoid.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Speciální typy jako plocha Štramberské trúby, Whitneyho deštník, Plückerův a Küpperův konoid nebo Montpellierský oblouk.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ostatní konoidy stupně vyššího než 3 je možné vytvořit pomocí obecné křivky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kulový konoid daný přímkou, řídicí rovinou nebo průmětnou a kulovou plochou.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Všechny přímkové plochy podporují nástroj PRŮNIK OBJEKTŮ.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pomocné přímky v režimu monge už řeší průsečíky i s objekty v druhé průmětně.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kolmá válcová plocha: klik na elipsu v nárysu už neumístí horní podstavu týmž klikem; výběr a umístění jsou opět dva kroky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravena výplň válcových ploch s degenerovaným průmětem podstavy, kde chyběl roh výplně.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraveny prohozené poloosy u osově zarovnaných řídicích elips, které způsobovaly špatný tvar horní podstavy válce a obrysů kužele či válce.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Skrytí os v axo režimu nyní skryje také axo trojúhelník.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Při konstrukci stop rovin, kružnic a elips se nyní kurzor přichytává k horizontálním a vertikálním směrům, je-li pravý kurzor dostatečně blízko.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "V axo režimu se nyní kurzor při konstrukcích přichytává na rovnoběžky s osami v dané průmětně.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Doplnění přímek přes bokorysnou projekci už v povolených případech nevrací chybovou hlášku.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Tlačítko pro doplnění průmětů už reaguje okamžitě.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Soubory <code>.monge</code> mají po instalaci v Linuxu ikonu MongeCAD.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Výběr objektů je plynulejší napříč všemi režimy.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "V rýsování v rovině se nyní správně detekují mnohoúhelníky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravena funkčnost klávesových zkratek po přejmenování objektu v postranním menu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Nákresna",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přidány vrcholy axonometrického trojúhelníku. Jsou zobrazeny jako needitovatelné body X, Y, Z.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "3D okno",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "OpenGL čárkované části jsou tenčí a mají hustší vzor se stálou délkou při zoomování kamery.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vypsané objekty v pravém postranním seznamu nyní jdou rozkliknout, obsahují-li více částí.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Editace objektů má nyní přehlednější menu, které je vizuálně sjednoceno napříč všemi objekty.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Horní panel je nyní přehlednější.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<span class=\"release-version\"> <strong>Verze 1.1.1</strong> <time datetime=\"2026-07-11\"> - 11. července 2026</time> </span>",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraveno vykreslování křivek v OpenGL s jinými objekty ve scéně.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravena chyba, kdy příležitostně doplnění druhého průmětu vzalo špatný vzor.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravena ikona u <code>.monge</code> souborů na linuxu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraveno otevírání většího počtu souborů naráz.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "<span class=\"release-version\"> <strong>Verze 1.1.0</strong> <time datetime=\"2026-07-8\"> - 8. července 2026</time> </span>",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přidán nový nástroj ŠROUBOVICE.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přidán changelog.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Doplnění průmětu objektů přemapováno na mezerník.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Kótu bodu lze změnit nebo přidat v editačním menu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Upravena logika fillu průniku rotačních ploch.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraveno přejmenování objektů při vypnutém pojmenování.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraven a sjednocen postup zadávání a pojmenování jednoduchých objektů (přímky, stopy, body).",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravena funkčnost klávesových zkratek.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Označení objektů pro dané konstrukce nyní akceptuje označení z listu objektů.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraveno zobrazování některých ikon na Windows.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vrcholy mnohostěnů a mnohoúhelníků se vypisují v listu objektů jako podmnožina objektu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Linux instalace si již také přivlastní <code>.monge</code> jako spustitelný soubor.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Drobné úpravy",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Drobné úpravy uživatelského rozhraní.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přemapování několika klávesových zkratek.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opraven popisek verze v hlavním menu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Licence — MongeCAD",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "attr",
+  "key": "Licenční podmínky MongeCADu a přehled licencí knihoven, písem a ikon, které aplikace používá.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD je <strong>bezplatný software</strong>. Můžete ho zdarma používat i dále šířit — pro osobní potřebu, ve škole i při výuce. Tato stránka shrnuje podmínky použití a uvádí licence knihoven, písem a ikon, na kterých MongeCAD stojí.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Co smíte",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Používat zdarma",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Osobně, ve škole, při výuce i doučování. Bez registrace, bez časového omezení, bez poplatků.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Dále šířit",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Instalátor smíte kopírovat a předávat dál — v nezměněné podobě, včetně licenčních souborů.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Nakládat s výkresy",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vše, co v MongeCADu vytvoříte, je vaše. Výkresy i exporty můžete volně používat a sdílet.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Co nesmíte",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Prodávat aplikaci",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD nesmí být prodáván jako samostatný produkt ani vydáván za dílo někoho jiného.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Upravovat a vydávat znovu",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bez souhlasu autora nelze aplikaci upravovat ani šířit upravené verze. Netýká se komponent třetích stran, které mají vlastní licence, ani práv daných zákonem.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Úplné znění licenčního ujednání",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Závazné znění je v souboru <a href=\"https://github.com/Munfajra/MongeCAD-releases/blob/main/LICENSE\" target=\"_blank\" rel=\"noopener\">LICENSE</a> a je také součástí každé instalace. Níže je jeho shrnutí po bodech.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "1. Bezplatné použití",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program je poskytován zdarma pro osobní, školní, výukové i nekomerční účely.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "2. Bezplatné šíření",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program lze bezplatně kopírovat a předávat dál, pokud:",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "je šířen v nezměněné podobě včetně licenčních souborů,",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "zůstane zachováno označení autora, název a informace o verzi,",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "není vydáván za dílo jiné osoby,",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "není prodáván jako samostatný produkt.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "3. Úpravy a zpětný překlad",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Bez souhlasu autora nelze Program upravovat, dekompilovat ani z něj vytvářet odvozené verze. Toto omezení se nevztahuje na komponenty třetích stran (ty se řídí vlastními licencemi) ani na jednání dovolené zákonem — zejména na zpětný překlad kvůli interoperabilitě podle § 66 odst. 1 písm. e) autorského zákona.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "4. Autorská práva a název",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program je chráněn autorským právem. Název MongeCAD, logo a další identifikační prvky nesmí být použity způsobem vyvolávajícím dojem oficiální podpory nebo spolupráce, pokud neexistuje.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "5. Komponenty třetích stran",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Licence knihoven, písem a ikon uvedených níže mají v rozsahu, v jakém se na danou komponentu vztahují, přednost před tímto ujednáním.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "6. Kontrola aktualizací",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Desktopová aplikace po spuštění stahuje soubor <code>version.json</code> z tohoto webu, aby zjistila, zda existuje novější verze. Přenáší se přitom pouze IP adresa zařízení a označení verze; žádné údaje o uživateli ani obsah výkresů se neodesílají. Aplikace neobsahuje analytické ani telemetrické funkce a data ukládá výhradně na vaše zařízení.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "7.–8. Záruky a odpovědnost",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program je poskytován „tak, jak je“, bez záruky. Autor neodpovídá za škody vzniklé jeho používáním v rozsahu, který připouští zákon; odpovědnost za újmu způsobenou úmyslně nebo z hrubé nedbalosti tím není dotčena. Důležité výsledky si prosím vždy ověřte.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Knihovny, písma a ikony",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD by nevznikl bez práce ostatních. Úplné přehledy komponent a znění jejich licencí: <a href=\"https://github.com/Munfajra/MongeCAD-releases/blob/main/THIRD-PARTY-NOTICES.md\" target=\"_blank\" rel=\"noopener\">desktopová verze</a>, <a href=\"https://github.com/Munfajra/mongecad-web/blob/main/THIRD-PARTY-NOTICES.md\" target=\"_blank\" rel=\"noopener\">webová verze</a>.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vykreslování a rozhraní",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Compose Multiplatform, Kotlin, kotlinx, Skiko",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "JetBrains s.r.o. — Apache License 2.0",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Skia",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© 2011 Google Inc. — BSD 3-Clause",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "LWJGL",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "(3D okno desktopové verze) — BSD 3-Clause",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Dear ImGui, imgui-java",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Omar Cornut, SpaiR — MIT / Apache License 2.0",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Výpočty, soubory a export",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "JOML",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "3D matematika — MIT",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "EJML",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Peter Abeles, práce s maticemi — Apache License 2.0",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "exp4j",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Frank Asseg, vyhodnocování výrazů — Apache License 2.0",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Apache PDFBox",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "export do PDF — Apache License 2.0",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "FileKit, JNA, dbus-java, SLF4J",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MIT / Apache License 2.0",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Písma",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "DejaVu Sans",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© 2003 Bitstream, Inc. — Bitstream Vera Fonts License",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Latin Modern",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "GUST e-foundry — GUST Font License (LPPL 1.3c)",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "STIX Two",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "The STIX Fonts Project — SIL Open Font License 1.1",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Noto Sans",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "The Noto Project Authors — SIL Open Font License 1.1",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ikony",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Tabler Icons",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Paweł Kuna — MIT",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Lucide Icons",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Lucide Icons and Contributors — ISC",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Phosphor Icons",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Phosphor Icons — MIT",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Google Material Symbols",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Google LLC — Apache License 2.0",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Běhové prostředí",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Eclipse Temurin / OpenJDK 21",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "GNU GPL v2 s výjimkou Classpath Exception. Zdrojový kód: <a href=\"https://github.com/adoptium/temurin21-binaries\" target=\"_blank\" rel=\"noopener\">adoptium/temurin21-binaries</a>. Licence jsou součástí instalace ve složce <code>lib/runtime/legal/</code>.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Instalátory",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Inno Setup",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "© Jordan Russell, <a href=\"https://jrsoftware.org/isinfo.php\" target=\"_blank\" rel=\"noopener\">jrsoftware.org</a> — instalátor pro Windows",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "WiX Toolset",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "balíček MSI (přes jpackage) — MS-RL",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Máte dotaz?",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Pokud si nejste jistí, zda vaše použití MongeCADu podmínky splňuje, nebo jste v přehledu licencí našli chybu, napište na <a href=\"mailto:supportmongecad@gmail.com\">supportmongecad@gmail.com</a>.",
+  "pages": [
+   "licence.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Podpořit — MongeCAD",
+  "pages": [
+   "podporit.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Stránka se přesunula",
+  "pages": [
+   "podporit.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Obsah najdete v&nbsp;sekci <a href=\"o-programu.html#podporit\">O&nbsp;programu → Jak můžete pomoct</a>.",
+  "pages": [
+   "podporit.html"
+  ]
+ }
+]

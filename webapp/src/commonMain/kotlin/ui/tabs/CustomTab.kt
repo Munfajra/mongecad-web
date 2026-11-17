@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
+import i18n.tr
+import i18n.trWords
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -157,7 +159,7 @@ fun CustomTabBar(
 
                 val displayName = when (tab) {
                     is StartTab -> "Start"
-                    is DrawingTab -> tab.state.displayName
+                    is DrawingTab -> tab.state.displayName.let { n -> tr(n).takeIf { it != n } ?: trWords(n) }
                 }
                 val width = when (tab){
                     is DrawingTab -> tabWidth*tabUi

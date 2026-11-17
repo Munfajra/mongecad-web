@@ -1,5 +1,6 @@
 package ui.mongeui.toolbar.rightDescriptionBar
 
+import ui.planeUI.toolbar.rightDescriptionBar.planePolygonEdit
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -9,7 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollbarAdapter
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -51,6 +52,7 @@ fun SelectionInfo(state: MongeState) {
                         } else if (!state.selectedCone.isNotEmpty()
                             && !state.selectedCylinder.isNotEmpty()
                             && !state.selectedPolygons.isNotEmpty()
+                            && state.selectedPlanePolygons2D.isEmpty()
                             && !state.selectedSegmentSolids3D.isNotEmpty()
                             && !state.selectedSpheres3D.isNotEmpty()
                             && state.selectedSolidOfRevolutionId == null
@@ -85,6 +87,8 @@ fun SelectionInfo(state: MongeState) {
 
 
                         polygonEdit(state)
+                        // pomocné mnohoúhelníky (z pomocných úseček) – stejná editace jako v režimu Rovina
+                        planePolygonEdit(state)
                         val hasSelection = hasSelection(state)
                         if (!hasSelection) {
                             InspectorEmptyState(state)
@@ -273,6 +277,7 @@ fun hasSelection(state: MongeState): Boolean {
     state.selectedIntersectionGroupId != null ||
     state.selectedRuledSurfaceId != null ||
     state.selectedAOSegIds.isNotEmpty()||
+    state.selectedAOLineIds.isNotEmpty()||
     state.selectedArcsAxoOverlay.isNotEmpty()||
             state.selectedAOPointIds.isNotEmpty() ||
             state.selectedAidPointIds.isNotEmpty() ||

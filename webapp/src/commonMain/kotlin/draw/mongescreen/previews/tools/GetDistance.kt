@@ -107,8 +107,11 @@ fun DrawScope.getDistancePointCircle(
             }
         }
 
-        val endLogical = centerLogical + direction * baseLength
-        val radiusPx = baseLength * state.scale
+        // Bod se umístí ve NABRANÉ vzdálenosti, ne ve vzdálenosti kurzoru (s kolmostí se kurzor přichytává
+        // i k bodům uvnitř kružnice a určuje jen směr) – náhled musí ukazovat skutečný výsledek.
+        val radius = state.pendingDistance ?: baseLength
+        val endLogical = centerLogical + direction * radius
+        val radiusPx = radius * state.scale
 
         val centerScreen = centerLogical.toScreenOld(state.scale, state.canvasOffset)
         val endScreen = endLogical.toScreenOld(state.scale, state.canvasOffset)

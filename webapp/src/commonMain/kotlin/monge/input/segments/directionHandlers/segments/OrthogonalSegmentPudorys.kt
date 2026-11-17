@@ -51,8 +51,8 @@ fun handleOrthogonalSegmentPudorys(
         }
 
         "segment_orthogonal_first_point_pudorys" -> {
-            val A = state.pendingLinePointPudorys!!
-            val dir = state.pendingDirection!!
+            val A = state.pendingLinePointPudorys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirection ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             if (length < 1e-6f) return println("❌ Nulový směr")
 
@@ -70,15 +70,15 @@ fun handleOrthogonalSegmentPudorys(
         }
 
         "segment_orthogonal_second_point_pudorys" -> {
-            val A = state.pendingLinePointPudorys!!
-            val dir = state.pendingDirection!!
+            val A = state.pendingLinePointPudorys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirection ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             val unitDir = Offset(dir.x / length, dir.y / length)
             val raw = Offset(logical.x, logical.y)
             val proj = A + unitDir * (unitDir.dotProduct(raw - A))
             val end =
                 Point3DPudorys(proj.x, proj.y, name = "", isSegmentEndpoint = true, creationIndex = allocIndex(state))
-            val start = state.segmentStartPudorys!!
+            val start = state.segmentStartPudorys ?: run { resetStavu(state); return }
             if (state.projekcnityp== ProjectionType.SINGLE) {
                 val style = state.currentLineStyleSettings
 
@@ -168,8 +168,8 @@ fun handleOrthogonalAssociatedSegmentFromPudorys(
 
         "segment_orthogonal_first_point_pudorys_narys" -> {
 
-            val A = state.pendingLinePointPudorys!!
-            val dir = state.pendingDirection!!
+            val A = state.pendingLinePointPudorys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirection ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             if (length < 1e-6f) return println("❌ Nulový směr")
 
@@ -189,8 +189,8 @@ fun handleOrthogonalAssociatedSegmentFromPudorys(
         }
 
         "pudorys_segment_associated_B_pudorys_start_orthogonal" -> {
-            val A = state.pendingLinePointPudorys!!
-            val dir = state.pendingDirection!!
+            val A = state.pendingLinePointPudorys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirection ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             val unitDir = Offset(dir.x / length, dir.y / length)
             val raw = Offset(logical.x, logical.y)

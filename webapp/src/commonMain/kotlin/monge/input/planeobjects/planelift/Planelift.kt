@@ -1,6 +1,7 @@
 package monge.input.planeobjects.planelift
 
 import monge.input.segments.addSegment3DPlain
+import i18n.tr
 import geometry.liftBokorysToPlane
 import geometry.liftNarysToPlane
 import geometry.liftPudorysToPlane
@@ -104,10 +105,89 @@ fun finalizePendingConicLiftWithPlane(state: MongeState, plane: Plane3D): Boolea
     return true
 }
 
+private enum class LiftSourceProjection { PUDORYS, NARYS, BOKORYS, AXO }
+
+/**
+ * Vrátí průmět objektu, který bude [decideObjectForLift] skutečně zpracovávat jako první.
+ * Zdroj se zjišťuje z konkrétního výběru, nikoli z aktuálního [MongeState.mongeMode].
+ */
+private fun selectedLiftSource(state: MongeState): LiftSourceProjection? = when {
+    state.selectedPointsPudorys.isNotEmpty() -> LiftSourceProjection.PUDORYS
+    state.selectedPointsNarys.isNotEmpty() -> LiftSourceProjection.NARYS
+    state.selectedLinesPudorys.isNotEmpty() -> LiftSourceProjection.PUDORYS
+    state.selectedLinesNarys.isNotEmpty() -> LiftSourceProjection.NARYS
+    state.selectedSegmentsPudorys.isNotEmpty() -> LiftSourceProjection.PUDORYS
+    state.selectedSegmentsNarys.isNotEmpty() -> LiftSourceProjection.NARYS
+    state.selectedPointsBokorys.isNotEmpty() -> LiftSourceProjection.BOKORYS
+    state.selectedPointsAxo.isNotEmpty() -> LiftSourceProjection.AXO
+    state.selectedLinesBokorys.isNotEmpty() -> LiftSourceProjection.BOKORYS
+    state.selectedLinesAxo.isNotEmpty() -> LiftSourceProjection.AXO
+    state.selectedSegmentsBokorys.isNotEmpty() -> LiftSourceProjection.BOKORYS
+    state.selectedSegmentsAxo.isNotEmpty() -> LiftSourceProjection.AXO
+    state.selectedConicsPudorys.isNotEmpty() -> LiftSourceProjection.PUDORYS
+    state.selectedConicsNarys.isNotEmpty() -> LiftSourceProjection.NARYS
+    state.selectedConicsBokorys.isNotEmpty() -> LiftSourceProjection.BOKORYS
+    state.selectedConicsAxo.isNotEmpty() -> LiftSourceProjection.AXO
+    else -> null
+}
+
+private fun clearLiftSourceSelection(state: MongeState, source: LiftSourceProjection) {
+    when (source) {
+        LiftSourceProjection.PUDORYS -> {
+            state.selectedPointsPudorys.clear()
+            state.selectedLinesPudorys.clear()
+            state.selectedSegmentsPudorys.clear()
+            state.selectedConicsPudorys.clear()
+        }
+        LiftSourceProjection.NARYS -> {
+            state.selectedPointsNarys.clear()
+            state.selectedLinesNarys.clear()
+            state.selectedSegmentsNarys.clear()
+            state.selectedConicsNarys.clear()
+        }
+        LiftSourceProjection.BOKORYS -> {
+            state.selectedPointsBokorys.clear()
+            state.selectedLinesBokorys.clear()
+            state.selectedSegmentsBokorys.clear()
+            state.selectedConicsBokorys.clear()
+        }
+        LiftSourceProjection.AXO -> Unit
+    }
+}
+
+/**
+ * Průmět určuje dvě souřadnice a třetí dopočítává z rovnice roviny. Pokud je její koeficient
+ * nulový, je zdrojový průmět pro lift nejednoznačný. Kontrola proto patří až sem, po výběru
+ * objektu; samotný výběr roviny nesmí záviset na tom, který pohled byl právě aktivní.
+ */
+private fun isSelectedLiftSourceSolvable(state: MongeState, eq: PlaneEquation): Boolean {
+    val source = selectedLiftSource(state) ?: return true
+    val missingCoordinateCoefficient = when (source) {
+        LiftSourceProjection.PUDORYS -> eq.c // z se dopočítává z půdorysu
+        LiftSourceProjection.NARYS -> eq.b   // y se dopočítává z nárysu
+        LiftSourceProjection.BOKORYS -> eq.a // x se dopočítává z bokorysu
+        LiftSourceProjection.AXO -> return true
+    }
+    if (kotlin.math.abs(missingCoordinateCoefficient) >= 1e-7f) return true
+
+    val sourceName = when (source) {
+        LiftSourceProjection.PUDORYS -> tr("půdorysu")
+        LiftSourceProjection.NARYS -> tr("nárysu")
+        LiftSourceProjection.BOKORYS -> "bokorysu"
+        LiftSourceProjection.AXO -> "axonometrii"
+    }
+    val message = tr("Z {0} nelze objekt do této roviny jednoznačně doplnit. Vyber jeho jiný průmět.", sourceName)
+    clearLiftSourceSelection(state, source)
+    state.triggerRedraw++
+    println("⚠️ $message")
+    return false
+}
+
 fun decideObjectForLift (state: MongeState) {
     if (state.projectionPhase == "ready_planelift" && state.drawobjects == Mongeobjects.PLANE_LIFT) {
         val plane = state.selectedPlaneForCircle ?: return
         val eq = plane.equation ?: return
+        if (!isSelectedLiftSourceSolvable(state, eq)) return
         val pointp = state.selectedPointsPudorys.singleOrNull()
         if (pointp != null) {
             PudorysPointLift(state, eq, pointp)
@@ -461,7 +541,8 @@ fun PudorysLineLift(state: MongeState, eq: PlaneEquation, line: Line3DProjection
         name = line.name?.removeSuffix("\u2081") ?: "",
         color = line.color,
         strokeWidth = line.strokeWidth,
-        lineStyle = line.lineStyle, creationIndex = allocIndex(state)
+        lineStyle = line.lineStyle, creationIndex = allocIndex(state),
+        superscript = line.localSuperscript
     )
 
     val show = liftShow("pudorys", isMongeLift(state))
@@ -507,7 +588,8 @@ fun NarysLineLift(state: MongeState, eq: PlaneEquation, line: Line3DProjectionNa
         line.name?.removeSuffix("\u2082") ?: "",
         color = line.color,
         strokeWidth = line.strokeWidth,
-        lineStyle = line.lineStyle, creationIndex = allocIndex(state)
+        lineStyle = line.lineStyle, creationIndex = allocIndex(state),
+        superscript = line.localSuperscript
     )
 
     val show = liftShow("narys", isMongeLift(state))

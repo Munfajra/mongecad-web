@@ -5,7 +5,7 @@ import utils.replaceAll
 import ui.components.MiniInputField
 import dialogs.nameInput.parseKota
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -156,7 +156,8 @@ fun EditableParentSegmentInfo(
             onApply = { applyName() },
             state = state,
             ui = ui,
-            inputWidth = ui.dp(58f)
+            inputWidth = ui.dp(58f),
+            showParenthesesButton = true
         )
 
         MongeDivider()
@@ -361,7 +362,8 @@ fun EditableSegmentProjectionInfo(
             onApply = { apply() },
             state = state,
             ui = ui,
-            inputWidth = ui.dp(60f)
+            inputWidth = ui.dp(60f),
+            showParenthesesButton = true
         )
 
         MongeDivider()
@@ -644,7 +646,8 @@ fun EditableHelpSegmentInfo(
             onValueChange = { pendingName = it },
             canApply = canApply,
             onApply = { apply() },
-            state = state
+            state = state,
+            showParenthesesButton = true
         )
 
         MongeDivider()
@@ -1021,6 +1024,7 @@ fun deleteHelpSegment2D(state: MongeState,selectedSegmentRaw: HelpSegments){
         is HelpSegmentNarys -> {
             // odeber výběr
             state.selectedSegmentsNarys.remove(seg)
+            monge.input.segments.removePlanePolygonsContainingSegments(state, setOf(seg.id))
             // smaž segment
             state.helpSegmentsNarys.removeAll { it.id == seg.id }
         }

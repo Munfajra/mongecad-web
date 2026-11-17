@@ -14,6 +14,67 @@ import kotlin.math.abs
 
 private const val POINT_EPS = 1e-4f
 
+/**
+ * Vrcholy prostorových úseček, které mají splynout, se často liší o zaokrouhlovací chybu (body dopočtené z průmětů,
+ * přichycení k průsečíkům). Do této vzdálenosti (interní jednotky, tj. 0,005 cm) se považují za jeden vrchol.
+ */
+private const val VERTEX_MERGE_TOL = 0.05f
+
+/** Tolerance rovinnosti mnohoúhelníku (interní jednotky). */
+private const val PLANARITY_TOL = 0.05f
+
+/**
+ * Klíče vrcholů pro jedno vyhodnocení: každý koncový bod úsečky dostane klíč prvního (nejstaršího) bodu ve vzdálenosti
+ * [VERTEX_MERGE_TOL]. Shlukuje se přes všechny úsečky výkresu, takže klíče jsou shodné ve všech dílčích grafech.
+ */
+private val vertexKeyOverrides = utils.IdentityHashMap<Point3D, VertexKey>()
+
+/**
+ * Existující prostorový bod (např. zadaný či dříve vytvořený A, B…) ve vrcholu [point]. Úsečky si koncové body
+ * kopírují, ale mnohoúhelník i těleso mají jako vrchol odkazovat na tento bod – jen tak nesou jeho název a editace
+ * vrcholů přejmenuje i původní body.
+ */
+private fun sharedPointNear(state: MongeState, point: Point3D): Point3D? {
+    fun near(it: Point3D) =
+        abs(it.x - point.x) <= VERTEX_MERGE_TOL && abs(it.y - point.y) <= VERTEX_MERGE_TOL && abs(it.z - point.z) <= VERTEX_MERGE_TOL
+    val candidates = state.sharedPoints3D.filter(::near)
+    if (candidates.isEmpty()) return null
+    // Sdružená úsečka si koncové body ukládá jako NOVÉ bezejmenné prostorové body (s průměty-koncovými body).
+    // Přednost má skutečný bod: není koncovým bodem žádné úsečky a má viditelný průmět, případně aspoň název.
+    val segmentEndpointIds = state.segments3D.flatMapTo(HashSet()) { listOf(it.start.id, it.end.id) }
+    fun hasVisibleProjection(p: Point3D) =
+        state.pointsPudorys.any { it.parent?.id == p.id && !it.isSegmentEndpoint } ||
+            state.pointsNarys.any { it.parent?.id == p.id && !it.isSegmentEndpoint }
+    return candidates.firstOrNull { it.id !in segmentEndpointIds && hasVisibleProjection(it) }
+        ?: candidates.firstOrNull { it.name.isNotBlank() }
+        ?: candidates.firstOrNull { it.id == point.id }
+        ?: candidates.first()
+}
+
+/** Průmět vrcholu pro seznamy průmětů mnohoúhelníku – přednost má viditelný průmět (A₁), ne skrytý koncový bod. */
+private fun vertexProjectionIdPudorys(state: MongeState, pointId: String): String? =
+    (state.pointsPudorys.firstOrNull { it.parent?.id == pointId && !it.isSegmentEndpoint }
+        ?: state.pointsPudorys.firstOrNull { it.parent?.id == pointId })?.id
+
+private fun vertexProjectionIdNarys(state: MongeState, pointId: String): String? =
+    (state.pointsNarys.firstOrNull { it.parent?.id == pointId && !it.isSegmentEndpoint }
+        ?: state.pointsNarys.firstOrNull { it.parent?.id == pointId })?.id
+
+private fun Point3D.sharedVertexId(state: MongeState): String = sharedPointNear(state, this)?.id ?: id
+
+private fun prepareVertexKeys(state: MongeState) {
+    vertexKeyOverrides.clear()
+    val representatives = ArrayList<Point3D>()
+    fun near(a: Point3D, b: Point3D) =
+        abs(a.x - b.x) <= VERTEX_MERGE_TOL && abs(a.y - b.y) <= VERTEX_MERGE_TOL && abs(a.z - b.z) <= VERTEX_MERGE_TOL
+    state.segments3D.forEach { segment ->
+        for (point in listOf(segment.start, segment.end)) {
+            val representative = representatives.firstOrNull { near(it, point) } ?: point.also { representatives += it }
+            vertexKeyOverrides[point] = representative.rawVertexKey()
+        }
+    }
+}
+
 fun addSegment3DAndDetectSolids(state: MongeState, segment: Segment3D) {
     state.segments3D.add(segment)
     val solid = detectSegmentSolidAfterAdd(state, segment)
@@ -55,12 +116,16 @@ fun refreshSegmentSolidPolygonIds(state: MongeState) {
 }
 
 fun detectSegmentSolidAfterAdd(state: MongeState, addedSegment: Segment3D): SegmentSolid3D? {
+    prepareVertexKeys(state)
     val component = connectedSegmentComponent(state.segments3D, addedSegment)
     if (component.size < 6) return null
 
     val candidate = findSegmentSolidCandidate(state, component, addedSegment.id) ?: return null
     val expandedSegmentIds = expandedSolidSegmentIds(component, candidate)
+    // Vrcholy tělesa = existující (pojmenované) body ve vrcholech, ne bezejmenné koncové body úseček – stejně jako
+    // u mnohoúhelníků; jinak by těleso nemělo vrcholy A, B, … a jejich názvy by se k němu nepřidružily.
     val solid = candidate.solid.copy(segmentIds3D = expandedSegmentIds)
+        .withSharedVertices(state, candidate.pointsByKey.values)
     if (state.segmentSolids3D.any { it.segmentIds3D.toSet() == solid.segmentIds3D.toSet() }) return null
 
     removeOverlappingSegmentSolids(state, solid.segmentIds3D.toSet())
@@ -79,6 +144,8 @@ fun detectSegmentSolidAfterAdd(state: MongeState, addedSegment: Segment3D): Segm
     )
     state.segmentSolids3D.add(stored)
     promoteSegmentEndpointVertices(state, stored)
+    // axonometrie: všechny průměty hran a vrcholů (nárys / bokorys pro přepínač průmětů a převod do MP)
+    monge.input.solids.ensureAxoSolidProjections(state, stored)
     ensureSegmentSolidFacePolygons(state, candidate.copy(solid = stored))
     refreshSegmentSolidPolygonIds(state)
     applySegmentSolidHiddenLines(state, stored)
@@ -141,7 +208,7 @@ private fun ensureSegmentSolidFacePolygons(state: MongeState, candidate: SolidCa
         val faceEdgePairs = face.edges.map { edge -> unorderedPair(edge.a, edge.b) }.toSet()
         if (faceEdgePairs in existingFaceEdgePairSets) continue
 
-        val vertexPointIds = face.vertices.mapNotNull { key -> candidate.pointsByKey[key]?.id }
+        val vertexPointIds = face.vertices.mapNotNull { key -> candidate.pointsByKey[key]?.sharedVertexId(state) }
         if (vertexPointIds.size != face.vertices.size) continue
 
         val segmentIds = face.segmentIds
@@ -164,12 +231,8 @@ private fun ensureSegmentSolidFacePolygons(state: MongeState, candidate: SolidCa
             color = color,
             width = width,
             style = style ?: state.currentLineStyleSettings.style,
-            vertexPointIdsPudorys = vertexPointIds.mapNotNull { pointId ->
-                state.pointsPudorys.firstOrNull { it.parent?.id == pointId }?.id
-            },
-            vertexPointIdsNarys = vertexPointIds.mapNotNull { pointId ->
-                state.pointsNarys.firstOrNull { it.parent?.id == pointId }?.id
-            },
+            vertexPointIdsPudorys = vertexPointIds.mapNotNull { pointId -> vertexProjectionIdPudorys(state, pointId) },
+            vertexPointIdsNarys = vertexPointIds.mapNotNull { pointId -> vertexProjectionIdNarys(state, pointId) },
             segmentIdsPudorys = segmentIds.mapNotNull { segmentId ->
                 state.segmentsPudorys.firstOrNull { it.parent?.id == segmentId || it.parentId == segmentId }?.id
             },
@@ -204,20 +267,18 @@ fun detectSegmentPolygonAfterAdd(
     allowedSegmentIds: Set<String>? = null,
     updateConsInfo: Boolean = true
 ): RegularPolygon3D? {
+    prepareVertexKeys(state)
     val component = connectedSegmentComponent(state.segments3D, addedSegment)
         .filter { allowedSegmentIds == null || it.id in allowedSegmentIds }
     if (component.size < 3) return null
 
     val graph = buildSegmentGraph(component)
-    val cycle = findCycleClosedByAddedSegment(graph, addedSegment.id) ?: return null
-    if (!isPlanarSimplePolygon(cycle, graph)) return null
+    val (cycle, absorbedPolygonIds) = chooseOuterPolygonCycle(state, graph, addedSegment.id) ?: return null
 
     val segmentIds = cycle.map { it.segmentId }
-    val segmentSet = segmentIds.toSet()
-    if (state.polygons3D.any { it.segmentIds3D.toSet() == segmentSet }) return null
 
     val vertexKeys = cycle.map { it.a }
-    val vertexPointIds = vertexKeys.map { graph.pointsByKey.getValue(it).id }
+    val vertexPointIds = vertexKeys.map { graph.pointsByKey.getValue(it).sharedVertexId(state) }
     val color = segmentIds
         .firstNotNullOfOrNull { id -> state.segments3D.firstOrNull { it.id == id }?.color }
         ?: addedSegment.color
@@ -237,12 +298,8 @@ fun detectSegmentPolygonAfterAdd(
         color = color,
         width = width,
         style = style,
-        vertexPointIdsPudorys = vertexPointIds.mapNotNull { pointId ->
-            state.pointsPudorys.firstOrNull { it.parent?.id == pointId }?.id
-        },
-        vertexPointIdsNarys = vertexPointIds.mapNotNull { pointId ->
-            state.pointsNarys.firstOrNull { it.parent?.id == pointId }?.id
-        },
+        vertexPointIdsPudorys = vertexPointIds.mapNotNull { pointId -> vertexProjectionIdPudorys(state, pointId) },
+        vertexPointIdsNarys = vertexPointIds.mapNotNull { pointId -> vertexProjectionIdNarys(state, pointId) },
         segmentIdsPudorys = segmentIds.mapNotNull { segmentId ->
             state.segmentsPudorys.firstOrNull { it.parent?.id == segmentId || it.parentId == segmentId }?.id
         },
@@ -255,6 +312,11 @@ fun detectSegmentPolygonAfterAdd(
         creationIndex = allocIndex(state)
     )
 
+    if (absorbedPolygonIds.isNotEmpty()) {
+        state.polygons3D.removeAll { it.id in absorbedPolygonIds }
+        state.selectedPolygons.removeAll { it.id in absorbedPolygonIds }
+        if (state.selectedPolygon?.id in absorbedPolygonIds) state.selectedPolygon = null
+    }
     state.polygons3D.add(polygon)
     promoteSegmentEndpointVertices(state, polygon)
     refreshSegmentSolidPolygonIds(state)
@@ -279,8 +341,47 @@ fun detectSegmentPolygonAfterAdd(
  * (bez příznaku segmentendpoint, který blokuje labely).
  */
 fun promoteSolidAndPolygonVertices(state: MongeState) {
+    relinkPolygonVerticesToSharedPoints(state)
+    relinkSolidVerticesToSharedPoints(state)
     state.segmentSolids3D.forEach { promoteSegmentEndpointVertices(state, it) }
     state.polygons3D.forEach { promoteSegmentEndpointVertices(state, it) }
+}
+
+/** Převáže vrcholy tělesa (koncové body úseček z [points] nebo sdílené body) na existující body ve vrcholech. */
+private fun SegmentSolid3D.withSharedVertices(state: MongeState, points: Collection<Point3D>): SegmentSolid3D {
+    val byId = state.sharedPoints3D.associateBy { it.id } + points.associateBy { it.id }
+    fun relink(id: String) = byId[id]?.sharedVertexId(state) ?: id
+    val vertices = vertexPointIds.map(::relink)
+    val base = baseVertexPointIds.map(::relink)
+    val apex = apexPointId?.let(::relink)
+    return if (vertices == vertexPointIds && base == baseVertexPointIds && apex == apexPointId) this
+    else copy(vertexPointIds = vertices, baseVertexPointIds = base, apexPointId = apex)
+}
+
+/** Starší tělesa (a tělesa po Zpět / načtení) odkazovala na bezejmenné koncové body úseček – převázání jako u polygonů. */
+private fun relinkSolidVerticesToSharedPoints(state: MongeState) {
+    if (state.segmentSolids3D.isEmpty()) return
+    val endpoints = state.segments3D.flatMap { listOf(it.start, it.end) }
+    state.segmentSolids3D.replaceAll { it.withSharedVertices(state, endpoints) }
+    state.selectedSegmentSolids3D.replaceAll { selected ->
+        state.segmentSolids3D.firstOrNull { it.id == selected.id } ?: selected
+    }
+}
+
+/** Starší mnohoúhelníky odkazovaly na bezejmenné koncové body úseček – převázání na existující body ve vrcholech. */
+private fun relinkPolygonVerticesToSharedPoints(state: MongeState) {
+    if (state.polygons3D.isEmpty()) return
+    val endpointsById = state.segments3D.flatMap { listOf(it.start, it.end) }.associateBy { it.id }
+    val sharedById = state.sharedPoints3D.associateBy { it.id }
+    state.polygons3D.replaceAll { polygon ->
+        val relinked = polygon.vertexPointIds.map { id -> (endpointsById[id] ?: sharedById[id])?.sharedVertexId(state) ?: id }
+        if (relinked == polygon.vertexPointIds) polygon
+        else polygon.copy(
+            vertexPointIds = relinked,
+            vertexPointIdsPudorys = relinked.mapNotNull { pointId -> vertexProjectionIdPudorys(state, pointId) },
+            vertexPointIdsNarys = relinked.mapNotNull { pointId -> vertexProjectionIdNarys(state, pointId) },
+        )
+    }
 }
 
 private fun promoteSegmentEndpointVertices(state: MongeState, solid: SegmentSolid3D) =
@@ -296,6 +397,7 @@ private fun promoteSegmentEndpointVertices(
 ) {
     val segById = state.segments3D.associateBy { it.id }
     val segments = segmentIds3D.mapNotNull { segById[it] }
+    var labelsChanged = false
 
     fun matchEnd(ends: List<Point3D>, px: Float, py: Float, coords: (Point3D) -> Pair<Float, Float>): Point3D? =
         ends.firstOrNull { v ->
@@ -308,24 +410,71 @@ private fun promoteSegmentEndpointVertices(
 
         state.segmentsPudorys.filter { it.parentId == seg.id || it.parent?.id == seg.id }.forEach { s2 ->
             listOf(s2.start, s2.end).forEach { p ->
-                p.isSegmentEndpoint = false
-                if (p.parent == null) p.parent = matchEnd(ends, p.x, p.y) { it.x to it.y }
+                val shared = matchEnd(ends, p.x, p.y) { it.x to it.y }?.let { sharedPointNear(state, it) }
+                if (shared != null && state.pointsPudorys.any { it.parent?.id == shared.id && !it.isSegmentEndpoint }) {
+                    if (p.parent !== shared || !p.isSegmentEndpoint) {
+                        p.parent = shared
+                        p.isSegmentEndpoint = true
+                        labelsChanged = true
+                    }
+                    return@forEach
+                }
+                if (p.isSegmentEndpoint) {
+                    p.isSegmentEndpoint = false
+                    labelsChanged = true
+                }
+                if (p.parent == null) {
+                    matchEnd(ends, p.x, p.y) { it.x to it.y }?.let { parent ->
+                        p.parent = parent
+                        labelsChanged = true
+                    }
+                }
             }
         }
         state.segmentsNarys.filter { it.parentId == seg.id || it.parent?.id == seg.id }.forEach { s2 ->
             listOf(s2.start, s2.end).forEach { p ->
-                p.isSegmentEndpoint = false
-                if (p.parent == null) p.parent = matchEnd(ends, p.x, p.z) { it.x to it.z }
+                val shared = matchEnd(ends, p.x, p.z) { it.x to it.z }?.let { sharedPointNear(state, it) }
+                if (shared != null && state.pointsNarys.any { it.parent?.id == shared.id && !it.isSegmentEndpoint }) {
+                    if (p.parent !== shared || !p.isSegmentEndpoint) {
+                        p.parent = shared
+                        p.isSegmentEndpoint = true
+                        labelsChanged = true
+                    }
+                    return@forEach
+                }
+                if (p.isSegmentEndpoint) {
+                    p.isSegmentEndpoint = false
+                    labelsChanged = true
+                }
+                if (p.parent == null) {
+                    matchEnd(ends, p.x, p.z) { it.x to it.z }?.let { parent ->
+                        p.parent = parent
+                        labelsChanged = true
+                    }
+                }
             }
         }
         state.segmentsBokorys.filter { it.parentId == seg.id || it.parent?.id == seg.id }.forEach { s2 ->
             listOf(s2.start, s2.end).forEach { p ->
-                p.isSegmentEndpoint = false
-                if (p.parent == null) p.parent = matchEnd(ends, p.y, p.z) { it.y to it.z }
+                if (p.isSegmentEndpoint) {
+                    p.isSegmentEndpoint = false
+                    labelsChanged = true
+                }
+                if (p.parent == null) {
+                    matchEnd(ends, p.y, p.z) { it.y to it.z }?.let { parent ->
+                        p.parent = parent
+                        labelsChanged = true
+                    }
+                }
             }
         }
         state.segmentsAxo.filter { it.parentId == seg.id || it.parent?.id == seg.id }.forEach { s2 ->
-            listOf(s2.start, s2.end).forEach { p -> p.isSegmentEndpoint = false }
+            listOf(s2.start, s2.end).forEach { p ->
+                if (p.isSegmentEndpoint) {
+                    p.isSegmentEndpoint = false
+                    labelsChanged = true
+                }
+            }
         }
     }
 
@@ -333,11 +482,25 @@ private fun promoteSegmentEndpointVertices(
     // které nejsou koncovým bodem žádného 2D průmětu hrany.
     val vertexIds = vertexPointIds.toHashSet()
     if (vertexIds.isNotEmpty()) {
-        state.pointsPudorys.filter { it.parent?.id in vertexIds }.forEach { it.isSegmentEndpoint = false }
-        state.pointsNarys.filter { it.parent?.id in vertexIds }.forEach { it.isSegmentEndpoint = false }
-        state.pointsBokorys.filter { it.parent?.id in vertexIds }.forEach { it.isSegmentEndpoint = false }
-        state.pointsAxo.filter { it.parent?.id in vertexIds }.forEach { it.isSegmentEndpoint = false }
+        state.pointsPudorys.filter { it.parent?.id in vertexIds && it.isSegmentEndpoint }.forEach {
+            it.isSegmentEndpoint = false
+            labelsChanged = true
+        }
+        state.pointsNarys.filter { it.parent?.id in vertexIds && it.isSegmentEndpoint }.forEach {
+            it.isSegmentEndpoint = false
+            labelsChanged = true
+        }
+        state.pointsBokorys.filter { it.parent?.id in vertexIds && it.isSegmentEndpoint }.forEach {
+            it.isSegmentEndpoint = false
+            labelsChanged = true
+        }
+        state.pointsAxo.filter { it.parent?.id in vertexIds && it.isSegmentEndpoint }.forEach {
+            it.isSegmentEndpoint = false
+            labelsChanged = true
+        }
     }
+
+    if (labelsChanged) state.triggerRedraw++
 }
 
 /**
@@ -511,6 +674,9 @@ private fun findSegmentSolidCandidate(
     candidates += findPyramidSubgraphs(graph, addedSegmentId)
 
     return candidates
+        // Rovinný útvar (mnohoúhelník s úhlopříčkami / osovým křížem) není těleso – jeho „stěny“ by jinak
+        // rozdělily mnohoúhelník na kusy (osmiúhelník z osového kříže jako čtyři pětiúhelníky).
+        .filterNot { isFlat(it.pointsByKey.values) }
         .maxWithOrNull(
             compareBy<SolidCandidate> { facePolygonCoverageScore(state, it) }
                 .thenBy { solidPolygonCoverageScore(state, it.solid) }
@@ -518,6 +684,20 @@ private fun findSegmentSolidCandidate(
                 .thenBy { segmentSolidTypeRank(it.solid.type) }
                 .thenBy { it.solid.vertexPointIds.size }
         )
+}
+
+/** Všechny body leží v jedné rovině (nebo na přímce) – nulový objem. */
+private fun isFlat(points: Collection<Point3D>): Boolean {
+    val list = points.toList()
+    if (list.size < 4) return true
+    val origin = list.first()
+    fun vec(p: Point3D) = Vec3f(p.x - origin.x, p.y - origin.y, p.z - origin.z)
+    val far = list.maxBy { vec(it).length() }
+    val axis = vec(far)
+    if (axis.length() < POINT_EPS) return true
+    val normal = list.map { cross(axis, vec(it)) }.maxBy { it.length() }
+    if (normal.length() / axis.length() <= PLANARITY_TOL) return true
+    return list.all { pointPlaneDistance(it, origin, normal) <= PLANARITY_TOL }
 }
 
 private fun segmentSolidTypeRank(type: SegmentSolidType): Int =
@@ -928,13 +1108,16 @@ private fun classifyAsPyramid(graph: SegmentGraph): SegmentSolid3D? {
         if (baseEdges.size != baseCount) continue
         if (!formsSingleCycle(baseVertices, baseEdges)) continue
         if (baseVertices.any { apex !in graph.adjacency[it].orEmpty() }) continue
+        val orderedBaseVertices = orderedCycle(buildSegmentGraphFromEdges(graph, baseEdges))
+            ?.map { it.a }
+            ?: continue
 
         return SegmentSolid3D(
             type = SegmentSolidType.JEHLAN,
             segmentIds3D = graph.edges.map { it.segmentId },
             vertexPointIds = graph.pointsByKey.values.map { it.id },
             apexPointId = graph.pointsByKey.getValue(apex).id,
-            baseVertexPointIds = baseVertices.map { graph.pointsByKey.getValue(it).id }
+            baseVertexPointIds = orderedBaseVertices.map { graph.pointsByKey.getValue(it).id }
         )
     }
 
@@ -1053,6 +1236,130 @@ private fun orderedCycle(graph: SegmentGraph): List<GraphEdge>? {
     return if (current == start && used.size == graph.edges.size) ordered else null
 }
 
+/** Strop prohledávání obrysů v husté síti úseček; po jeho dosažení se přidá aspoň nejkratší obrys. */
+private const val MAX_POLYGON_SEARCH_STEPS = 20_000
+private const val MAX_POLYGON_CANDIDATES = 400
+
+/** Tolerance (logické jednotky) pro „bod leží uvnitř nebo na hranici“ při porovnání polygonů. */
+private const val POLYGON_CONTAINS_TOL = 0.01f
+
+/**
+ * Vybere obrys uzavřený přidanou úsečkou. Kandidáti (rovinné, neprotínající se) jdou od největší plochy, takže
+ * vnější obrys má přednost před „polovinami“ uzavřenými přes úhlopříčku či průměr. Kandidát ležící uvnitř
+ * hotového komplanárního polygonu (se společnou hranou) se zamítne – úhlopříčka polygon nedělí. Menší komplanární
+ * polygony uvnitř vybraného obrysu se pohltí (kromě stěn těles). Vrací obrys a id pohlcených polygonů.
+ */
+private fun chooseOuterPolygonCycle(
+    state: MongeState,
+    graph: SegmentGraph,
+    addedSegmentId: String,
+): Pair<List<GraphEdge>, Set<String>>? {
+    val segmentById = state.segments3D.associateBy { it.id }
+    val solidSegmentSets = state.segmentSolids3D.map { it.segmentIds3D.toSet() }
+    fun polygonPoints(polygon: RegularPolygon3D): List<Point3D>? {
+        val segments = polygon.segmentIds3D.mapNotNull { segmentById[it] }
+        if (segments.size != polygon.segmentIds3D.size || segments.size < 3) return null
+        val polygonGraph = buildSegmentGraph(segments)
+        return orderedCycle(polygonGraph)?.map { polygonGraph.pointsByKey.getValue(it.a) }
+    }
+
+    for (cycle in closingPolygonCycles(graph, addedSegmentId)) {
+        val segmentSet = cycle.mapTo(mutableSetOf()) { it.segmentId }
+        if (state.polygons3D.any { it.segmentIds3D.toSet() == segmentSet }) continue
+        val points = cycle.map { graph.pointsByKey.getValue(it.a) }
+        val normal = polygonNormal(points)
+        val related = state.polygons3D
+            .filter { polygon -> polygon.segmentIds3D.any { it in segmentSet } }
+            .mapNotNull { polygon -> polygonPoints(polygon)?.let { polygon to it } }
+            .filter { (_, existing) -> existing.all { pointPlaneDistance(it, points.first(), normal) <= PLANARITY_TOL } }
+        if (related.any { (_, existing) -> polygonInside(existing, points, normal) }) continue
+        val (inside, outside) = related.partition { (_, existing) -> polygonInside(points, existing, normal) }
+        // Obrys opřený o dvě a více hran sousedního polygonu, který nepohltí, jen překrývá jeho vnitřek.
+        if (outside.any { (polygon, _) -> polygon.segmentIds3D.count { it in segmentSet } >= 2 }) continue
+        val absorbed = inside
+            .filter { (polygon, _) -> solidSegmentSets.none { solid -> polygon.segmentIds3D.all { it in solid } } }
+            .mapTo(mutableSetOf()) { it.first.id }
+        return cycle to absorbed
+    }
+    return null
+}
+
+/** Všechny vrcholy [inner] leží uvnitř nebo na hranici [outer] (průmět do dominantní roviny normály). */
+private fun polygonInside(outer: List<Point3D>, inner: List<Point3D>, normal: Vec3f): Boolean {
+    val polygon = projectToDominantPlane(outer, normal)
+    return projectToDominantPlane(inner, normal).all { point ->
+        var inside = false
+        for (index in polygon.indices) {
+            val a = polygon[index]
+            val b = polygon[(index + 1) % polygon.size]
+            val length = kotlin.math.hypot((b.x - a.x).toDouble(), (b.y - a.y).toDouble()).toFloat()
+            val crossValue = (b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x)
+            val onLine = length > 0f && abs(crossValue) / length <= POLYGON_CONTAINS_TOL
+            if (onLine &&
+                point.x >= minOf(a.x, b.x) - POLYGON_CONTAINS_TOL && point.x <= maxOf(a.x, b.x) + POLYGON_CONTAINS_TOL &&
+                point.y >= minOf(a.y, b.y) - POLYGON_CONTAINS_TOL && point.y <= maxOf(a.y, b.y) + POLYGON_CONTAINS_TOL
+            ) return@all true
+            if ((a.y > point.y) != (b.y > point.y)) {
+                val crossingX = a.x + (point.y - a.y) * (b.x - a.x) / (b.y - a.y)
+                if (point.x < crossingX) inside = !inside
+            }
+        }
+        inside
+    }
+}
+
+/**
+ * Rovinné jednoduché obrysy uzavřené přidanou úsečkou (první hrana je přidaná), od největší plochy; při shodě
+ * kratší a nakonec podle id úseček. Nejkratší obrys z [findCycleClosedByAddedSegment] je záloha při dosažení stropu.
+ */
+private fun closingPolygonCycles(graph: SegmentGraph, addedSegmentId: String): List<List<GraphEdge>> {
+    val added = graph.edges.firstOrNull { it.segmentId == addedSegmentId } ?: return emptyList()
+    if (added.a == added.b) return emptyList()
+    val edgesByVertex = mutableMapOf<VertexKey, MutableList<GraphEdge>>()
+    graph.edges.forEach { edge ->
+        if (edge.segmentId == addedSegmentId) return@forEach
+        edgesByVertex.getOrPut(edge.a) { mutableListOf() }.add(edge)
+        edgesByVertex.getOrPut(edge.b) { mutableListOf() }.add(edge)
+    }
+    val found = mutableListOf<List<GraphEdge>>()
+    val seen = mutableSetOf<Set<String>>()
+    fun offer(cycle: List<GraphEdge>) {
+        if (cycle.size < 3) return
+        if (!seen.add(cycle.mapTo(mutableSetOf()) { it.segmentId })) return
+        if (isPlanarSimplePolygon(cycle, graph)) found += cycle
+    }
+
+    val visited = mutableSetOf<VertexKey>()
+    val path = mutableListOf<GraphEdge>()
+    var steps = 0
+    fun dfs(vertex: VertexKey) {
+        if (steps++ > MAX_POLYGON_SEARCH_STEPS || found.size >= MAX_POLYGON_CANDIDATES) return
+        if (vertex == added.a) {
+            offer(listOf(added) + path)
+            return
+        }
+        visited += vertex
+        for (edge in edgesByVertex[vertex].orEmpty()) {
+            val next = edge.other(vertex) ?: continue
+            if (next in visited) continue
+            path += if (edge.a == vertex) edge else GraphEdge(edge.segmentId, vertex, next)
+            dfs(next)
+            path.removeAt(path.lastIndex)
+        }
+        visited -= vertex
+    }
+    dfs(added.b)
+    findCycleClosedByAddedSegment(graph, addedSegmentId)?.let(::offer)
+
+    return found.sortedWith(
+        compareByDescending<List<GraphEdge>> { cycle ->
+            polygonNormal(cycle.map { graph.pointsByKey.getValue(it.a) }).length()
+        }
+            .thenBy { it.size }
+            .thenBy { cycle -> cycle.map { it.segmentId }.sorted().joinToString(",") }
+    )
+}
+
 private fun findCycleClosedByAddedSegment(graph: SegmentGraph, addedSegmentId: String): List<GraphEdge>? {
     val added = graph.edges.firstOrNull { it.segmentId == addedSegmentId } ?: return null
     val previousByVertex = mutableMapOf<VertexKey, Pair<VertexKey, GraphEdge>>()
@@ -1124,7 +1431,7 @@ private fun isPlanarSimpleVertexFace(vertices: List<VertexKey>, graph: SegmentGr
     val points = vertices.map { graph.pointsByKey.getValue(it) }
     val normal = polygonNormal(points)
     if (normal.length() < POINT_EPS) return false
-    if (!points.all { pointPlaneDistance(it, points.first(), normal) <= POINT_EPS * 10f }) return false
+    if (!points.all { pointPlaneDistance(it, points.first(), normal) <= PLANARITY_TOL }) return false
 
     val projected = projectToDominantPlane(points, normal)
     return !hasSelfIntersection(projected)
@@ -1190,7 +1497,9 @@ private fun segmentsIntersect2D(a: Vec2f, b: Vec2f, c: Vec2f, d: Vec2f): Boolean
     return o1 * o2 < -POINT_EPS && o3 * o4 < -POINT_EPS
 }
 
-private fun Point3D.vertexKey(): VertexKey =
+private fun Point3D.vertexKey(): VertexKey = vertexKeyOverrides[this] ?: rawVertexKey()
+
+private fun Point3D.rawVertexKey(): VertexKey =
     VertexKey(
         quantize(x),
         quantize(y),

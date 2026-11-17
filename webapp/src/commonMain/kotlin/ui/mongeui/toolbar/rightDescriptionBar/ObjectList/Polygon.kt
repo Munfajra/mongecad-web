@@ -325,6 +325,26 @@ fun buildPlanePolygonChildren(
         }
     }
 
+    if (polygon.narys) {
+        val narysSegments = polygon.segmentIdsPudorys.mapNotNull { segmentId ->
+            val segment = state.helpSegmentsNarys.firstOrNull { it.id == segmentId } ?: return@mapNotNull null
+            UiTreeItem(
+                key = "$polygonKey/helpseg:n:${segment.id}",
+                sortIndex = sortKeyDesc(segment.creationIndex),
+                name = segment.name?.takeIf { it.isNotBlank() }?.let { "Úsečka $it" } ?: "Úsečka",
+                color = segment.color,
+                is3D = false,
+                icon = ObjectListIcon.Segment,
+                isSelected = { state.selectedSegmentsNarys.any { it.id == segment.id } },
+                onClick = {
+                    if (clearAllOnClick) clearSelection(state)
+                    monge.input.selection.toggleSelectionNarysSegment(segment, state)
+                }
+            )
+        }
+        return pointChildren + narysSegments
+    }
+
     val segmentChildren = polygon.segmentIdsPudorys.mapNotNull { segmentId ->
         val segment = state.helpSegmentsPudorys.firstOrNull { it.id == segmentId }
             ?: return@mapNotNull null

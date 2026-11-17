@@ -6,7 +6,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Text
+import i18n.Text
+import i18n.tr
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -81,6 +82,38 @@ private fun EditableSegmentSolidInfo(
         commitSnapshot(state)
     }
 
+    val orderedVertexIds = orderedSegmentSolidVertexIds(state, solid)
+    val baseCount = solid.baseVertexPointIds.distinct().count { it in solid.vertexPointIds }
+    val vertexItems = orderedVertexIds.mapIndexedNotNull { index, pointId ->
+        state.sharedPoints3D.firstOrNull { it.id == pointId }?.let { point ->
+            val title = when (solid.type) {
+                SegmentSolidType.HRANOL -> if (index < baseCount) {
+                    tr("1. podstava – vrchol {0}", index + 1)
+                } else {
+                    tr("2. podstava – vrchol {0}", index - baseCount + 1)
+                }
+                SegmentSolidType.JEHLAN -> if (pointId == solid.apexPointId) {
+                    tr("Vrchol jehlanu")
+                } else {
+                    tr("Podstava – vrchol {0}", index + 1)
+                }
+                SegmentSolidType.MNOHOSTEN -> tr("Vrchol {0}", index + 1)
+            }
+            val suggested = when {
+                solid.type == SegmentSolidType.HRANOL && index >= baseCount ->
+                    suggestedVertexLabel(index - baseCount) + "′"
+                else -> suggestedVertexLabel(index)
+            }
+            VertexLabelEditorItem(
+                id = point.id,
+                title = title,
+                coordinates = "[${(point.x / 10f).pretty()}; ${(point.y / 10f).pretty()}; ${(point.z / 10f).pretty()}]",
+                currentLabel = point.name,
+                suggestedLabel = suggested,
+            )
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -89,7 +122,7 @@ private fun EditableSegmentSolidInfo(
     ) {
         MongeInspectorSection(segmentSolidTitle(state, solid)) {
             Text(
-                text = "${solid.segmentIds3D.size} hran, ${solid.vertexPointIds.size} vrcholů",
+                text = tr("{0} hran, {1} vrcholů", solid.segmentIds3D.size, solid.vertexPointIds.size),
                 fontSize = ui.sp(12f),
                 color = LocalMongeColors.current.text
             )
@@ -97,15 +130,37 @@ private fun EditableSegmentSolidInfo(
 
         MongeDivider()
 
-        SimpleNameEditor(
-            label = "Název:",
-            ui = ui,
-            value = pendingName,
-            onValueChange = { pendingName = it },
-            canApply = canApply,
-            onApply = { applyName() },
-            state = state
-        )
+        if (solid.type == SegmentSolidType.HRANOL || solid.type == SegmentSolidType.JEHLAN) {
+            VertexLabelsEditor(
+                ownerId = solid.id,
+                items = vertexItems,
+                state = state,
+                ui = ui,
+                helperText = when (solid.type) {
+                    SegmentSolidType.HRANOL -> tr("Vrcholy druhé podstavy jsou seřazeny proti odpovídajícím vrcholům první podstavy; souřadnice určují jejich polohu.")
+                    SegmentSolidType.JEHLAN -> tr("Nejprve jsou uvedeny vrcholy podstavy v pořadí po obvodu, nakonec vrchol jehlanu.")
+                    SegmentSolidType.MNOHOSTEN -> ""
+                },
+                onApply = { labels -> renameSegmentSolidVertices(state, solid.id, labels) },
+                indices = orderedSegmentSolidVertexIds(state, solid).let { ids ->
+                    VertexIndicesEditorState(
+                        upper = commonVertexIndex(ids.map { id -> state.sharedPoints3D.firstOrNull { it.id == id }?.superscript }),
+                        lower = null,
+                        onApply = { upper, _ -> setPoint3DVerticesSuperscript(state, ids, upper) },
+                    )
+                },
+            )
+        } else {
+            SimpleNameEditor(
+                label = "Název:",
+                ui = ui,
+                value = pendingName,
+                onValueChange = { pendingName = it },
+                canApply = canApply,
+                onApply = { applyName() },
+                state = state
+            )
+        }
 
         MongeDivider()
 

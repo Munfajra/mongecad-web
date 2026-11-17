@@ -33,13 +33,16 @@ data class CustomLineTrimPreview(
     val linePoint: Offset,
     val lineDir: Offset,
     val cursorPoint: Offset,
-    val firstPoint: Offset?
+    val firstPoint: Offset?,
+    /** Zadává se polopřímka: po prvním bodu ukazuje náhled směr šipkou. */
+    val ray: Boolean = false
 )
 
-fun beginCustomLineTrim(state: MongeState, target: Any?) {
+/** [ray] = ořez na polopřímku: první bod je počátek, druhý určuje směr. */
+fun beginCustomLineTrim(state: MongeState, target: Any?, ray: Boolean = false) {
     val pick = resolveInitialLineTrimPick(state, target ?: selectedLineTrimTarget(state)) ?: return
-    state.pendingLineTrimPick = pick
-    state.consInfo.value = "Vyber první bod vlastního ořezu"
+    state.pendingLineTrimPick = pick.copy(ray = ray)
+    state.consInfo.value = if (ray) "Vyber počátek polopřímky" else "Vyber první bod vlastního ořezu"
     state.triggerRedraw++
 }
 
@@ -52,19 +55,27 @@ fun clearCustomLineTrim(state: MongeState, target: Any?) {
     commitSnapshot(state)
 }
 
-fun handleCustomLineTrimClick(state: MongeState): Boolean {
+/** [snapped] = přichycený bod (výstup [customLineTrimSnapPoint]); leží-li na přímce, použije se místo kurzoru. */
+fun handleCustomLineTrimClick(state: MongeState, snapped: Offset? = null): Boolean {
     val pending = state.pendingLineTrimPick ?: return false
-    val param = currentTrimParamAtCursor(state, pending) ?: return true
+    val param = snappedTrimParam(state, pending, snapped) ?: currentTrimParamAtCursor(state, pending) ?: return true
 
     val first = pending.firstParam
     if (first == null) {
         state.pendingLineTrimPick = pending.copy(firstParam = param)
-        state.consInfo.value = "Vyber druhý bod vlastního ořezu"
+        state.consInfo.value = if (pending.ray) "Vyber bod určující směr polopřímky" else "Vyber druhý bod vlastního ořezu"
         state.deferSelectionUntil = System.currentTimeMillis() + 100
         return true
     }
 
-    applyCustomLineTrimRange(state, pending, LineTrimRange(first, param).normalized())
+    val range = if (pending.ray) {
+        val target = activeLineTrimTarget(state, pending) ?: return true
+        // směrový bod v počátku směr neurčí – klik se ignoruje
+        rayTrimRange(first, param, target.lineDir) ?: return true
+    } else {
+        LineTrimRange(first, param).normalized()
+    }
+    applyCustomLineTrimRange(state, pending, range)
     state.pendingLineTrimPick = null
     state.consInfo.value = ""
     state.deferSelectionUntil = System.currentTimeMillis() + 100
@@ -73,9 +84,38 @@ fun handleCustomLineTrimClick(state: MongeState): Boolean {
     return true
 }
 
-fun customLineTrimSnapPoint(state: MongeState): Offset? {
+/** Běží vnořený běžný snapping (viz [customLineTrimSnapPoint]) – ořez se v něm neuplatní. */
+private var trimRegularSnapInProgress = false
+
+/**
+ * Parametr bodu, ke kterému se při zadávání ořezu naposledy přichytilo (bod / průsečík na přímce), pro náhled;
+ * null = kurzor se jen promítá na přímku. Platí jen pro rozpracovaný ořez a polohu kurzoru, u kterých vznikl
+ * (s vypnutým přichytáváním, např. Ctrl, se snapping nevolá a hodnota by jinak zůstala stará).
+ */
+private data class TrimSnapMemo(val pending: PendingLineTrimPick, val cursor: Offset, val param: Float)
+
+private var lastTrimSnap: TrimSnapMemo? = null
+
+/**
+ * Přichycení během zadávání ořezu / polopřímky. [regularSnap] spočítá běžné přichycení (body, průsečíky, …);
+ * leží-li jeho výsledek na ořezávané přímce, použije se – jinak se kurzor promítne na přímku.
+ */
+fun customLineTrimSnapPoint(state: MongeState, regularSnap: () -> Offset? = { null }): Offset? {
+    if (trimRegularSnapInProgress) return null
     val pending = state.pendingLineTrimPick ?: return null
     val target = activeLineTrimTarget(state, pending) ?: return null
+    val regular = try {
+        trimRegularSnapInProgress = true
+        regularSnap()
+    } finally {
+        trimRegularSnapInProgress = false
+    }
+    val regularParam = snappedTrimParam(state, pending, regular)
+    lastTrimSnap = regularParam?.let { TrimSnapMemo(pending, state.cursorPosition, it) }
+    if (regular != null && regularParam != null) {
+        setSnappedLineForTrimTarget(state, pending)
+        return regular
+    }
     val cursor = rawCursorForTrimView(state, target.view) ?: return null
     val t = cursor.lineParamAt(target.linePoint, target.lineDir) ?: return null
     val projected = target.linePoint + target.lineDir * t
@@ -87,7 +127,9 @@ fun customLineTrimPreview(state: MongeState): CustomLineTrimPreview? {
     val pending = state.pendingLineTrimPick ?: return null
     val target = activeLineTrimTarget(state, pending) ?: return null
     val cursor = rawCursorForTrimView(state, target.view) ?: return null
-    val currentParam = cursor.lineParamAt(target.linePoint, target.lineDir) ?: return null
+    // křížek ukazuje přichycený bod, jinak (jako dřív) kurzor promítnutý na přímku
+    val currentParam = lastTrimSnap?.takeIf { it.pending == pending && it.cursor == state.cursorPosition }?.param
+        ?: cursor.lineParamAt(target.linePoint, target.lineDir) ?: return null
     val firstPoint = pending.firstParam?.let { target.linePoint + target.lineDir * it }
 
     return CustomLineTrimPreview(
@@ -95,7 +137,8 @@ fun customLineTrimPreview(state: MongeState): CustomLineTrimPreview? {
         linePoint = target.linePoint,
         lineDir = target.lineDir,
         cursorPoint = target.linePoint + target.lineDir * currentParam,
-        firstPoint = firstPoint
+        firstPoint = firstPoint,
+        ray = pending.ray
     )
 }
 
@@ -139,6 +182,9 @@ private fun resolveInitialLineTrimPick(state: MongeState, target: Any?): Pending
             PendingLineTrimPick(target.id, null, LineTrimPickView.PUDORYS)
         is HelpLineNarys ->
             PendingLineTrimPick(target.id, null, LineTrimPickView.NARYS)
+        // Pomocná přímka axonometrie leží v AXO průmětu (lokální souřadnice overlaye).
+        is AxoOverlayLine ->
+            PendingLineTrimPick(target.id, null, LineTrimPickView.AXO)
         else -> null
     }
 }
@@ -219,7 +265,12 @@ private fun activeLineTrimTarget(state: MongeState, pending: PendingLineTrimPick
             ActiveLineTrimTarget(line.id, null, pending.view, point, dir, line.localCustomTrimRange)
         }
         LineTrimPickView.AXO -> {
-            val line = state.lines3DAxo.firstOrNull { it.id == pending.targetId } ?: return null
+            val line = state.lines3DAxo.firstOrNull { it.id == pending.targetId }
+            if (line == null) {
+                val overlay = state.axoOverlayLines.firstOrNull { it.id == pending.targetId } ?: return null
+                if (overlay.dir.getDistanceSquared() < 1e-9f) return null
+                return ActiveLineTrimTarget(overlay.id, null, pending.view, overlay.p, overlay.dir, overlay.customTrimRange)
+            }
             val basis = axoBasis(state) ?: return null
             val (point, dir) = line.currentAxoLineLocal(basis)
             if (dir.getDistanceSquared() < 1e-9f) return null
@@ -240,6 +291,33 @@ private fun currentTrimParamAtCursor(state: MongeState, pending: PendingLineTrim
     val t = cursor.lineParamAt(target.linePoint, target.lineDir) ?: return null
     return t
 }
+
+/**
+ * Parametr přichyceného bodu [snapped] (výstupní souřadnice snappingu) na ořezávané přímce, pokud na ní leží
+ * (do 1,5 px); jinak null.
+ */
+private fun snappedTrimParam(state: MongeState, pending: PendingLineTrimPick, snapped: Offset?): Float? {
+    snapped ?: return null
+    val target = activeLineTrimTarget(state, pending) ?: return null
+    val point = inputPointForTrimView(state, target.view, snapped) ?: return null
+    val t = point.lineParamAt(target.linePoint, target.lineDir) ?: return null
+    val onLine = target.linePoint + target.lineDir * t
+    val tolerance = 1.5f / state.scale.coerceAtLeast(1e-6f)
+    return if ((onLine - point).getDistance() <= tolerance) t else null
+}
+
+/** Inverze k [outputCursorForTrimView]: výstup snappingu → souřadnice pohledu ořezu. */
+private fun inputPointForTrimView(state: MongeState, view: LineTrimPickView, point: Offset): Offset? =
+    if (state.projectionMode == ProjectionMode.AXO) {
+        point
+    } else {
+        when (view) {
+            LineTrimPickView.PUDORYS -> point
+            LineTrimPickView.NARYS -> Offset(point.x, -point.y)
+            LineTrimPickView.BOKORYS,
+            LineTrimPickView.AXO -> null
+        }
+    }
 
 private fun rawCursorForTrimView(state: MongeState, view: LineTrimPickView): Offset? {
     if (state.projectionMode == ProjectionMode.AXO) {
@@ -347,8 +425,13 @@ private fun applyCustomLineTrimRange(
             }
         }
         LineTrimPickView.AXO -> {
-            replaceProjection(state.lines3DAxo, pick.targetId) { it.copy(localCustomTrimRange = range).withVisibilityFrom(it) }
-            replaceProjectionSelectionAxo(state, pick.targetId, range)
+            if (replaceProjection(state.lines3DAxo, pick.targetId) { it.copy(localCustomTrimRange = range).withVisibilityFrom(it) }) {
+                replaceProjectionSelectionAxo(state, pick.targetId, range)
+            } else {
+                // Pomocná přímka: výběr drží jen id (selectedAOLineIds), stačí nahradit v seznamu.
+                val idx = state.axoOverlayLines.indexOfFirst { it.id == pick.targetId }
+                if (idx >= 0) state.axoOverlayLines[idx] = state.axoOverlayLines[idx].copy(customTrimRange = range)
+            }
         }
     }
 }
@@ -473,8 +556,12 @@ private fun setSnappedLineForTrimTarget(state: MongeState, pending: PendingLineT
                 ?: state.helpLineNarys.firstOrNull { it.id == pending.targetId }
         LineTrimPickView.BOKORYS ->
             state.snappedLineBokorys = state.lines3DBokorys.firstOrNull { it.id == pending.targetId }
-        LineTrimPickView.AXO ->
+        LineTrimPickView.AXO -> {
             state.snappedLineAxo = state.lines3DAxo.firstOrNull { it.id == pending.targetId }
+            if (state.snappedLineAxo == null && state.axoOverlayLines.any { it.id == pending.targetId }) {
+                state.snappedAOLineId = pending.targetId
+            }
+        }
     }
 }
 

@@ -8,6 +8,7 @@ import draw.mongescreen.previews.lines.previewlinesconstrucion.drawDashedPreview
 import model.ConstructionModifier
 import model.DrawingModeMonge
 import model.Mongeobjects
+import model.ProjectionMode
 import state.MongeState
 
 fun DrawScope.previewPudorysTraceTemporary (state: MongeState) {
@@ -67,6 +68,8 @@ fun DrawScope.previewPudorysTraceParallelTemporary(state: MongeState) {
         (state.constructionModifier == ConstructionModifier.PARALLEL || state.constructionModifier == ConstructionModifier.ORTHOGONAL) &&
         effectiveDirection != null
     ) {
+
+
         val through = state.xOnX12Pudorys
         drawDashedParallelLinePreviewPudorys(
             through = through!!,

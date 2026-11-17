@@ -1,6 +1,7 @@
 package monge.input.intersections
 import utils.putIfAbsent
 
+import i18n.tr
 import model.SolidOfRevolutionNarys
 import model.SolidOfRevolutionPudorys
 import model.classes.ConicalSurface3D
@@ -33,7 +34,7 @@ sealed class IntersectionOperand {
     data class LineOp(val line: Line3D) : IntersectionOperand() {
         override val id get() = line.id
         override val kind get() = IntersectionKind.LINE
-        override val label get() = line.name.ifBlank { "přímka" }
+        override val label get() = line.name.ifBlank { tr("přímka") }
     }
 
     data class PlaneOp(val plane: Plane3D) : IntersectionOperand() {
@@ -72,7 +73,7 @@ sealed class IntersectionOperand {
         val pudorys: SolidOfRevolutionPudorys?,
     ) : IntersectionOperand() {
         override val kind get() = IntersectionKind.SOLID_OF_REVOLUTION
-        override val label get() = sorName.ifBlank { "rotační plocha" }
+        override val label get() = sorName.ifBlank { tr("rotační plocha") }
     }
 
     /** Těleso z úseček – hranol (HRANOL) nebo jehlan (JEHLAN). Stěny rekonstruujeme topologicky. */
@@ -83,7 +84,7 @@ sealed class IntersectionOperand {
             when (solid.type) {
                 model.classes.SegmentSolidType.HRANOL -> "hranol"
                 model.classes.SegmentSolidType.JEHLAN -> "jehlan"
-                model.classes.SegmentSolidType.MNOHOSTEN -> "mnohostěn"
+                model.classes.SegmentSolidType.MNOHOSTEN -> tr("mnohostěn")
             }
         }
     }
@@ -92,7 +93,7 @@ sealed class IntersectionOperand {
     data class RuledSurfaceOp(val surface: RuledSurface3D) : IntersectionOperand() {
         override val id get() = surface.id
         override val kind get() = IntersectionKind.RULED_SURFACE
-        override val label get() = surface.name.ifBlank { "přímková plocha" }
+        override val label get() = surface.name.ifBlank { tr("přímková plocha") }
     }
 }
 

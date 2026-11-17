@@ -53,8 +53,8 @@ fun handleParallelSegmentNarys(
         }
 
         "segment_parallel_first_point_narys" -> {
-            val A = state.pendingLinePointNarys!!
-            val dir = state.pendingDirectionNarys!!
+            val A = state.pendingLinePointNarys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirectionNarys ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             if (length < 1e-6f) {
                 println("❌ Neplatný směr přímky – nulová délka.")
@@ -76,8 +76,8 @@ fun handleParallelSegmentNarys(
         }
 
         "segment_parallel_second_point_narys" -> {
-            val A = state.pendingLinePointNarys!!
-            val dir = state.pendingDirectionNarys!!
+            val A = state.pendingLinePointNarys ?: run { resetStavu(state); return }
+            val dir = state.pendingDirectionNarys ?: run { resetStavu(state); return }
             val length = dir.getDistance()
             val unitDir = Offset(dir.x / length, dir.y / length)
             val rawClick = Offset(logical.x, -logical.y)
@@ -86,7 +86,7 @@ fun handleParallelSegmentNarys(
 
             val end =
                 Point3DNarys(proj.x, proj.y, name = "", isSegmentEndpoint = true, creationIndex = allocIndex(state))
-            val start = state.segmentStartNarys!!
+            val start = state.segmentStartNarys ?: run { resetStavu(state); return }
             if (state.projekcnityp== ProjectionType.SINGLE) {
 
                 val style = state.currentLineStyleSettings
@@ -118,7 +118,7 @@ fun handleParallelSegmentNarys(
                     localStrokeWidth = style.strokeWidth,
                     localColor = style.color, creationIndex = allocIndex(state)
                 )
-                state.helpSegmentsNarys.add(segment)
+                monge.input.segments.addHelpSegmentNarysAndDetectPlanePolygon(state, segment)
                 println("✅ Pomocná rovnoběžná úsečka vytvořena")
             }
 

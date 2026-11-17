@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -424,6 +424,8 @@ fun NamePointsDialog(state: MongeState) {
         if (state.skipnaming && state.rename.pointBeingRenamed == null){
             state.inputName = ""
             savePoint(state)
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
             MongeDialog(
             onDismissRequest = {
@@ -448,30 +450,36 @@ fun NamePointsDialog(state: MongeState) {
             },
             text = {
                 NameWithIndicesRow(
-                    modifier     = Modifier.align(Alignment.CenterHorizontally),
-                    name          = state.inputName,
-                    onNameChange  = { state.inputName = it.take(10) },
-                    superscript   = state.inputSuperscript,
-                    onSupChange   = { state.inputSuperscript = it.take(3) },
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                    name = state.inputName,
+                    onNameChange = {
+                        state.inputName = it.take(10)
+                    },
+                    superscript = state.inputSuperscript,
+                    onSupChange = { state.inputSuperscript = it.take(3) },
                     onSubmit = {
                         savePoint(state)
                         SortMode(state)
                     },
                     keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { savePoint(state)
-                       SortMode(state)
-                        }
-                    )
+                    keyboardActions = KeyboardActions(onDone = {
+                        savePoint(state)
+                        SortMode(state)
+                    })
                 )
             }
             ,
             confirmButton = {
-                SkikoButton(onClick = {savePoint(state )
-                SortMode(state)
-                   }) {
-                    Icon(painterResource("icons/check.svg"), null, Modifier.size(24f*ui.dp))
-                    Text("OK", Modifier.padding(horizontal = 8f*ui.dp))
-                }
+                    SkikoButton(
+                        onClick = {
+                            savePoint(state)
+                            SortMode(state)
+                        }
+                    ) {
+                        Icon(painterResource("icons/check.svg"), null, Modifier.size(24f*ui.dp))
+                        Text("OK", Modifier.padding(horizontal = 8f*ui.dp))
+                    }
+                
             }
 
             ,
@@ -502,6 +510,8 @@ fun NamePointsDialog(state: MongeState) {
             state.inputName = ""
             state.inputKota = ""
             savePoint(state)
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
         MongeDialog(
             onDismissRequest = {
@@ -578,6 +588,8 @@ fun NamePointsDialog(state: MongeState) {
         if (state.skipnaming && state.rename.pointBeingRenamed == null){
             state.inputName = ""
             savePoint(state)
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
         MongeDialog(
             onDismissRequest = {
@@ -649,6 +661,10 @@ fun NamePointsDialog(state: MongeState) {
     {
         LaunchedEffect(state.projectionPhase, state.pendingX, state.pendingY) {
             if (state.rename.pointBeingRenamed == null && state.rename.pointPudorysBeingRenamed == null) {
+                // Nový bod nesmí zdědit index ze dříve otevřeného dialogu
+                // (typicky po pojmenování přímky v kótovaném promítání).
+                state.inputSuperscript = ""
+                state.inputLowerSuperscript = ""
                 val x = state.pendingX
                 val y = state.pendingY
                 if (x != null && y != null) {
@@ -669,6 +685,8 @@ fun NamePointsDialog(state: MongeState) {
             state.inputName = ""
             state.inputKota=""
             savePoint(state)
+            // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+            return
         }
         MongeDialog(
             onDismissRequest = {
@@ -711,20 +729,24 @@ fun NamePointsDialog(state: MongeState) {
                 )
 
                 // ✅ HNED POD POLI, CELÁ ŠÍŘKA
-                SkikoButton(
-                    onClick = {
-                        state.drawobjects = Mongeobjects.POINTS
-                        setProjectionPhase("get_kota", state) },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("Změřit kótu", Modifier.padding(horizontal = 8f*ui.dp))
-                }
+                    SkikoButton(
+                        onClick = {
+                            state.drawobjects = Mongeobjects.POINTS
+                            setProjectionPhase("get_kota", state) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Změřit kótu", Modifier.padding(horizontal = 8f*ui.dp))
+                    }
+                
             },
             confirmButton = {
-                SkikoButton(onClick = { savePoint(state) }) {
-                    Icon(painterResource("icons/check.svg"), null, Modifier.size(24f*ui.dp))
-                    Text("OK", Modifier.padding(horizontal = 8f*ui.dp))
-                }
+                    SkikoButton(
+                        onClick = { savePoint(state) }
+                    ) {
+                        Icon(painterResource("icons/check.svg"), null, Modifier.size(24f*ui.dp))
+                        Text("OK", Modifier.padding(horizontal = 8f*ui.dp))
+                    }
+                
             },
             dismissButton = {
                 SkikoButton(onClick = {
@@ -849,6 +871,8 @@ fun RenameAidPointDialog(state: MongeState) {
     if (state.skipnaming && state.projectionPhase != "rename_aid"){
         state.inputName = ""
         confirm()
+        // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+        return
     }
     val text = if(state.projectionMode == ProjectionMode.PLANE) "Název bodu" else "Název pomocného bodu"
     MongeDialog(
@@ -870,6 +894,7 @@ fun RenameAidPointDialog(state: MongeState) {
                 lowerSup      = true,
                 lowersuperscript = state.inputLowerSuperscript,
                 onLowerSupChange = { state.inputLowerSuperscript = it },
+                showParenthesesButton = true,
                 onSubmit = { confirm() },
                 keyboardOptions  = KeyboardOptions.Default.copy(imeAction = ImeAction.Done),
                 keyboardActions  = KeyboardActions(onDone = { confirm() }),
@@ -922,6 +947,8 @@ fun RenameOverlayPointDialog(state: MongeState) {
     if (state.skipnaming && state.projectionPhase != "rename_aop"){
         state.inputName = ""
         confirm()
+        // dialog se vůbec nesestaví (jinak by na jeden snímek problikl)
+        return
     }
     val text = if (state.projectionMode == ProjectionMode.PLANE) "Název bodu" else "Název pomocného bodu"
     MongeDialog(
@@ -946,7 +973,8 @@ fun RenameOverlayPointDialog(state: MongeState) {
                 onSubmit = { confirm() },
                 keyboardOptions  = KeyboardOptions.Default.copy(imeAction = ImeAction.Done),
                 keyboardActions  = KeyboardActions(onDone = { confirm() }),
-                modifier         = Modifier.align(Alignment.CenterHorizontally)
+                modifier         = Modifier.align(Alignment.CenterHorizontally),
+                showParenthesesButton = true
             )
         },
         confirmButton = {

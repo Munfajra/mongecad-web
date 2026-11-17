@@ -7,7 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Text
+import i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -45,10 +45,10 @@ private fun Point3DPudorys.labelBaseName(): String =
 
 private fun Point3DPudorys.labelText(state: MongeState): String {
     val part = labelPart(state)
-    return part.base + part.superscript
+    return part.plainText()
 }
 
-private fun Point3DPudorys.labelPart(state: MongeState): RichLabelPart {
+internal fun Point3DPudorys.labelPart(state: MongeState): RichLabelPart {
     val baseName = labelBaseName()
     val suffix = if (
         state.projectionMode == ProjectionMode.MONGE ||
@@ -61,7 +61,7 @@ private fun Point3DPudorys.labelPart(state: MongeState): RichLabelPart {
         else
             ""
     val sup = (localSuperscript ?: parent?.superscript).orEmpty()
-    return RichLabelPart(base = baseName + suffix + kotaSuffix, superscript = sup)
+    return RichLabelPart(base = baseName + suffix, superscript = sup, afterIndices = kotaSuffix)
 }
 
 private fun Point3DAxo.axoLabelBaseName(): String =
@@ -82,6 +82,12 @@ private fun Point3DAxo.axoLabelPart(state: MongeState): RichLabelPart {
     val sup = (localSuperscript ?: parent?.superscript).orEmpty()
     return RichLabelPart(base = baseName + suffix, superscript = sup)
 }
+
+/** Logické pozice popisků bodů v půdorysu (pro slučování s pomocnými body). */
+internal fun pudorysPointHostKeys(state: MongeState): Set<String> =
+    state.pointsPudorys
+        .filter { it.showInAxo && !it.isSegmentEndpoint && it.labelBaseName().isNotBlank() }
+        .mapTo(mutableSetOf()) { logicalPositionKey(Offset(it.x, it.y)) }
 
 private fun pudorysPointLabelGroups(
     state: MongeState,
@@ -182,7 +188,8 @@ fun DrawScope.drawPointPudorysLabelsExport(
     offset: Offset,
     fontPx: Float = 6f,
     pxFactor: Float = 1f,
-    projector: (Point3DPudorys) -> Offset = { Offset(it.x, it.y) }
+    projector: (Point3DPudorys) -> Offset = { Offset(it.x, it.y) },
+    includeHelpers: Boolean = state.showConstruction.value
 ) {
     val labelScale = exportLabelScale(state, scale, pxFactor)
 
@@ -198,8 +205,9 @@ fun DrawScope.drawPointPudorysLabelsExport(
         val projectionLabels = group.points.map { it.labelPart(state) }
         val labelParts = (
             projectionLabels +
-                if (state.projectionMode == ProjectionMode.AXO) axoLabelsByKey[group.key].orEmpty() else emptyList()
-            ).distinctBy { "${it.base}\u0000${it.superscript}" }
+                (if (state.projectionMode == ProjectionMode.AXO) axoLabelsByKey[group.key].orEmpty() else emptyList()) +
+                aidPartsAt(state, includeHelpers, group.logicalBase)
+            ).distinctBy { "${it.base}\u0000${it.superscript}|${it.subscript}|${it.afterIndices}" }
         val userLogical = group.points
             .mapNotNull { state.labelOffsetsPointsPudorys[it.id] }
             .firstOrNull() ?: Offset.Zero
@@ -247,9 +255,14 @@ fun LabelsPudorysPoints(
         val projectionLabels = group.points.map { it.labelPart(state) }
         val labelParts = (
             projectionLabels +
-                if (state.projectionMode == ProjectionMode.AXO) axoLabelsByKey[group.key].orEmpty() else emptyList()
-            ).distinctBy { "${it.base}\u0000${it.superscript}" }
-        val labelKey = labelParts.joinToString("|") { "${it.base}^${it.superscript}" }
+                (if (state.projectionMode == ProjectionMode.AXO) axoLabelsByKey[group.key].orEmpty() else emptyList()) +
+                aidPartsAt(state, state.showConstruction.value, group.logicalBase)
+            ).distinctBy { "${it.base}\u0000${it.superscript}|${it.subscript}|${it.afterIndices}" }
+        val labelKey = labelParts.joinToString("|") { "${it.base}^${it.superscript}|${it.subscript}|${it.afterIndices}" }
+        // pomocné body splývající s tímto bodem – nabídnou se při dvojkliku spolu s body skupiny
+        val hostedEntries = if (state.showConstruction.value && state.projectionMode != ProjectionMode.AXO)
+            aidPickEntries(state, aidLabelPlan(state).hostedIds[logicalPositionKey(group.logicalBase)].orEmpty())
+        else emptyList()
 
         val metrics = remember(labelKey, fontPx) { measureRichLabelMetrics(labelParts, fontPx) }
 
@@ -312,13 +325,21 @@ fun LabelsPudorysPoints(
             },
             onDoubleTap = {
                 if (state.drawobjects == Mongeobjects.NONE) {
-                    if (group.points.size == 1) startPudorysPointRename(state, firstPoint)
+                    if (group.points.size == 1 && hostedEntries.isEmpty()) startPudorysPointRename(state, firstPoint)
                     else pickerOpen = true
                 }
             }
         )
 
-        if (pickerOpen) {
+        if (pickerOpen && hostedEntries.isNotEmpty()) {
+            LabelPickerPopup(
+                anchor = hitTopLeft + Offset(0f, hitSize.height + 4f),
+                entries = group.points.map { p ->
+                    PickEntry(p.labelText(state)) { startPudorysPointRename(state, p) }
+                } + hostedEntries,
+                onDismiss = { pickerOpen = false }
+            )
+        } else if (pickerOpen) {
             PointLabelPickerPopup(
                 anchor = hitTopLeft + Offset(0f, hitSize.height + 4f),
                 points = group.points,

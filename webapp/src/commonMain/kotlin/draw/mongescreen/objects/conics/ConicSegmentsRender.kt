@@ -27,7 +27,7 @@ import kotlin.math.min
 private val TWO_PI = (2.0 * kotlin.math.PI).toFloat()
 private const val SEGMENT_EPS = 1e-4f
 
-private fun ellipseSolidInterval(tA: Float, tB: Float, mode: ArcMode): Pair<Float, Float> {
+internal fun ellipseSolidInterval(tA: Float, tB: Float, mode: ArcMode): Pair<Float, Float> {
     fun normAngle(t: Float): Float {
         var x = t % TWO_PI
         if (x < 0f) x += TWO_PI

@@ -39,7 +39,20 @@ data class SettingsState(
     // Na webu nemáme AWT kurzor, custom kurzor kreslíme sami – viz ui/WebCursor.kt.
     var systemCursor: Boolean = false,
     val lineDashDensity: Float = 1f,
-    val customColorPalette: List<SerializableColor> = defaultQuickColorPalette
+    val customColorPalette: List<SerializableColor> = defaultQuickColorPalette,
+    /** Typ závorek nabízený u názvů pomocných konstrukcí: round, square nebo curly. */
+    val nameBracketStyle: String = "round",
+    /**
+     * Ořez průmětů nově vytvořené prostorové přímky. Platí jen při vytvoření: vypnuto = nová přímka dostane
+     * u svých průmětů explicitně „neořezávat“ (lze přepnout v SelectionInfo), už existující přímky se změnou
+     * nastavení nemění. Viz [utils.applyNewLineClipDefaults].
+     * [clipNewAxoLines] – axonometrie, ořez o průmětny (mezi stopníky);
+     * [clipNewMongeLines] – Mongeovo promítání, ořez půdorysu a nárysu o osu x₁₂.
+     */
+    val clipNewAxoLines: Boolean = true,
+    val clipNewMongeLines: Boolean = true,
+    /** Kód jazyka rozhraní (viz [i18n.AppLanguage]) nebo "auto" = podle jazyka systému (jiný než cs/sk/en → angličtina). */
+    val language: String = i18n.AppLanguage.AUTO
 )
 
 /** Desktop volí 60f na Windows, 75f jinde. Web má jednu hodnotu. */
@@ -94,9 +107,9 @@ object SettingsManager {
 
     var current by mutableStateOf(
         SettingsState(
-            ncolor = SerializableColor(0.5f, 0.6f, 1f, 1f),
-            pcolor = SerializableColor(0.5f, 0.6f, 1f, 1f),
-            rbcolor = SerializableColor(0.5f, 0.6f, 1f, 1f),
+            ncolor = SerializableColor(0.28f, 0.40f, 0.82f, 1f),
+            pcolor = SerializableColor(0.28f, 0.40f, 0.82f, 1f),
+            rbcolor = SerializableColor(0.28f, 0.40f, 0.82f, 1f),
             bcolor = SerializableColor(0.9f, 0.9f, 1f, 0.5f),
             labelSizeFixedPx = 40f,
             labelSizeScaledPx = 30f,

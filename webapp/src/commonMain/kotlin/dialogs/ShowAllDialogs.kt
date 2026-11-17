@@ -11,7 +11,10 @@ import state.MongeState
 import ui.mongeui.ReturnFocusWhenClosed
 
 @Composable
-fun Dialogs(state: MongeState,requestGlobalFocus: () -> Unit){
+fun Dialogs(
+    state: MongeState,
+    requestGlobalFocus: () -> Unit,
+){
     CompositionLocalProvider(
         LocalDialogFocusReturn provides requestGlobalFocus,
         LocalDialogHostState provides state
@@ -26,7 +29,7 @@ fun Dialogs(state: MongeState,requestGlobalFocus: () -> Unit){
         "rename_line_pudorys", "rename_line_narys", "rename_line_bokorys",
         "rename_helpline_pudorys", "rename_helpline_narys", "rename_aol",
         "rename_segment_pudorys", "rename_segment_narys", "rename_segment_bokorys",
-        "rename_segment_axo", "rename_segment_ao", "rename_plane", "rename_aid", "rename_aop"
+        "rename_segment_axo", "rename_segment_ao", "rename_conic", "rename_plane", "rename_aid", "rename_aop"
     )
     val namingDialogVisible =
         state.showPlaneNamingDialog ||
@@ -104,6 +107,7 @@ fun Dialogs(state: MongeState,requestGlobalFocus: () -> Unit){
     RenameHelpLinePudorysDialog(state)
     RenameAOLineDialog(state)
     RenameSegmentDialog(state)
+    RenameConicDialog(state)
 //přejmenování roviny
     PlaneRenameDialog(state)
 //zadání vzdálenosti

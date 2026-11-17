@@ -80,7 +80,7 @@ fun DrawScope.previewPudorysTraceParallelCursor(state: MongeState, snappedPointL
             state.xAxisDirection == XAxisDirection.POSITIVE_LEFT,
             state.yAxisDirectionPlane == YAxisDirectionPlane.POSITIVE_UP
         )
-
+        val isKoto = state.projectionMode == ProjectionMode.KOTO
         val through = Point3DPudorys(cursorLogical.x, cursorLogical.y, name = "?")
 
         drawDashedParallelLinePreviewPudorys(
@@ -88,7 +88,7 @@ fun DrawScope.previewPudorysTraceParallelCursor(state: MongeState, snappedPointL
             direction = effectiveDirection,
             scale = state.scale,
             canvasOffset = state.canvasOffset,
-            clipToBelowX12 = true,
+            clipToBelowX12 = if (isKoto) false else true,
             color = Color.Gray,
         )
     }

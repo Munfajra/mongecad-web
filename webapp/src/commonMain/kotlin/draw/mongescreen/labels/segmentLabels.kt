@@ -29,7 +29,7 @@ import state.MongeState
 import ui.mongeui.toolbar.setProjectionPhase
 import utils.toScreen
 
-private data class SegmentLabelEntry(
+internal data class SegmentLabelEntry(
     val id: String,
     val name: String,
     val color: Color,
@@ -85,15 +85,15 @@ private fun Segment2DAxo.effectiveName(state: MongeState): String? {
 private fun AxoOverlaySegment.effectiveName(): String? =
     trimmedSegmentName(name)
 
-private fun segmentLabelBasePx(): Offset = Offset(12f, -12f)
+internal fun segmentLabelBasePx(): Offset = Offset(12f, -12f)
 
-private fun narysLikeSegmentLabelBasePx(state: MongeState): Offset {
+internal fun narysLikeSegmentLabelBasePx(state: MongeState): Offset {
     val flipY = state.yAxisDirectionPlane == YAxisDirectionPlane.POSITIVE_UP
     val flipX = state.xAxisDirection == XAxisDirection.POSITIVE_LEFT
     return Offset(if (flipX) -12f else 12f, if (flipY) 12f else -12f)
 }
 
-private fun screenProjectorForOrth(state: MongeState): (Offset) -> Offset = { logical ->
+internal fun screenProjectorForOrth(state: MongeState): (Offset) -> Offset = { logical ->
     logical.toScreen(
         scale = state.scale,
         offset = state.canvasOffset,
@@ -103,12 +103,12 @@ private fun screenProjectorForOrth(state: MongeState): (Offset) -> Offset = { lo
     )
 }
 
-private fun screenProjectorForWorkspace(state: MongeState): (Offset) -> Offset = { workspace ->
+internal fun screenProjectorForWorkspace(state: MongeState): (Offset) -> Offset = { workspace ->
     localToScreen(workspace, state.scale, state.canvasOffset)
 }
 
 @Composable
-private fun SegmentLabelHitbox(
+internal fun SegmentLabelHitbox(
     state: MongeState,
     entry: SegmentLabelEntry,
     keyPrefix: String,
@@ -474,7 +474,7 @@ fun LabelsOverlaySegments(state: MongeState) {
     }
 }
 
-private fun DrawScope.drawSegmentLabelEntries(
+internal fun DrawScope.drawSegmentLabelEntries(
     entries: List<SegmentLabelEntry>,
     state: MongeState,
     scale: Float,

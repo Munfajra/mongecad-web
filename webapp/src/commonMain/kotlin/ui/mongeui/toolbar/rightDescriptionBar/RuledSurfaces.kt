@@ -8,7 +8,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.Checkbox
 import androidx.compose.material.CheckboxDefaults
-import androidx.compose.material.Text
+import i18n.Text
+import i18n.tr
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -322,8 +323,8 @@ private fun GeneratorTrimSection(
 
     MongeInspectorSection("Ořez tvořic") {
         Text(
-            text = "Ořezaná strana: pozice řezu mezi krajními řídicími křivkami " +
-                "(0 % = první, 100 % = druhá). Neořezaná strana: délka přesahu za křivku.",
+            text = tr("Ořezaná strana: pozice řezu mezi krajními řídicími křivkami ") +
+                tr("(0 % = první, 100 % = druhá). Neořezaná strana: délka přesahu za křivku."),
             fontSize = ui.sp(11f),
             color = colors.text.copy(alpha = 0.65f),
         )
