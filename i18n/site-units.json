@@ -8,7 +8,7 @@
  },
  {
   "kind": "attr",
-  "key": "MongeCAD je CAD aplikace pro deskriptivní geometrii: Mongeovo promítání, axonometrie, kótované promítání a živá 3D vizualizace pro Windows a Linux. Mongeovo promítání a rýsování v rovině spustíte i rovnou v prohlížeči, včetně 3D náhledu a bez instalace.",
+  "key": "MongeCAD je CAD aplikace pro deskriptivní geometrii: Mongeovo promítání, axonometrie, kótované promítání, stereometrie a živá 3D vizualizace pro Windows a Linux. Mongeovo promítání a rýsování v rovině spustíte i rovnou v prohlížeči, včetně 3D náhledu a bez instalace.",
   "pages": [
    "index.html"
   ]
@@ -141,7 +141,7 @@
  },
  {
   "kind": "html",
-  "key": "MongeCAD je aplikace pro vytváření a řešení úloh <strong>deskriptivní geometrie</strong> — Mongeovo promítání, axonometrie, kótované promítání a&nbsp;rýsování v&nbsp;rovině.",
+  "key": "MongeCAD je aplikace pro vytváření a řešení úloh <strong>deskriptivní geometrie</strong> — Mongeovo promítání, axonometrie, kótované promítání, rýsování v&nbsp;rovině a&nbsp;stereometrie.",
   "pages": [
    "index.html"
   ]
@@ -170,14 +170,14 @@
  },
  {
   "kind": "html",
-  "key": "<svg></svg>Čtyři režimy promítání",
+  "key": "<svg></svg>Pět režimů promítání",
   "pages": [
    "index.html"
   ]
  },
  {
   "kind": "html",
-  "key": "Mongeovo promítání (půdorys + nárys), axonometrie (kolmá, šikmá, kosoúhlá...), kótované promítání a&nbsp;čistě 2D rýsování v&nbsp;rovině.",
+  "key": "Mongeovo promítání (půdorys + nárys), axonometrie (kolmá, šikmá, kosoúhlá...), kótované promítání, čistě 2D rýsování v&nbsp;rovině a&nbsp;řezy těles (stereometrie).",
   "pages": [
    "index.html"
   ]
@@ -191,7 +191,7 @@
  },
  {
   "kind": "html",
-  "key": "Aplikace nabízí konstrukce všech základních objektů (body, přímky, úsečky, oblouky, kuželosečky, křivky) a umožňuje přímo konstruovat složité objekty - kulové plochy, kužely, válce, hranoly, jehlany a <b>rotační a přímkové plochy</b>.",
+  "key": "Aplikace nabízí konstrukce všech základních objektů (body, přímky, úsečky, oblouky, kuželosečky, křivky) a umožňuje přímo konstruovat složité objekty - kulové plochy, kužely, válce, hranoly, jehlany a rotační a přímkové plochy.",
   "pages": [
    "index.html"
   ]
