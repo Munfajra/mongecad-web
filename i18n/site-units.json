@@ -454,21 +454,21 @@
  },
  {
   "kind": "attr",
-  "key": "Stáhněte si MongeCAD 1.4.0 pro Windows (instalátor) nebo Linux (balíček .deb či portable ZIP). Zdarma.",
+  "key": "Stáhněte si MongeCAD 1.5.0 pro Windows (instalátor) nebo Linux (balíček .deb či portable ZIP). Zdarma.",
   "pages": [
    "stazeni.html"
   ]
  },
  {
   "kind": "html",
-  "key": "Aktuální verze: <strong>1.4.0</strong> (listopad 2026). Všechny balíčky obsahují všechny potřebné knihovny včetně veškerých závislostí, Javu není třeba instalovat. <a href=\"https://github.com/Munfajra/MongeCAD-releases/releases\">GitHub&nbsp;→</a>",
+  "key": "Aktuální verze: <strong>1.5.0</strong> (listopad 2026). Všechny balíčky obsahují všechny potřebné knihovny včetně veškerých závislostí, Javu není třeba instalovat. <a href=\"https://github.com/Munfajra/MongeCAD-releases/releases\">GitHub&nbsp;→</a>",
   "pages": [
    "stazeni.html"
   ]
  },
  {
   "kind": "html",
-  "key": "<a href=\"changelog.html\">Co je nového ve verzi 1.4.0? Prohlédnout changelog&nbsp;→</a>",
+  "key": "<a href=\"changelog.html\">Co je nového ve verzi 1.5.0? Prohlédnout changelog&nbsp;→</a>",
   "pages": [
    "stazeni.html"
   ]
@@ -482,14 +482,14 @@
  },
  {
   "kind": "html",
-  "key": "Instalátor (EXE), 64-bit · 124&nbsp;MB · Windows 10/11",
+  "key": "Instalátor (EXE), 64-bit · 125&nbsp;MB · Windows 10/11",
   "pages": [
    "stazeni.html"
   ]
  },
  {
   "kind": "html",
-  "key": "Stáhnout MongeCAD-1.4.0-setup.exe",
+  "key": "Stáhnout MongeCAD-1.5.0-setup.exe",
   "pages": [
    "stazeni.html"
   ]
@@ -517,14 +517,14 @@
  },
  {
   "kind": "html",
-  "key": "Archiv ZIP, 64-bit · 150&nbsp;MB · bez instalace",
+  "key": "Archiv ZIP, 64-bit · 151&nbsp;MB · bez instalace",
   "pages": [
    "stazeni.html"
   ]
  },
  {
   "kind": "html",
-  "key": "Stáhnout MongeCAD-1.4.0-portable_windows.zip",
+  "key": "Stáhnout MongeCAD-1.5.0-portable_windows.zip",
   "pages": [
    "stazeni.html"
   ]
@@ -552,14 +552,14 @@
  },
  {
   "kind": "html",
-  "key": "Stáhnout mongecad_1.4.0_amd64.deb",
+  "key": "Stáhnout mongecad_1.5.0_amd64.deb",
   "pages": [
    "stazeni.html"
   ]
  },
  {
   "kind": "html",
-  "key": "Instalace: <code>sudo apt install ./mongecad_1.4.0_amd64.deb</code>",
+  "key": "Instalace: <code>sudo apt install ./mongecad_1.5.0_amd64.deb</code>",
   "pages": [
    "stazeni.html"
   ]
@@ -573,14 +573,14 @@
  },
  {
   "kind": "html",
-  "key": "Archiv ZIP, x86-64 · 156&nbsp;MB · bez instalace",
+  "key": "Archiv ZIP, x86-64 · 157&nbsp;MB · bez instalace",
   "pages": [
    "stazeni.html"
   ]
  },
  {
   "kind": "html",
-  "key": "Stáhnout MongeCAD-1.4.0-portable_linux.zip",
+  "key": "Stáhnout MongeCAD-1.5.0-portable_linux.zip",
   "pages": [
    "stazeni.html"
   ]
@@ -1508,6 +1508,181 @@
  },
  {
   "kind": "html",
+  "key": "<span class=\"release-version\"> <strong>Verze 1.5.0</strong> <time datetime=\"2026-11-28\"> - 28. listopadu 2026</time> </span>",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Řezy těles (stereometrie)",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Přibyl nový režim Řezy těles určený pro stereometrii na střední škole. Rýsuje se ve volném rovnoběžném promítání bez průměten a os, přímo na tělese.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Na úvodní kartě zvolíte pohled (pravý či levý nadhled nebo podhled), úhel hloubkové osy a zkrácení a také těleso: krychli, pravidelný hranol nebo jehlan s libovolným počtem stran podstavy a vlastními rozměry.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Body, přímky a úsečky se zadávají přímo do stěn tělesa – stačí kliknout do stěny. Překrývá-li se viditelná stěna se zakrytou, přepnete mezi nimi klávesou Tab nebo pravým tlačítkem.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Rovinu řezu zadáte třemi body nebo přímkou a bodem. Zobrazí se jako poloprůhledný rovnoběžník a lze do ní zadávat další objekty stejně jako do stěn.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "K dispozici je průnik přímek, rovnoběžky a kolmice ve stěně či rovině, úsečka na přímce a styl Pomocná pro pomocné konstrukce.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Mezi samostatnými úlohami přibyly úlohy na řezy krychle, hranolu a jehlanu s automatickou kontrolou řešení.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Výkres z Řezů těles lze převést do všech zbývajících promítání a exportovat do PDF.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ve všech režimech nyní můžete vytvářet vlastní krokované návody. Jednotlivé kroky postupně představí průběh konstrukce podobně jako prezentace.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Návod se ukládá přímo do souboru .monge. Po otevření výkresu aplikace nabídne jeho přehrání.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Hotový návod lze exportovat do PDF jako sérii snímků, které můžete použít například při výuce nebo prezentaci postupu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ke každému kroku lze pomocí textového editoru doplnit vysvětlení. Editor podporuje také matematické symboly.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vzhled objektů lze pro jednotlivé kroky návodu upravit bez změny samotného výkresu — například objekt zvýraznit nebo mu nastavit jinou barvu či styl čáry.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Při tvorbě návodu lze kroky přeskakovat, takže do výsledného postupu nemusíte zahrnout každou změnu ve výkresu.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Nastavení",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "V nastavení si nyní můžete zvolit vlastní maximální počet kroků uchovávaných v historii změn.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Reset postupu v tutoriálech a v samostatných úlohách je nyní nutné potvrdit, aby postup nesmazalo nechtěné kliknutí.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Opravy",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vrcholy kliknutého n-úhelníku v axonometrii už odpovídají zvolené poloze kurzoru.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Vytvoření a následné pojmenování bodu se nyní uloží jako jediný krok historie.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Změny tloušťky čar a velikosti bodů už do historie neukládají zbytečné mezikroky.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Ve 3D náhledu se nyní zobrazují popisky vrcholů všech těles bez ohledu na způsob jejich vytvoření.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Do angličtiny a slovenštiny bylo přeloženo několik dříve nepřeložených textů.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Upraveno škálování UI na menších monitorech.",
+  "pages": [
+   "changelog.html"
+  ]
+ },
+ {
+  "kind": "html",
   "key": "<span class=\"release-version\"> <strong>Verze 1.4.0</strong> <time datetime=\"2026-11-17\"> - 17. listopadu 2026</time> </span>",
   "pages": [
    "changelog.html"
@@ -1649,13 +1824,6 @@
  {
   "kind": "html",
   "key": "Počet úloh bude v budoucnu rozšiřován.",
-  "pages": [
-   "changelog.html"
-  ]
- },
- {
-  "kind": "html",
-  "key": "Opravy",
   "pages": [
    "changelog.html"
   ]

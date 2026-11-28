@@ -1,229 +1,148 @@
 {
-  "version": "1.4.0",
+  "version": "1.5.0",
   "downloadUrl": "https://mongecad.cz/stazeni.html",
   "releaseUrl": "https://mongecad.cz/stazeni.html",
   "releaseNotesUrl": "https://mongecad.cz/changelog.html",
   "changelog": [
     {
-      "title": "Lokalizace",
+      "title": "Řezy těles (stereometrie)",
       "items": [
-        "MongeCAD je nyní možné používat v angličtině nebo slovenštině."
-      ]
-    },
-    {
-      "title": "Usnadnění",
-      "items": [
-        "Nastavení aplikace je nyní přehlednější.",
-        "Ořezávání přímek po vytvoření v axonometrii nebo Mongeově promítání lze nyní globálně vypnout v nastavení.",
-        "Nově lze vložit rovinu i pomocí osových úseků (souřadnicové zadání roviny).",
-        "V axonometrii přibyl sdružený mód pro body, přímky a úsečky. Funkčnost je shodná s kótovaným promítáním.",
-        "Veškeré kuželosečky mají teď ve výkresu interaktivní popisek stejně jako ostatní objekty.",
-        "Nabídka speciálních znaků pro pojmenování objektů byla rozšířena.",
-        "Přidána podpora uzávorkování názvů pomocných konstrukcí a indexy se nyní vepisují dovnitř závorek."
-      ]
-    },
-    {
-      "title": "Aktualizace",
-      "items": [
-        "Aplikace se nově umí aktualizovat sama: při nové verzi stačí v dialogu kliknout na „Aktualizovat a restartovat“ (platí pro instalaci z instalátoru ve Windows a z balíčku .deb v Linuxu)."
+        "Přibyl nový režim Řezy těles určený pro stereometrii na střední škole. Rýsuje se ve volném rovnoběžném promítání bez průměten a os, přímo na tělese.",
+        "Na úvodní kartě zvolíte pohled (pravý či levý nadhled nebo podhled), úhel hloubkové osy a zkrácení a také těleso: krychli, pravidelný hranol nebo jehlan s libovolným počtem stran podstavy a vlastními rozměry.",
+        "Body, přímky a úsečky se zadávají přímo do stěn tělesa – stačí kliknout do stěny. Překrývá-li se viditelná stěna se zakrytou, přepnete mezi nimi klávesou Tab nebo pravým tlačítkem.",
+        "Rovinu řezu zadáte třemi body nebo přímkou a bodem. Zobrazí se jako poloprůhledný rovnoběžník a lze do ní zadávat další objekty stejně jako do stěn.",
+        "K dispozici je průnik přímek, rovnoběžky a kolmice ve stěně či rovině, úsečka na přímce a styl Pomocná pro pomocné konstrukce.",
+        "Mezi samostatnými úlohami přibyly úlohy na řezy krychle, hranolu a jehlanu s automatickou kontrolou řešení.",
+        "Výkres z Řezů těles lze převést do všech zbývajících promítání a exportovat do PDF."
       ]
     },
     {
       "title": "Návody",
       "items": [
-        "Přidána základní sada návodů pro Mongeovo promítání, kótované promítání, kosoúhlé promítání a kolmou axonometrii.",
-        "Návody slouží k nauce základních konstrukcí a osvojení si používání programu.",
-        "Počet návodů bude v budoucnu rozšiřován."
+        "Ve všech režimech nyní můžete vytvářet vlastní krokované návody. Jednotlivé kroky postupně představí průběh konstrukce podobně jako prezentace.",
+        "Návod se ukládá přímo do souboru .monge. Po otevření výkresu aplikace nabídne jeho přehrání.",
+        "Hotový návod lze exportovat do PDF jako sérii snímků, které můžete použít například při výuce nebo prezentaci postupu.",
+        "Ke každému kroku lze pomocí textového editoru doplnit vysvětlení. Editor podporuje také matematické symboly.",
+        "Vzhled objektů lze pro jednotlivé kroky návodu upravit bez změny samotného výkresu — například objekt zvýraznit nebo mu nastavit jinou barvu či styl čáry.",
+        "Při tvorbě návodu lze kroky přeskakovat, takže do výsledného postupu nemusíte zahrnout každou změnu ve výkresu."
       ]
     },
     {
-      "title": "Samostatné úlohy",
+      "title": "Nastavení",
       "items": [
-        "Pro každý režim byla přidána sada úloh (celkem přes 120), na jejichž vypracování jsou dovoleny pouze základní nástroje.",
-        "Program sám rozpozná, zda byl zadaný úkol v úloze splněn. Uživatel má možnost si řešení zobrazit, úlohu však v takovém pokusu nebude dále možno označit za splněnou.",
-        "Zadání jsou generována náhodně v rámci předem daných pravidel, takže je každá polohová úloha unikátní.",
-        "Odměnou za každou vyřešenou úlohu jsou body, kterými si uživatel buduje svůj titul v aplikaci.",
-        "Počet úloh bude v budoucnu rozšiřován."
+        "V nastavení si nyní můžete zvolit vlastní maximální počet kroků uchovávaných v historii změn.",
+        "Reset postupu v tutoriálech a v samostatných úlohách je nyní nutné potvrdit, aby postup nesmazalo nechtěné kliknutí."
       ]
     },
     {
       "title": "Opravy",
       "items": [
-        "Opraven pád aplikace při nešťastném načasování výběru rovnoběžné/kolmé úsečky a resetování konstrukce.",
-        "Přímky sloužící jako vzor pro rovnoběžné nebo kolmé směry již indikují výběr podobně jako úsečky.",
-        "Přepracována logika speciálního kurzoru, který se na některých strojích nevykresloval správně.",
-        "Aktualizovány popisky nástrojů, které zobrazovaly špatnou klávesovou zkratku.",
-        "V kótovaném promítání sdružené konstrukce pro přímky, roviny a úsečky již akceptují výběr bodů ze seznamu objektů (dříve jen kliknutí na výkresu).",
-        "U nástroje \"Přenést vzdálenost\" se již kurzor přichytává k průsečíkům, které leží v horizontálním či vertikálním směru od prvního bodu.",
-        "Detekce vytvořených mnohoúhelníků přepracována, aby rozpoznala i rozšíření na mnohoúhelník o více vrcholech než byl původní.",
-        "Pojmenování mnohoúhelníků, jehlanů a kvádrů bylo přepracováno, aby přejmenování vrcholů bylo přehlednější.",
-        "Sdílené popisky objektů, překrývají-li se, nově zahrnují i pomocné body a přímky.",
-        "Opravena chyba, kdy se horní indexy v názvu bodů v kótovaném promítání zobrazovaly za kótou.",
-        "Popisky konstrukcí v PDF exportu jsou nyní konzistentnější s náhledem.",
-        "Barvy průměten ve 3D náhledu se po zavření a opětovném otevření již neresetují.",
-        "Horní indexy by již neměly zůstávat v nabídce pojmenování objektů z předchozích konstrukcí.",
-        "Hlavní menu aplikace si nyní drží rozpracovaný stav při přepínání mezi kartami výkresů a domovskou obrazovkou.",
-        "Spuštění vestavěného 3D okna nyní správně centruje výkres (zejména v Axonometrii).",
-        "Při převodu výkresu mezi režimy Mongeovo a Kótované promítání se nyní resetují veškeré pomocné konstrukce.",
-        "Okno aplikace nyní respektuje světlý/tmavý režim.",
-        "Doplnění průmětů přímek v axonometrii již akceptuje jako vzor pro rovnoběžný a kolmý směr i axonometrický průmět jiné přímky.",
-        "Dokončení přímek se zapnutou kolmostí nebo rovnoběžností nyní nepřeskakuje pojmenování (pokud bylo zapnuto).",
-        "U hyperbol v nárysu je opraveno přichytávání kurzoru a nastavování viditelnosti.",
-        "Doplnění průmětu úsečky v Mongeově promítání už nebude duplikovat původní průmět při zapnuté kolmosti nebo rovnoběžnosti."
+        "Vrcholy kliknutého n-úhelníku v axonometrii už odpovídají zvolené poloze kurzoru.",
+        "Vytvoření a následné pojmenování bodu se nyní uloží jako jediný krok historie.",
+        "Změny tloušťky čar a velikosti bodů už do historie neukládají zbytečné mezikroky.",
+        "Ve 3D náhledu se nyní zobrazují popisky vrcholů všech těles bez ohledu na způsob jejich vytvoření.",
+        "Do angličtiny a slovenštiny bylo přeloženo několik dříve nepřeložených textů.",
+        "Upraveno škálování UI na menších monitorech."
       ]
     }
   ],
   "changelogTranslations": {
     "en": [
       {
-        "title": "Localization",
+        "title": "Sections of solids (stereometry)",
         "items": [
-          "MongeCAD can now be used in English or Slovak."
+          "A new mode, Sections of solids, designed for secondary-school stereometry. You draw in free parallel projection without projection planes and axes, directly on the solid.",
+          "On the start card you choose the view (right or left view from above or below), the angle and shortening of the depth axis, and the solid: a cube, a regular prism or a pyramid with any number of base sides and custom dimensions.",
+          "Points, lines and segments are entered directly into the faces of the solid – just click into a face. If a visible face overlaps a hidden one, switch between them with the Tab key or the right mouse button.",
+          "A section plane is entered by three points or by a line and a point. It is displayed as a semi-transparent parallelogram, and further objects can be entered into it just like into the faces.",
+          "Available tools include the intersection of lines, parallels and perpendiculars in a face or plane, a segment on a line and the Auxiliary style for auxiliary constructions.",
+          "The standalone tasks now include sections of a cube, a prism and a pyramid with automatic checking of the solution.",
+          "A drawing from Sections of solids can be converted to all other projections and exported to PDF."
         ]
       },
       {
-        "title": "Usability",
+        "title": "Guides",
         "items": [
-          "The application settings are now clearer.",
-          "Clipping of newly created lines in axonometry or Monge projection can now be turned off globally in the settings.",
-          "A plane can now also be entered by its axis intercepts (coordinate input of a plane).",
-          "Axonometry has a new associated mode for points, lines and segments. It works the same way as in dimensioned projection.",
-          "All conics now have an interactive label in the drawing, just like other objects.",
-          "The selection of special characters for naming objects has been extended.",
-          "Names of auxiliary constructions can now be put in brackets, and indices are now written inside the brackets."
+          "In all modes you can now create your own step-by-step guides. The individual steps present the course of the construction one by one, similar to a presentation.",
+          "The guide is saved directly in the .monge file. When the drawing is opened, the application offers to play it.",
+          "A finished guide can be exported to PDF as a series of slides that you can use, for example, in teaching or to present the procedure.",
+          "An explanation can be added to each step using the text editor. The editor also supports mathematical symbols.",
+          "The appearance of objects can be adjusted for individual steps of the guide without changing the drawing itself — for example, highlight an object or give it a different colour or line style.",
+          "Steps can be skipped when creating a guide, so you do not have to include every change of the drawing in the final procedure."
         ]
       },
       {
-        "title": "Updates",
+        "title": "Settings",
         "items": [
-          "The application can now update itself: when a new version is available, just click “Update and restart” in the dialog (applies to installations from the Windows installer and from the .deb package on Linux)."
-        ]
-      },
-      {
-        "title": "Tutorials",
-        "items": [
-          "Added a basic set of tutorials for Monge projection, dimensioned projection, oblique projection and orthogonal axonometry.",
-          "The tutorials teach the basic constructions and how to use the program.",
-          "More tutorials will be added in the future."
-        ]
-      },
-      {
-        "title": "Standalone tasks",
-        "items": [
-          "Each mode now has a set of tasks (over 120 in total) that may be solved with the basic tools only.",
-          "The program recognizes by itself whether the task has been completed. You can display the solution, but the task can then no longer be marked as completed in that attempt.",
-          "Assignments are generated randomly within predefined rules, so every positional task is unique.",
-          "Every solved task earns points with which you build up your title in the application.",
-          "More tasks will be added in the future."
+          "You can now set your own maximum number of steps kept in the change history.",
+          "Resetting the progress in tutorials and standalone tasks now has to be confirmed, so that an accidental click does not delete your progress."
         ]
       },
       {
         "title": "Fixes",
         "items": [
-          "Fixed a crash caused by unlucky timing between selecting a parallel/perpendicular segment and resetting the construction.",
-          "Lines used as a reference for parallel or perpendicular directions now indicate the selection, just like segments.",
-          "Reworked the logic of the special cursor, which was not drawn correctly on some machines.",
-          "Updated tooltips of tools that showed a wrong keyboard shortcut.",
-          "In dimensioned projection, associated constructions of lines, planes and segments now accept selecting points from the object list (previously only by clicking in the drawing).",
-          "With the “Transfer distance” tool, the cursor now snaps to intersections lying horizontally or vertically from the first point.",
-          "Detection of created polygons has been reworked so that it also recognizes an extension to a polygon with more vertices than the original one.",
-          "Naming of polygons, pyramids and cuboids has been reworked to make renaming of vertices clearer.",
-          "Shared labels of overlapping objects now include auxiliary points and lines as well.",
-          "Fixed a bug where superscripts in point names in dimensioned projection were displayed after the elevation.",
-          "Construction labels in the PDF export are now more consistent with the preview.",
-          "Colours of the projection planes in the 3D preview no longer reset after closing and reopening.",
-          "Superscripts should no longer stay in the naming menu from previous constructions.",
-          "The main menu now keeps its state when switching between drawing tabs and the home screen.",
-          "Opening the embedded 3D window now centres the drawing correctly (especially in axonometry).",
-          "Converting a drawing between Monge projection and dimensioned projection now resets all auxiliary constructions.",
-          "The application window now respects the light/dark mode.",
-          "Completing line projections in axonometry now also accepts the axonometric projection of another line as a reference for the parallel and perpendicular direction.",
-          "Completing lines with perpendicularity or parallelism turned on no longer skips naming (if naming is enabled).",
-          "Fixed cursor snapping and visibility settings of hyperbolas in the elevation.",
-          "Completing a segment projection in Monge projection no longer duplicates the original projection when perpendicularity or parallelism is turned on."
+          "The vertices of a clicked polygon in axonometry now match the chosen cursor position.",
+          "Creating a point and naming it is now saved as a single history step.",
+          "Changes of line width and point size no longer save unnecessary intermediate steps to the history.",
+          "The 3D preview now shows vertex labels of all solids, regardless of how they were created.",
+          "Several previously untranslated texts have been translated into English and Slovak.",
+          "Adjusted UI scaling on smaller monitors."
         ]
       }
     ],
     "sk": [
       {
-        "title": "Lokalizácia",
+        "title": "Rezy telies (stereometria)",
         "items": [
-          "MongeCAD je teraz možné používať v angličtine alebo slovenčine."
-        ]
-      },
-      {
-        "title": "Uľahčenie práce",
-        "items": [
-          "Nastavenia aplikácie sú teraz prehľadnejšie.",
-          "Orezávanie priamok po vytvorení v axonometrii alebo Mongeovom premietaní je teraz možné globálne vypnúť v nastaveniach.",
-          "Novo je možné zadať rovinu aj pomocou osových úsekov (súradnicové zadanie roviny).",
-          "V axonometrii pribudol združený mód pre body, priamky a úsečky. Funguje rovnako ako v kótovanom premietaní.",
-          "Všetky kužeľosečky majú teraz vo výkrese interaktívny popis rovnako ako ostatné objekty.",
-          "Ponuka špeciálnych znakov na pomenovanie objektov bola rozšírená.",
-          "Pridaná podpora zátvoriek v názvoch pomocných konštrukcií a indexy sa teraz vpisujú dovnútra zátvoriek."
-        ]
-      },
-      {
-        "title": "Aktualizácie",
-        "items": [
-          "Aplikácia sa teraz vie aktualizovať sama: pri novej verzii stačí v dialógu kliknúť na „Aktualizovať a reštartovať“ (platí pre inštaláciu z inštalátora vo Windows a z balíčka .deb v Linuxe)."
+          "Pribudol nový režim Rezy telies určený pre stereometriu na strednej škole. Rysuje sa vo voľnom rovnobežnom premietaní bez priemetní a osí, priamo na telese.",
+          "Na úvodnej karte zvolíte pohľad (pravý či ľavý nadhľad alebo podhľad), uhol hĺbkovej osi a skrátenie a tiež teleso: kocku, pravidelný hranol alebo ihlan s ľubovoľným počtom strán podstavy a vlastnými rozmermi.",
+          "Body, priamky a úsečky sa zadávajú priamo do stien telesa – stačí kliknúť do steny. Ak sa viditeľná stena prekrýva so zakrytou, prepnete medzi nimi klávesom Tab alebo pravým tlačidlom.",
+          "Rovinu rezu zadáte tromi bodmi alebo priamkou a bodom. Zobrazí sa ako polopriehľadný rovnobežník a dajú sa do nej zadávať ďalšie objekty rovnako ako do stien.",
+          "K dispozícii je priesečník priamok, rovnobežky a kolmice v stene či rovine, úsečka na priamke a štýl Pomocná pre pomocné konštrukcie.",
+          "Medzi samostatnými úlohami pribudli úlohy na rezy kocky, hranola a ihlana s automatickou kontrolou riešenia.",
+          "Výkres z Rezov telies je možné previesť do všetkých ostatných premietaní a exportovať do PDF."
         ]
       },
       {
         "title": "Návody",
         "items": [
-          "Pridaná základná sada návodov pre Mongeovo premietanie, kótované premietanie, kosouhlé premietanie a kolmú axonometriu.",
-          "Návody slúžia na naučenie základných konštrukcií a osvojenie si používania programu.",
-          "Počet návodov sa bude v budúcnosti rozširovať."
+          "Vo všetkých režimoch teraz môžete vytvárať vlastné krokované návody. Jednotlivé kroky postupne predstavia priebeh konštrukcie podobne ako prezentácia.",
+          "Návod sa ukladá priamo do súboru .monge. Po otvorení výkresu aplikácia ponúkne jeho prehranie.",
+          "Hotový návod je možné exportovať do PDF ako sériu snímok, ktoré môžete použiť napríklad pri výučbe alebo prezentácii postupu.",
+          "Ku každému kroku je možné pomocou textového editora doplniť vysvetlenie. Editor podporuje aj matematické symboly.",
+          "Vzhľad objektov je možné pre jednotlivé kroky návodu upraviť bez zmeny samotného výkresu — napríklad objekt zvýrazniť alebo mu nastaviť inú farbu či štýl čiary.",
+          "Pri tvorbe návodu je možné kroky preskakovať, takže do výsledného postupu nemusíte zahrnúť každú zmenu vo výkrese."
         ]
       },
       {
-        "title": "Samostatné úlohy",
+        "title": "Nastavenia",
         "items": [
-          "Pre každý režim bola pridaná sada úloh (celkovo viac ako 120), na ktorých vypracovanie sú dovolené iba základné nástroje.",
-          "Program sám rozpozná, či bola zadaná úloha splnená. Používateľ si môže riešenie zobraziť, úlohu však v takom pokuse už nebude možné označiť za splnenú.",
-          "Zadania sa generujú náhodne v rámci vopred daných pravidiel, takže každá polohová úloha je jedinečná.",
-          "Odmenou za každú vyriešenú úlohu sú body, ktorými si používateľ buduje svoj titul v aplikácii.",
-          "Počet úloh sa bude v budúcnosti rozširovať."
+          "V nastaveniach si teraz môžete zvoliť vlastný maximálny počet krokov uchovávaných v histórii zmien.",
+          "Reset postupu v tutoriáloch a v samostatných úlohách je teraz nutné potvrdiť, aby postup nezmazalo nechcené kliknutie."
         ]
       },
       {
         "title": "Opravy",
         "items": [
-          "Opravený pád aplikácie pri nešťastnom načasovaní výberu rovnobežnej/kolmej úsečky a resetovania konštrukcie.",
-          "Priamky slúžiace ako vzor pre rovnobežné alebo kolmé smery už indikujú výber podobne ako úsečky.",
-          "Prepracovaná logika špeciálneho kurzora, ktorý sa na niektorých počítačoch nevykresľoval správne.",
-          "Aktualizované popisy nástrojov, ktoré zobrazovali nesprávnu klávesovú skratku.",
-          "V kótovanom premietaní združené konštrukcie pre priamky, roviny a úsečky už akceptujú výber bodov zo zoznamu objektov (predtým len kliknutím do výkresu).",
-          "Pri nástroji „Preniesť vzdialenosť“ sa kurzor už prichytáva k priesečníkom, ktoré ležia vo vodorovnom či zvislom smere od prvého bodu.",
-          "Detekcia vytvorených mnohouholníkov bola prepracovaná, aby rozpoznala aj rozšírenie na mnohouholník s viacerými vrcholmi, než mal pôvodný.",
-          "Pomenovanie mnohouholníkov, ihlanov a kvádrov bolo prepracované, aby bolo premenovanie vrcholov prehľadnejšie.",
-          "Zdieľané popisy prekrývajúcich sa objektov teraz zahŕňajú aj pomocné body a priamky.",
-          "Opravená chyba, keď sa horné indexy v názve bodov v kótovanom premietaní zobrazovali za kótou.",
-          "Popisy konštrukcií v PDF exporte sú teraz konzistentnejšie s náhľadom.",
-          "Farby priemetní v 3D náhľade sa po zatvorení a opätovnom otvorení už neresetujú.",
-          "Horné indexy by už nemali zostávať v ponuke pomenovania objektov z predchádzajúcich konštrukcií.",
-          "Hlavné menu aplikácie si teraz drží rozpracovaný stav pri prepínaní medzi kartami výkresov a domovskou obrazovkou.",
-          "Spustenie vstavaného 3D okna teraz správne centruje výkres (najmä v axonometrii).",
-          "Pri prevode výkresu medzi Mongeovým a kótovaným premietaním sa teraz resetujú všetky pomocné konštrukcie.",
-          "Okno aplikácie teraz rešpektuje svetlý/tmavý režim.",
-          "Doplnenie priemetov priamok v axonometrii už akceptuje ako vzor pre rovnobežný a kolmý smer aj axonometrický priemet inej priamky.",
-          "Dokončenie priamok so zapnutou kolmosťou alebo rovnobežnosťou už nepreskakuje pomenovanie (ak je zapnuté).",
-          "Pri hyperbolách v náryse je opravené prichytávanie kurzora a nastavovanie viditeľnosti.",
-          "Doplnenie priemetu úsečky v Mongeovom premietaní už neduplikuje pôvodný priemet pri zapnutej kolmosti alebo rovnobežnosti."
+          "Vrcholy kliknutého n-uholníka v axonometrii už zodpovedajú zvolenej polohe kurzora.",
+          "Vytvorenie a následné pomenovanie bodu sa teraz uloží ako jediný krok histórie.",
+          "Zmeny hrúbky čiar a veľkosti bodov už do histórie neukladajú zbytočné medzikroky.",
+          "V 3D náhľade sa teraz zobrazujú popisy vrcholov všetkých telies bez ohľadu na spôsob ich vytvorenia.",
+          "Do angličtiny a slovenčiny bolo preložených niekoľko predtým nepreložených textov.",
+          "Upravené škálovanie UI na menších monitoroch."
         ]
       }
     ]
   },
   "installers": {
     "windows-inno": {
-      "url": "https://github.com/Munfajra/MongeCAD-releases/releases/download/v1.4.0/MongeCAD-1.4.0-setup.exe",
-      "sha256": "c2977f15c3169f6de4d342f764d755084bd089ca240e34273077a582b9dde648"
+      "url": "https://github.com/Munfajra/MongeCAD-releases/releases/download/v1.5.0/MongeCAD-1.5.0-setup.exe",
+      "sha256": "10c6b671f2366903070f453c3479245d1958d4bf27db49a9f3494f0eb88ef021"
     },
     "linux-deb": {
-      "url": "https://github.com/Munfajra/MongeCAD-releases/releases/download/v1.4.0/mongecad_1.4.0_amd64.deb",
-      "sha256": "2ee6b8732ec57969b0a850e95b69caf15b3c9bb50acd198d64f3b2bd4bd68017"
+      "url": "https://github.com/Munfajra/MongeCAD-releases/releases/download/v1.5.0/mongecad_1.5.0_amd64.deb",
+      "sha256": "9ac9b2735e8f55e740fd4a587561ed349d61b156be349d95907bcaf5d8b4943b"
     }
   },
-  "publishedAt": "2026-11-17"
+  "publishedAt": "2026-11-28"
 }
