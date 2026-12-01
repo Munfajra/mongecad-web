@@ -211,5 +211,8 @@
 
   // Přeložené jsou jen stránky; tlačítka aplikace (MongeCAD Web) si jazyk řídí samy.
   buildSwitcher();
-  apply(storedLanguage() || browserLanguage());
+  // Roboti vyhledávačů (Googlebot vykresluje JS s anglickým prohlížečem) mají indexovat
+  // původní český obsah stránky, ne automatický překlad podle jazyka prohlížeče.
+  var isCrawler = /bot|crawl|spider|slurp|seznam|lighthouse|headlesschrome/i.test(navigator.userAgent || '');
+  apply(isCrawler ? 'cs' : (storedLanguage() || browserLanguage()));
 })();
