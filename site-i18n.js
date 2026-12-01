@@ -17,9 +17,17 @@
   var COLUMN = { en: 0, sk: 1 };
 
   var DICT = {
-"MongeCAD — CAD pro deskriptivní geometrii": [
-"MongeCAD — CAD for descriptive geometry",
-"MongeCAD — CAD pre deskriptívnu geometriu"
+"MongeCAD — program na deskriptivní geometrii a rýsování zdarma": [
+"MongeCAD — free software for descriptive geometry and technical drawing",
+"MongeCAD — program na deskriptívnu geometriu a rysovanie zadarmo"
+],
+"Program na deskriptivní geometrii a&nbsp;rýsování zdarma": [
+"Free software for descriptive geometry and&nbsp;technical drawing",
+"Program na deskriptívnu geometriu a&nbsp;rysovanie zadarmo"
+],
+"Mongeovo promítání online v prohlížeči — MongeCAD Web": [
+"Monge projection online in your browser — MongeCAD Web",
+"Mongeovo premietanie online v prehliadači — MongeCAD Web"
 ],
 "Domů": [
 "Home",
@@ -157,9 +165,9 @@
 "Support development",
 "Podporiť vývoj"
 ],
-"Stažení — MongeCAD": [
-"Download — MongeCAD",
-"Na stiahnutie — MongeCAD"
+"Stáhnout MongeCAD zdarma — Windows a Linux": [
+"Download MongeCAD for free — Windows and Linux",
+"Stiahnuť MongeCAD zadarmo — Windows a Linux"
 ],
 "Aktuální verze: <strong>1.5.0</strong> (listopad 2026). Všechny balíčky obsahují všechny potřebné knihovny včetně veškerých závislostí, Javu není třeba instalovat. <a href=\"https://github.com/Munfajra/MongeCAD-releases/releases\">GitHub&nbsp;→</a>": [
 "Current version: <strong>1.5.0</strong> (November 2026). All packages contain every required library including all dependencies, there is no need to install Java. <a href=\"https://github.com/Munfajra/MongeCAD-releases/releases\">GitHub&nbsp;→</a>",
@@ -897,9 +905,9 @@
 "You can find the content in&nbsp;the section <a href=\"o-programu.html#podporit\">About → How you can help</a>.",
 "Obsah nájdete v&nbsp;sekcii <a href=\"o-programu.html#podporit\">O&nbsp;programe → Ako môžete pomôcť</a>."
 ],
-"Návody a úlohy — MongeCAD": [
-"Tutorials and tasks — MongeCAD",
-"Návody a úlohy — MongeCAD"
+"Návody a úlohy z deskriptivní geometrie — MongeCAD": [
+"Descriptive geometry tutorials and tasks — MongeCAD",
+"Návody a úlohy z deskriptívnej geometrie — MongeCAD"
 ],
 "Návody a samostatné úlohy": [
 "Tutorials and standalone tasks",
@@ -1511,9 +1519,9 @@
 ]
 };
 var ATTR = {
-"MongeCAD je CAD aplikace pro deskriptivní geometrii: Mongeovo promítání, axonometrie, kótované promítání, stereometrie a živá 3D vizualizace pro Windows a Linux. Mongeovo promítání a rýsování v rovině spustíte i rovnou v prohlížeči, včetně 3D náhledu a bez instalace.": [
-"MongeCAD is a CAD application for descriptive geometry: Monge projection, axonometry, dimensioned projection, solid geometry and live 3D visualization for Windows and Linux. Monge projection and drawing in the plane also run right in your browser, including the 3D preview and with no installation.",
-"MongeCAD je CAD aplikácia pre deskriptívnu geometriu: Mongeovo premietanie, axonometria, kótované premietanie, stereometria a živá 3D vizualizácia pre Windows a Linux. Mongeovo premietanie a rysovanie v rovine spustíte aj priamo v prehliadači, vrátane 3D náhľadu a bez inštalácie."
+"MongeCAD je program zdarma pro deskriptivní geometrii a rýsování: Mongeovo promítání, axonometrie, kótované promítání, řezy těles (stereometrie) a živá 3D vizualizace pro Windows a Linux. Mongeovo promítání a rýsování v rovině spustíte i online v prohlížeči, včetně 3D náhledu a bez instalace.": [
+"MongeCAD is free software for descriptive geometry and technical drawing: Monge projection, axonometry, dimensioned projection, sections of solids (solid geometry) and live 3D visualization for Windows and Linux. Monge projection and drawing in the plane also run online in your browser, including the 3D preview and with no installation.",
+"MongeCAD je program zadarmo na deskriptívnu geometriu a rysovanie: Mongeovo premietanie, axonometria, kótované premietanie, rezy telies (stereometria) a živá 3D vizualizácia pre Windows a Linux. Mongeovo premietanie a rysovanie v rovine spustíte aj online v prehliadači, vrátane 3D náhľadu a bez inštalácie."
 ],
 "Průnik válce s jednodílným rotačním hyperboloidem — živý 3D pohled MongeCAD": [
 "Intersection of a cylinder and a hyperboloid of one sheet — live 3D view in MongeCAD",
@@ -1535,21 +1543,21 @@ var ATTR = {
 "Vector drawing: axonometric view of the intersection of a cylinder and a hyperboloid of one sheet",
 "Vektorový výkres: axonometrické zobrazenie prieniku valca a jednodielneho rotačného hyperboloidu"
 ],
-"Průsečnice 2 rovin v kótovaném promítání": [
-"Intersection line of 2 planes in dimensioned projection",
-"Priesečnica 2 rovín v kótovanom premietaní"
+"Výkres: průsečnice dvou rovin v kótovaném promítání": [
+"Drawing: intersection line of two planes in dimensioned projection",
+"Výkres: priesečnica dvoch rovín v kótovanom premietaní"
 ],
-"Průnik torusu rovinou.": [
-"Section of a torus by a plane.",
-"Rez anuloidu rovinou."
+"Vektorový výkres: řez anuloidu (torusu) tečnou rovinou": [
+"Vector drawing: section of a torus by a tangent plane",
+"Vektorový výkres: rez anuloidu (torusu) dotykovou rovinou"
 ],
-"Řez koule v MP": [
-"Section of a sphere in Monge projection",
-"Rez gule v MP"
+"Vektorový výkres: řez kulové plochy rovinou v Mongeově promítání": [
+"Vector drawing: plane section of a sphere in Monge projection",
+"Vektorový výkres: rez guľovej plochy rovinou v Mongeovom premietaní"
 ],
-"Řez válce v axonometrii": [
-"Section of a cylinder in axonometry",
-"Rez valca v axonometrii"
+"Vektorový výkres: řez válce rovinou v kolmé axonometrii": [
+"Vector drawing: plane section of a cylinder in orthogonal axonometry",
+"Vektorový výkres: rez valca rovinou v kolmej axonometrii"
 ],
 "Řez válce v axonometrii (3D náhled)": [
 "Section of a cylinder in axonometry (3D preview)",
@@ -1814,5 +1822,8 @@ var JS = {
 
   // Přeložené jsou jen stránky; tlačítka aplikace (MongeCAD Web) si jazyk řídí samy.
   buildSwitcher();
-  apply(storedLanguage() || browserLanguage());
+  // Roboti vyhledávačů (Googlebot vykresluje JS s anglickým prohlížečem) mají indexovat
+  // původní český obsah stránky, ne automatický překlad podle jazyka prohlížeče.
+  var isCrawler = /bot|crawl|spider|slurp|seznam|lighthouse|headlesschrome/i.test(navigator.userAgent || '');
+  apply(isCrawler ? 'cs' : (storedLanguage() || browserLanguage()));
 })();

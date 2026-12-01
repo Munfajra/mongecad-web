@@ -1,14 +1,14 @@
 [
  {
   "kind": "html",
-  "key": "MongeCAD — CAD pro deskriptivní geometrii",
+  "key": "MongeCAD — program na deskriptivní geometrii a rýsování zdarma",
   "pages": [
    "index.html"
   ]
  },
  {
   "kind": "attr",
-  "key": "MongeCAD je CAD aplikace pro deskriptivní geometrii: Mongeovo promítání, axonometrie, kótované promítání, stereometrie a živá 3D vizualizace pro Windows a Linux. Mongeovo promítání a rýsování v rovině spustíte i rovnou v prohlížeči, včetně 3D náhledu a bez instalace.",
+  "key": "MongeCAD je program zdarma pro deskriptivní geometrii a rýsování: Mongeovo promítání, axonometrie, kótované promítání, řezy těles (stereometrie) a živá 3D vizualizace pro Windows a Linux. Mongeovo promítání a rýsování v rovině spustíte i online v prohlížeči, včetně 3D náhledu a bez instalace.",
   "pages": [
    "index.html"
   ]
@@ -137,6 +137,13 @@
    "navody.html",
    "o-programu.html",
    "stazeni.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "Program na deskriptivní geometrii a&nbsp;rýsování zdarma",
+  "pages": [
+   "index.html"
   ]
  },
  {
@@ -338,7 +345,7 @@
  },
  {
   "kind": "attr",
-  "key": "Průsečnice 2 rovin v kótovaném promítání",
+  "key": "Výkres: průsečnice dvou rovin v kótovaném promítání",
   "pages": [
    "index.html"
   ]
@@ -352,7 +359,7 @@
  },
  {
   "kind": "attr",
-  "key": "Průnik torusu rovinou.",
+  "key": "Vektorový výkres: řez anuloidu (torusu) tečnou rovinou",
   "pages": [
    "index.html"
   ]
@@ -366,7 +373,7 @@
  },
  {
   "kind": "attr",
-  "key": "Řez koule v MP",
+  "key": "Vektorový výkres: řez kulové plochy rovinou v Mongeově promítání",
   "pages": [
    "index.html"
   ]
@@ -380,7 +387,7 @@
  },
  {
   "kind": "attr",
-  "key": "Řez válce v axonometrii",
+  "key": "Vektorový výkres: řez válce rovinou v kolmé axonometrii",
   "pages": [
    "index.html"
   ]
@@ -447,7 +454,7 @@
  },
  {
   "kind": "html",
-  "key": "Stažení — MongeCAD",
+  "key": "Stáhnout MongeCAD zdarma — Windows a Linux",
   "pages": [
    "stazeni.html"
   ]
@@ -748,7 +755,7 @@
  },
  {
   "kind": "html",
-  "key": "Návody a úlohy — MongeCAD",
+  "key": "Návody a úlohy z deskriptivní geometrie — MongeCAD",
   "pages": [
    "navody.html"
   ]
@@ -1345,9 +1352,8 @@
  },
  {
   "kind": "html",
-  "key": "MongeCAD Web — MongeCAD",
+  "key": "Mongeovo promítání online v prohlížeči — MongeCAD Web",
   "pages": [
-   "aplikace-spustit.html",
    "aplikace.html"
   ]
  },
@@ -1455,6 +1461,13 @@
   "key": "Bez PDF exportu a&nbsp;tisku",
   "pages": [
    "aplikace.html"
+  ]
+ },
+ {
+  "kind": "html",
+  "key": "MongeCAD Web — MongeCAD",
+  "pages": [
+   "aplikace-spustit.html"
   ]
  },
  {
